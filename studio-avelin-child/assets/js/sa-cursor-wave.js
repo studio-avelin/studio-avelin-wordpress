@@ -14,7 +14,7 @@
 
   var LIME = "182, 255, 0";
   var INK = "17, 17, 17";
-  var LIFE = 1.3;               /* seconds a point of the line lives */
+  var LIFE = 1.8;               /* seconds a point of the line lives */
 
   var canvas, ctx, dpr = 1, vw = 0, vh = 0;
   var trail = [];               /* {x, y, age, s} in page coordinates */
@@ -122,7 +122,7 @@
     head.x += head.vx * dt; head.y += head.vy * dt;
     var speed = Math.sqrt(head.vx * head.vx + head.vy * head.vy);
     if ((active || auto) && Math.abs(head.x - px) + Math.abs(head.y - py) > 0.6) {
-      trail.push({ x: head.x, y: head.y, age: 0, s: Math.min(1, speed / 900), e: auto ? 0.6 : 1 });
+      trail.push({ x: head.x, y: head.y, age: 0, s: Math.min(1, speed / 900), e: auto ? 0.75 : 1 });
     }
     for (var i = trail.length - 1; i >= 0; i--) {
       trail[i].age += dt;
@@ -163,12 +163,12 @@
       var fadeIn = 0.35 + 0.65 * Math.min(1, (n - 1 - i) / 10);
       /* a faint dark edge keeps the lime readable on the light pages */
       ctx.beginPath(); smoothPath(seg);
-      ctx.strokeStyle = "rgba(" + INK + ", " + (0.07 * lf * fadeIn).toFixed(3) + ")";
-      ctx.lineWidth = 3;
+      ctx.strokeStyle = "rgba(" + INK + ", " + (0.14 * lf * fadeIn).toFixed(3) + ")";
+      ctx.lineWidth = 3.4;
       ctx.stroke();
       ctx.beginPath(); smoothPath(seg);
-      ctx.strokeStyle = "rgba(" + LIME + ", " + (0.7 * lf * fadeIn).toFixed(3) + ")";
-      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = "rgba(" + LIME + ", " + (0.95 * lf * fadeIn).toFixed(3) + ")";
+      ctx.lineWidth = 1.8;
       ctx.stroke();
     }
     ctx.restore();
