@@ -183,13 +183,8 @@ function sa_child_meta_description( $description = '' ) {
 		return 'Projektanfrage an Studio Avelin – persönlich, unkompliziert und direkt.';
 	}
 
-	// A single entry keeps its own Yoast description; only without one does it fall back to its excerpt.
-	if ( is_singular( 'post' ) ) {
-		return $description ? $description : wp_html_excerpt( wp_strip_all_tags( get_the_excerpt() ), 155, '…' );
-	}
-
-	if ( is_home() || is_category() || is_tag() ) {
-		return 'Das persönliche Journal hinter Studio Avelin: Fotobearbeitung, eigene Projekte und Reisen – immer aus Design-Sicht.';
+	if ( is_home() || is_singular( 'post' ) || is_category() || is_tag() ) {
+		return 'Kein Marketing-Blog – ein Einblick in die Person hinter Studio Avelin: Reisen, Training und Bücher.';
 	}
 
 	return $description;
@@ -233,7 +228,7 @@ add_filter( 'wpseo_opengraph_title', 'sa_child_og_title', 20 );
 add_filter( 'wpseo_twitter_title', 'sa_child_og_title', 20 );
 
 function sa_child_og_desc( $desc ) {
-	$intentional = sa_child_meta_description( $desc );
+	$intentional = sa_child_meta_description( '' );
 	return $intentional ? $intentional : $desc;
 }
 add_filter( 'wpseo_opengraph_desc', 'sa_child_og_desc', 20 );
@@ -621,4 +616,5 @@ function sa_child_configure_ionos_smtp( $phpmailer ) {
 }
 add_action( 'phpmailer_init', 'sa_child_configure_ionos_smtp' );
 
+require_once get_stylesheet_directory() . '/inc/sa-diag.php';
 require_once get_stylesheet_directory() . '/inc/sa-journal.php';

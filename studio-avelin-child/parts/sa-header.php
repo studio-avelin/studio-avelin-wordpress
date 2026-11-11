@@ -20,6 +20,7 @@ $request_uri = trim( parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH ), '/' );
 $is_work     = ( 'work' === $request_uri || 0 === strpos( $request_uri, 'work/' ) );
 $is_services = ( 'services' === $request_uri );
 $is_about    = ( 'about-me' === $request_uri || 'about' === $request_uri );
+$is_journal  = ( 'journal' === $request_uri || 0 === strpos( $request_uri, 'journal/' ) );
 $is_contact  = ( 'contact' === $request_uri || 'kontakt' === $request_uri );
 ?>
 
@@ -44,6 +45,9 @@ $is_contact  = ( 'contact' === $request_uri || 'kontakt' === $request_uri );
 				</li>
 				<li class="sa-front-nav__item">
 					<a class="sa-front-nav__link<?php echo $is_about ? ' is-active' : ''; ?>" href="<?php echo esc_url( $sa_home_url . 'about-me/' ); ?>">Über mich</a>
+				</li>
+				<li class="sa-front-nav__item">
+					<a class="sa-front-nav__link<?php echo $is_journal ? ' is-active' : ''; ?>" href="<?php echo esc_url( $sa_home_url . 'journal/' ); ?>">Journal</a>
 				</li>
 			</ul>
 
@@ -75,6 +79,9 @@ $is_contact  = ( 'contact' === $request_uri || 'kontakt' === $request_uri );
 			</li>
 			<li>
 				<a class="sa-mobile-menu__link<?php echo $is_about ? ' is-active' : ''; ?>" href="<?php echo esc_url( $sa_home_url . 'about-me/' ); ?>">Über mich</a>
+			</li>
+			<li>
+				<a class="sa-mobile-menu__link<?php echo $is_journal ? ' is-active' : ''; ?>" href="<?php echo esc_url( $sa_home_url . 'journal/' ); ?>">Journal</a>
 			</li>
 			<li>
 				<a class="sa-mobile-menu__link sa-mobile-menu__link--cta<?php echo $is_contact ? ' is-active' : ''; ?>" href="<?php echo esc_url( $sa_home_url . 'contact/' ); ?>">Projekt besprechen</a>
