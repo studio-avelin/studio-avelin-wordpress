@@ -53,7 +53,8 @@
   }
 
   function wantsAuto() {
-    return !document.hidden && !active &&
+    /* idle = no pointer movement for IDLE_MS, even if the mouse rests on the page */
+    return !document.hidden &&
       (window.performance || Date).now() - lastInput > IDLE_MS && !heroInView();
   }
 
@@ -102,6 +103,7 @@
   function update(dt) {
     var wasAuto = auto;
     auto = wantsAuto();
+    if (auto) active = false;
     if (auto) {
       if (!wasAuto && !head.init) {
         head.x = window.scrollX + vw * 0.5; head.y = window.scrollY + vh * 0.5; head.init = true;
