@@ -195,7 +195,7 @@
        draws a glowing wave; it feeds a damped ripple field (a small 2D wave
        equation on a coarse grid) that bends every band line it passes. When
        nobody plays, a faint autopilot wave drifts through as an invitation. */
-    var TRAIL_LIFE = 2.4;
+    var TRAIL_LIFE = 2.0;
     var trail = [];                                  /* {x, y, age, e} newest last */
     var head = { x: 0, y: 0, vx: 0, vy: 0, init: false };
     var target = { x: 0, y: 0 };

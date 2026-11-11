@@ -14,7 +14,7 @@
 
   var LIME = "182, 255, 0";
   var INK = "17, 17, 17";
-  var LIFE = 2.2;               /* seconds a point of the line lives */
+  var LIFE = 1.8;               /* seconds a point of the line lives */
 
   var canvas, ctx, dpr = 1, vw = 0, vh = 0;
   var trail = [];               /* {x, y, age, s} in page coordinates */
