@@ -2465,25 +2465,7 @@ body.sa-home .sa-closing__social a { border-bottom: 1px solid var(--sa-lime); pa
   body.sa-home .sa-hero__foot { opacity: 1 !important; transform: none !important; }
 }
 
-/* --------------------------------------------- homepage footer: dark --- */
-body.sa-home .sa-front-footer {
-  background-color: var(--sa-ink-900) !important;
-  color: var(--sa-bg);
-  border-top: 0;
-  padding-block: clamp(2.75rem, 5vw, 4rem) clamp(1.5rem, 3vw, 2.25rem);
-}
-body.sa-home .sa-front-footer a { color: rgba(242, 242, 242, 0.82); }
-body.sa-home .sa-front-footer a:hover { color: var(--sa-bg); }
-body.sa-home .sa-footer-brand-name,
-body.sa-home .sa-stmt-dark { color: var(--sa-bg); }
-body.sa-home .sa-stmt-outline {
-  color: rgba(242, 242, 242, 0.5);
-  -webkit-text-stroke: 0;
-}
-body.sa-home .sa-footer-col-label { color: var(--sa-muted-dark); }
-body.sa-home .sa-footer-bottom-left,
-body.sa-home .sa-footer-bottom-center { color: var(--sa-muted-dark); }
-body.sa-home .sa-footer-divider { border-color: var(--sa-line-dark); }
+/* Homepage footer: same light footer as all other pages (dark variant removed 2026-11-11). */
 
 /* ===========================================================================
    Projekte-Seite (/work/) — big half-page blocks per project.
