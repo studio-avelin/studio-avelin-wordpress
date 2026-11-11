@@ -38,9 +38,8 @@
     ctx = canvas.getContext("2d");
     resize();
     window.addEventListener("resize", resize, { passive: true });
-    document.addEventListener("pointermove", onMove, { passive: true });
-    document.addEventListener("pointerleave", function () { active = false; }, { passive: true });
-    window.addEventListener("blur", function () { active = false; });
+    /* no mouse following: the line only drifts on its own */
+    start();
     window.setInterval(function () { if (!running && wantsAuto()) start(); }, 1000);
     document.addEventListener("visibilitychange", function () { if (!document.hidden && wantsAuto()) start(); });
   }
@@ -54,8 +53,7 @@
 
   function wantsAuto() {
     /* idle = no pointer movement for IDLE_MS, even if the mouse rests on the page */
-    return !document.hidden &&
-      (window.performance || Date).now() - lastInput > IDLE_MS && !heroInView();
+    return !document.hidden && !heroInView();
   }
 
   function resize() {
@@ -122,7 +120,7 @@
     head.x += head.vx * dt; head.y += head.vy * dt;
     var speed = Math.sqrt(head.vx * head.vx + head.vy * head.vy);
     if ((active || auto) && Math.abs(head.x - px) + Math.abs(head.y - py) > 0.6) {
-      trail.push({ x: head.x, y: head.y, age: 0, s: Math.min(1, speed / 900), e: auto ? 0.6 : 1 });
+      trail.push({ x: head.x, y: head.y, age: 0, s: Math.min(1, speed / 900), e: auto ? 0.8 : 1 });
     }
     for (var i = trail.length - 1; i >= 0; i--) {
       trail[i].age += dt;
@@ -167,7 +165,7 @@
       ctx.lineWidth = 3;
       ctx.stroke();
       ctx.beginPath(); smoothPath(seg);
-      ctx.strokeStyle = "rgba(" + LIME + ", " + (0.7 * lf * fadeIn).toFixed(3) + ")";
+      ctx.strokeStyle = "rgba(" + LIME + ", " + (0.85 * lf * fadeIn).toFixed(3) + ")";
       ctx.lineWidth = 1.5;
       ctx.stroke();
     }

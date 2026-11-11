@@ -737,15 +737,7 @@
     if (!reduceMotion) start();
 
     if (!reduceMotion) {
-      var heroEl = canvas.closest(".sa-hero") || wrap;
-      heroEl.addEventListener("pointermove", function (e) {
-        if (e.pointerType === "touch") return;       /* touch: taps only, keep scrolling free */
-        poke(e.clientX, e.clientY, false);
-      }, { passive: true });
-      heroEl.addEventListener("pointerdown", function (e) {
-        if (e.target.closest && e.target.closest("a, button")) return;
-        poke(e.clientX, e.clientY, true);
-      }, { passive: true });
+      /* no mouse interaction: the lime line drifts on its own (autopilot) */
     }
 
     var resizeTimer = null;
