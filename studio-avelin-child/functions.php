@@ -124,8 +124,19 @@ function sa_child_route_wpseo_canonical( $canonical ) {
 }
 add_filter( 'wpseo_canonical', 'sa_child_route_wpseo_canonical', 100 );
 
+/**
+ * Site-wide noindex while the project is paused (since 2026-11-11), Journal included.
+ * Set to false to make the site indexable again.
+ */
+if ( ! defined( 'SA_SITE_NOINDEX' ) ) {
+	define( 'SA_SITE_NOINDEX', true );
+}
+
 /** Client request: nothing about Maaike may show up in search engines. */
 function sa_child_is_noindex_route() {
+	if ( SA_SITE_NOINDEX ) {
+		return true;
+	}
 	$request_path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
 	return in_array( $request_path, array( 'work/monroe-toyparty-landingpage', 'work/maaike-fiebus' ), true );
 }
