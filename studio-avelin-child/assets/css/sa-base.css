@@ -842,13 +842,24 @@ body.sa-home .sa-main { padding-top: 0; }
 }
 
 .sa-stmt-outline {
+  position: relative;
   display: block;
   width: fit-content;
+  margin-top: 0.08em;
+  padding-bottom: 0.22em;
   color: #111111;
-  background-image: linear-gradient(transparent 60%, #B6FF00 60%, #B6FF00 92%, transparent 92%);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  padding: 0 0.06em;
+}
+
+/* Lime-Unterstrich als Signatur (Wortmarke mit Lime-Unterstrich) */
+.sa-stmt-outline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0.12em;
+  min-height: 4px;
+  background: #B6FF00;
 }
 
 /* Right Side: Three Navigation Columns */
