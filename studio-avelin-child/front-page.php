@@ -45,7 +45,7 @@ $sa_projects = array(
 		'meta'   => 'Kundenprojekt · Website',
 		'text'   => 'Eine ruhige, warme Website für mobile Wellnessmassagen zu Hause – klare Angebotsübersicht, viel Raum für Bild und Text.',
 		'url'    => $sa_home . 'work/hawaiimassage/',
-		'image'  => $sa_uri . '/assets/img/work/hawaiimassage/hero.jpg',
+		'image'  => $sa_uri . '/assets/img/work/hawaiimassage/screen.jpg',
 		'tint'   => 'warm',
 	),
 	array(
@@ -55,7 +55,7 @@ $sa_projects = array(
 		'meta'   => 'Kundenprojekt · Website',
 		'text'   => 'Ein stilvoller digitaler Auftritt für eine kleine, handwerkliche Bäckerei – reduziert, ästhetikgetrieben und einfach zu pflegen.',
 		'url'    => $sa_home . 'work/baeckerei-curfs/',
-		'image'  => '',
+		'image'  => $sa_uri . '/assets/img/work/baeckerei-curfs/screen.jpg',
 		'tint'   => 'warm',
 	),
 );

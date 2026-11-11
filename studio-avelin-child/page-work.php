@@ -23,7 +23,7 @@ $sa_clients = array(
 		'status' => 'Live',
 		'text'   => 'Eine ruhige, warme Website für mobile Wellnessmassagen zu Hause. Klare Angebotsübersicht, viel Raum für Bild und Text, ein einfacher Weg zur Terminanfrage.',
 		'url'    => $sa_home . 'work/hawaiimassage/',
-		'image'  => $sa_uri . '/assets/img/work/hawaiimassage/hero.jpg',
+		'image'  => $sa_uri . '/assets/img/work/hawaiimassage/screen.jpg',
 		'tint'   => 'warm',
 	),
 	array(
@@ -33,7 +33,7 @@ $sa_clients = array(
 		'status' => 'In Arbeit',
 		'text'   => 'Ein stilvoller digitaler Auftritt für eine kleine, handwerkliche Bäckerei – reduziert, ästhetikgetrieben und einfach zu pflegen.',
 		'url'    => $sa_home . 'work/baeckerei-curfs/',
-		'image'  => '',
+		'image'  => $sa_uri . '/assets/img/work/baeckerei-curfs/screen.jpg',
 		'tint'   => 'warm',
 	),
 );

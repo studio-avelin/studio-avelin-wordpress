@@ -26,7 +26,7 @@ $sa_project = array(
 		'Ansatz: Eine reduzierte, ästhetikgetriebene Gestaltung, die Bild und Text Raum gibt und die wichtigsten Informationen – Angebot, Öffnungszeiten, Standort – ohne Umwege zeigt.',
 		'Ziel: Eine Website, die zur Marke passt und einfach zu pflegen bleibt.',
 	),
-	'hero'    => '',
+	'hero'    => get_stylesheet_directory_uri() . '/assets/img/work/baeckerei-curfs/screen.jpg',
 	'gallery' => array(),
 );
 

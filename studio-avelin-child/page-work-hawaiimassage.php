@@ -25,7 +25,7 @@ $sa_project = array(
 		'Ansatz: Eine klare Angebotsübersicht mit viel Raum für Bild und Text, warme Typografie und eine ruhige Farbwelt. Die Seite führt von der ersten Neugier bis zur Terminanfrage, ohne zu drängen.',
 		'Ergebnis: Eine statisch umgesetzte Website mit eigener visueller Identität – unabhängig vom Designsystem von Studio Avelin und ohne WordPress. Seit Oktober 2026 ist sie unter hawaiimassage-zu-hause.de live.',
 	),
-	'hero'    => '',
+	'hero'    => get_stylesheet_directory_uri() . '/assets/img/work/hawaiimassage/screen.jpg',
 	'gallery' => array(),
 	// Platzhaltertext, noch nicht von der Kundin freigegeben. Solange 'approved' false ist,
 	// sehen nur eingeloggte Redakteur:innen das Zitat. Nach Freigabe auf true setzen.
