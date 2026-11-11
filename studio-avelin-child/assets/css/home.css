@@ -204,7 +204,7 @@
   background: none;
   border: 0;
   padding: 0.4rem 0;
-  cursor: pointer;
+  cursor: var(--sa-cursor-link, pointer);
   font-family: var(--sa-font-display);
   font-size: 0.75rem;
   letter-spacing: 0.16em;

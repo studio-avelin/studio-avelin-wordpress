@@ -103,7 +103,7 @@ body.admin-bar .sa-journal-header { top:32px; }
 .sa-toc li.is-active span { color:var(--j-lime); }.sa-toc li.is-active a { color:var(--j-ink); font-weight:500; }
 .sa-toc__level-3 { padding-left:1rem; font-size:.94rem; }
 .sa-single__aside .sa-back { font-size:.75rem; }
-.sa-copy-link { border:0; border-bottom:1px solid var(--j-line); border-radius:0; padding:.25rem 0; background:transparent; color:var(--j-ink); cursor:pointer; font:inherit; }
+.sa-copy-link { border:0; border-bottom:1px solid var(--j-line); border-radius:0; padding:.25rem 0; background:transparent; color:var(--j-ink); cursor: var(--sa-cursor-link, pointer); font:inherit; }
 .sa-single__tags a { display:inline-block; margin:.65rem .6rem 0 0; color:var(--j-muted); font-size:.75rem; }
 .sa-single__meta { margin:0; letter-spacing:.15em; }.sa-single__header h1 { max-width:15ch; margin:1rem 0 0; font-size:clamp(2.1rem,6vw,3.4rem); font-weight:700; line-height:1.02; letter-spacing:-.035em; }
 .sa-single__lede { max-width:46rem; margin:1.5rem 0 0; color:var(--j-muted); font-size:1.15rem; line-height:1.65; }

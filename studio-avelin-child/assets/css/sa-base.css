@@ -377,7 +377,7 @@ body.is-scrolled .sa-brand__slash {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #111111;
-  cursor: pointer;
+  cursor: var(--sa-cursor-link, pointer);
   padding: 0.5rem 0;
 }
 
@@ -1083,4 +1083,24 @@ body .sa-slash.sa-slash {
   letter-spacing: 0;
   line-height: 1;
   color: #B6FF00;
+}
+
+
+/* ===========================================================================
+   Brand cursor: lime arrow with dark edge; inverted over links and buttons.
+   Text inputs keep the native I-beam. Touch devices are unaffected.
+   Other rules use var(--sa-cursor-link, pointer) so they pick it up too.
+   =========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  :root {
+    --sa-cursor: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M4 2.5v16.2l4.3-4.2 2.9 6.6 2.9-1.3-2.8-6.4h6.1z" fill="%23B6FF00" stroke="%23111111" stroke-width="1.6" stroke-linejoin="round"/></svg>') 4 2, auto;
+    --sa-cursor-link: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M4 2.5v16.2l4.3-4.2 2.9 6.6 2.9-1.3-2.8-6.4h6.1z" fill="%23111111" stroke="%23B6FF00" stroke-width="1.6" stroke-linejoin="round"/></svg>') 4 2, pointer;
+  }
+  html, body { cursor: var(--sa-cursor); }
+  a, button, [role="button"], label, summary, select, .sa-btn, input[type="submit"], input[type="button"] {
+    cursor: var(--sa-cursor-link);
+  }
+  input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]), textarea, [contenteditable="true"] {
+    cursor: text;
+  }
 }

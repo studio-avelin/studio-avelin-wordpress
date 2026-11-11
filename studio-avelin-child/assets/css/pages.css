@@ -129,7 +129,7 @@
   border: 1px solid #B6FF00;
   background: #B6FF00;
   color: #111111;
-  cursor: pointer;
+  cursor: var(--sa-cursor-link, pointer);
   font: inherit;
   font-size: 0.84rem;
   font-weight: 700;
@@ -1540,7 +1540,7 @@ body.sa-page--services {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   padding: 0.5rem 1.15rem;
-  cursor: pointer;
+  cursor: var(--sa-cursor-link, pointer);
   border-radius: 0;
   transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
 }
@@ -1771,7 +1771,7 @@ body.sa-page--services {
 .sa-proc-word {
   display: inline-block;
   transition: transform 250ms ease, letter-spacing 250ms ease;
-  cursor: default;
+  cursor: var(--sa-cursor, default);
 }
 
 .sa-proc-word:hover {
