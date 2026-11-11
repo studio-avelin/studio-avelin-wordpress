@@ -131,7 +131,7 @@ document.addEventListener('DOMContentLoaded', function() {
 					if ((i * 7 + j * 13 + Math.floor(frame / 6)) % 11 === 0) {
 						const char = chars[Math.floor(Math.sin(i + j + frame * 0.05) * 100) % chars.length];
 						const isLime = (i + j + Math.floor(frame / 10)) % 17 === 0;
-						ctx.fillStyle = isLime ? '#C7F000' : 'rgba(255, 255, 255, 0.4)';
+						ctx.fillStyle = isLime ? '#B6FF00' : 'rgba(255, 255, 255, 0.4)';
 						ctx.fillText(char || 'A', i * 20 + 10, j * 24 + 18);
 					}
 				}
@@ -162,8 +162,8 @@ document.addEventListener('DOMContentLoaded', function() {
 				const x = ((frame * (2 + i) + i * 150) % (w + 100)) - 50;
 				const y = (i * step * 2 + 60) % h;
 				const grad = ctx.createLinearGradient(x - 60, y, x, y);
-				grad.addColorStop(0, 'rgba(199, 240, 0, 0)');
-				grad.addColorStop(1, '#C7F000');
+				grad.addColorStop(0, 'rgba(182, 255, 0, 0)');
+				grad.addColorStop(1, '#B6FF00');
 				ctx.strokeStyle = grad;
 				ctx.lineWidth = 2;
 				ctx.beginPath();
@@ -172,7 +172,7 @@ document.addEventListener('DOMContentLoaded', function() {
 				ctx.stroke();
 
 				// Signal node
-				ctx.fillStyle = '#C7F000';
+				ctx.fillStyle = '#B6FF00';
 				ctx.beginPath();
 				ctx.arc(x, y, 3, 0, Math.PI * 2);
 				ctx.fill();
@@ -187,7 +187,7 @@ document.addEventListener('DOMContentLoaded', function() {
 			ctx.font = 'bold 36px sans-serif';
 			ctx.fillText('AVELIN POSTER #0' + (Math.floor(frame / 120) % 5 + 1), 40, 80);
 
-			ctx.fillStyle = '#C7F000';
+			ctx.fillStyle = '#B6FF00';
 			ctx.fillRect(40, 110, 120, 4);
 
 			ctx.fillStyle = '#3D3D3D';
@@ -199,7 +199,7 @@ document.addEventListener('DOMContentLoaded', function() {
 			ctx.strokeRect(40, 180, w - 80, h - 220);
 
 			const boxSize = (frame * 2) % (w - 120);
-			ctx.fillStyle = 'rgba(199, 240, 0, 0.3)';
+			ctx.fillStyle = 'rgba(182, 255, 0, 0.3)';
 			ctx.fillRect(60, 200, boxSize, 80);
 		}
 

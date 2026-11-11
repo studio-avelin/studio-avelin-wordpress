@@ -256,7 +256,7 @@ document.addEventListener('DOMContentLoaded', function() {
 					if ((i * 5 + j * 9 + Math.floor(mFrame / 8)) % 7 === 0) {
 						const char = chars[(i + j + mFrame) % chars.length];
 						const isLime = (i * 3 + j * 7 + Math.floor(mFrame / 15)) % 23 === 0;
-						ctx.fillStyle = isLime ? '#C7F000' : 'rgba(255, 255, 255, 0.35)';
+						ctx.fillStyle = isLime ? '#B6FF00' : 'rgba(255, 255, 255, 0.35)';
 						ctx.fillText(char, i * 16 + 8, j * 20 + 15);
 					}
 				}
@@ -308,14 +308,14 @@ document.addEventListener('DOMContentLoaded', function() {
 			for (let i = 0; i < 4; i++) {
 				const x = ((sFrame * (1.5 + i * 0.5) + i * 90) % (w + 80)) - 40;
 				const y = (i * 45 + 30) % h;
-				ctx.strokeStyle = '#C7F000';
+				ctx.strokeStyle = '#B6FF00';
 				ctx.lineWidth = 1.5;
 				ctx.beginPath();
 				ctx.moveTo(x - 30, y);
 				ctx.lineTo(x, y);
 				ctx.stroke();
 
-				ctx.fillStyle = '#C7F000';
+				ctx.fillStyle = '#B6FF00';
 				ctx.beginPath();
 				ctx.arc(x, y, 2.5, 0, Math.PI * 2);
 				ctx.fill();
@@ -353,7 +353,7 @@ document.addEventListener('DOMContentLoaded', function() {
 			ctx.font = 'bold 22px "Inter", sans-serif';
 			ctx.fillText('POSTER #0' + (Math.floor(pFrame / 90) % 4 + 1), 35, 55);
 
-			ctx.fillStyle = '#C7F000';
+			ctx.fillStyle = '#B6FF00';
 			ctx.fillRect(35, 70, 80, 3);
 
 			ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
@@ -361,7 +361,7 @@ document.addEventListener('DOMContentLoaded', function() {
 			ctx.fillText('SYSTEM / TYPOGRAPHY / SPACE', 35, 95);
 
 			const boxW = 60 + Math.sin(pFrame * 0.03) * 30;
-			ctx.fillStyle = '#C7F000';
+			ctx.fillStyle = '#B6FF00';
 			ctx.fillRect(35, 115, boxW, 40);
 
 			requestAnimationFrame(drawPoster);

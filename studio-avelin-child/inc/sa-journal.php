@@ -157,14 +157,14 @@ function sa_journal_post_cover( $post_id = null, $size = 'large' ) {
 	<svg class="sa-post-cover" viewBox="0 0 640 400" role="img" aria-label="<?php echo esc_attr( sprintf( __( 'Abstract cover for %s', 'studio-avelin-child' ), get_the_title( $post_id ) ) ); ?>" preserveAspectRatio="xMidYMid slice">
 		<rect width="640" height="400" fill="#181818"/>
 		<?php if ( 0 === $kind ) : ?>
-			<path d="M0 80H640M0 160H640M0 240H640M0 320H640M80 0V400M160 0V400M240 0V400M320 0V400M400 0V400M480 0V400M560 0V400" stroke="#C7F000" opacity=".15"/>
-			<rect x="<?php echo esc_attr( $x ); ?>" y="<?php echo esc_attr( $y ); ?>" width="220" height="220" fill="#C7F000"/><rect x="<?php echo esc_attr( $x + 150 ); ?>" y="150" width="300" height="90" fill="#181818" stroke="#C7F000" stroke-width="3"/>
+			<path d="M0 80H640M0 160H640M0 240H640M0 320H640M80 0V400M160 0V400M240 0V400M320 0V400M400 0V400M480 0V400M560 0V400" stroke="#B6FF00" opacity=".15"/>
+			<rect x="<?php echo esc_attr( $x ); ?>" y="<?php echo esc_attr( $y ); ?>" width="220" height="220" fill="#B6FF00"/><rect x="<?php echo esc_attr( $x + 150 ); ?>" y="150" width="300" height="90" fill="#181818" stroke="#B6FF00" stroke-width="3"/>
 		<?php elseif ( 1 === $kind ) : ?>
-			<circle cx="<?php echo esc_attr( 150 + ( $seed % 100 ) ); ?>" cy="200" r="120" fill="#C7F000"/><rect x="300" y="90" width="270" height="220" fill="#181818" stroke="#C7F000" stroke-width="3"/><path d="M300 200H570" stroke="#C7F000" stroke-width="3"/>
+			<circle cx="<?php echo esc_attr( 150 + ( $seed % 100 ) ); ?>" cy="200" r="120" fill="#B6FF00"/><rect x="300" y="90" width="270" height="220" fill="#181818" stroke="#B6FF00" stroke-width="3"/><path d="M300 200H570" stroke="#B6FF00" stroke-width="3"/>
 		<?php else : ?>
-			<text x="55" y="185" fill="#F2F2F2" font-family="Poppins, sans-serif" font-size="150" font-weight="800">0<?php echo esc_html( 1 + ( $seed % 9 ) ); ?></text><path d="M55 225H585" stroke="#C7F000" stroke-width="4"/><rect x="455" y="260" width="130" height="70" fill="#C7F000"/>
+			<text x="55" y="185" fill="#F2F2F2" font-family="Poppins, sans-serif" font-size="150" font-weight="800">0<?php echo esc_html( 1 + ( $seed % 9 ) ); ?></text><path d="M55 225H585" stroke="#B6FF00" stroke-width="4"/><rect x="455" y="260" width="130" height="70" fill="#B6FF00"/>
 		<?php endif; ?>
-		<rect x="24" y="356" width="9" height="9" fill="#C7F000"/><text x="43" y="365" fill="#F2F2F2" opacity=".65" font-family="Poppins, sans-serif" font-size="13" letter-spacing="3">A/ JOURNAL</text>
+		<rect x="24" y="356" width="9" height="9" fill="#B6FF00"/><text x="43" y="365" fill="#F2F2F2" opacity=".65" font-family="Poppins, sans-serif" font-size="13" letter-spacing="3">A/ JOURNAL</text>
 	</svg>
 	<?php
 }
