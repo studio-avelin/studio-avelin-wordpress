@@ -22,6 +22,11 @@
   var target = { x: 0, y: 0 };
   var active = false;           /* pointer currently feeding the line */
   var running = false, last = 0, t = 0;
+  /* Autopilot: after a few idle seconds the line sets off on its own, like in
+     the hero. Any mouse movement takes over again. */
+  var IDLE_MS = 4000;
+  var lastInput = (window.performance || Date).now();
+  var auto = false, autoT = 0;
 
   function setup() {
     canvas = document.createElement("canvas");
@@ -36,6 +41,20 @@
     document.addEventListener("pointermove", onMove, { passive: true });
     document.addEventListener("pointerleave", function () { active = false; }, { passive: true });
     window.addEventListener("blur", function () { active = false; });
+    window.setInterval(function () { if (!running && wantsAuto()) start(); }, 1000);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden && wantsAuto()) start(); });
+  }
+
+  function heroInView() {
+    var h = document.querySelector(".sa-hero--dark");
+    if (!h) return false;
+    var r = h.getBoundingClientRect();
+    return r.bottom > vh * 0.35 && r.top < vh * 0.65;   /* hero has its own autopilot */
+  }
+
+  function wantsAuto() {
+    return !document.hidden && !active &&
+      (window.performance || Date).now() - lastInput > IDLE_MS && !heroInView();
   }
 
   function resize() {
@@ -55,8 +74,10 @@
     if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
     if (overHero(e)) { active = false; return; }
     var px = e.clientX + window.scrollX, py = e.clientY + window.scrollY;
-    /* (re)entering: start the line where the pointer is, no long jump */
-    if (!head.init || !active) { head.x = px; head.y = py; head.vx = head.vy = 0; head.init = true; }
+    lastInput = (window.performance || Date).now();
+    /* (re)entering or taking over from the autopilot: start where the pointer is */
+    if (!head.init || !active || auto) { head.x = px; head.y = py; head.vx = head.vy = 0; head.init = true; }
+    auto = false;
     target.x = px; target.y = py;
     active = true;
     start();
@@ -74,12 +95,23 @@
     update(dt);
     draw();
     /* sleep when there is nothing left to draw */
-    if (!active && !trail.length) { running = false; ctx.clearRect(0, 0, vw, vh); return; }
+    if (!active && !auto && !trail.length) { running = false; ctx.clearRect(0, 0, vw, vh); return; }
     window.requestAnimationFrame(frame);
   }
 
   function update(dt) {
-    var stiff = 13;
+    var wasAuto = auto;
+    auto = wantsAuto();
+    if (auto) {
+      if (!wasAuto && !head.init) {
+        head.x = window.scrollX + vw * 0.5; head.y = window.scrollY + vh * 0.5; head.init = true;
+      }
+      /* slow lissajous drift through the current viewport */
+      autoT += dt * 0.32;
+      target.x = window.scrollX + vw * (0.5 + Math.sin(autoT) * 0.38);
+      target.y = window.scrollY + vh * (0.5 + Math.sin(autoT * 1.7 + 1.1) * 0.32);
+    }
+    var stiff = auto ? 3.2 : 13;
     var px = head.x, py = head.y;
     head.vx += (target.x - head.x) * stiff * stiff * dt;
     head.vy += (target.y - head.y) * stiff * stiff * dt;
@@ -87,8 +119,8 @@
     head.vx *= damp; head.vy *= damp;
     head.x += head.vx * dt; head.y += head.vy * dt;
     var speed = Math.sqrt(head.vx * head.vx + head.vy * head.vy);
-    if (active && Math.abs(head.x - px) + Math.abs(head.y - py) > 0.6) {
-      trail.push({ x: head.x, y: head.y, age: 0, s: Math.min(1, speed / 900) });
+    if ((active || auto) && Math.abs(head.x - px) + Math.abs(head.y - py) > 0.6) {
+      trail.push({ x: head.x, y: head.y, age: 0, s: Math.min(1, speed / 900), e: auto ? 0.75 : 1 });
     }
     for (var i = trail.length - 1; i >= 0; i--) {
       trail[i].age += dt;
@@ -116,7 +148,7 @@
       var life = 1 - p.age / LIFE;
       var amp = (1.5 + p.s * 5) * Math.min(1, life * 1.4);
       var o = Math.sin(i * 0.09 - t * 1.6) * amp;
-      pts.push({ x: p.x - sx + (nx / len) * o, y: p.y - sy + (ny / len) * o, life: life });
+      pts.push({ x: p.x - sx + (nx / len) * o, y: p.y - sy + (ny / len) * o, life: life, e: p.e || 1 });
     }
     ctx.save();
     ctx.lineCap = "round";
@@ -125,7 +157,7 @@
     for (i = 0; i < n - 1; i += chunk) {
       var seg = pts.slice(i, Math.min(n, i + chunk + 1));
       if (seg.length < 2) continue;
-      var lf = Math.min(1, seg[seg.length - 1].life * 1.6);
+      var lf = Math.min(1, seg[seg.length - 1].life * 1.6) * seg[seg.length - 1].e;
       var fadeIn = 0.35 + 0.65 * Math.min(1, (n - 1 - i) / 10);
       /* a faint dark edge keeps the lime readable on the light pages */
       ctx.beginPath(); smoothPath(seg);
