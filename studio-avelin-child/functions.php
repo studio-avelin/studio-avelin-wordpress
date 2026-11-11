@@ -358,6 +358,18 @@ function sa_child_enqueue_assets() {
 		);
 	}
 
+	// Cursor wave on every page (desktop mouse only; respects reduced motion).
+	$cursor_js = $theme_dir . '/assets/js/sa-cursor-wave.js';
+	if ( file_exists( $cursor_js ) ) {
+		wp_enqueue_script(
+			'sa-cursor-wave',
+			$theme_uri . '/assets/js/sa-cursor-wave.js',
+			array(),
+			(string) filemtime( $cursor_js ),
+			true
+		);
+	}
+
 	$pages_css = $theme_dir . '/assets/css/pages.css';
 	if ( file_exists( $pages_css ) ) {
 		wp_enqueue_style(

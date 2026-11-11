@@ -71,6 +71,7 @@ FILES=(
 	"assets/css/home.css"
 	"assets/css/pages.css"
 	"assets/js/home.js"
+	"assets/js/sa-cursor-wave.js"
   "assets/js/sa-journal.js"
 	"assets/fonts/poppins-300-latin.woff2"
 	"assets/fonts/poppins-300-latin-ext.woff2"
