@@ -95,10 +95,15 @@ $sa_link_ext  = ! empty( $sa_project['link'] ) && 0 === strpos( $sa_project['lin
         <?php if ( empty( $sa_quote['approved'] ) ) : ?>
           <span class="sa-pn__quote-draft">Entwurf · nur für dich sichtbar, noch nicht freigegeben</span>
         <?php endif; ?>
+        <span class="sa-pn__quote-mark" aria-hidden="true">&ldquo;</span>
+        <span class="sa-pn__quote-kicker">Stimme der Kundin</span>
         <blockquote><p><?php echo esc_html( $sa_quote['quote'] ); ?></p></blockquote>
         <figcaption>
-          <span class="sa-pn__quote-name"><?php echo esc_html( $sa_quote['author'] ); ?></span>
-          <?php if ( ! empty( $sa_quote['role'] ) ) : ?><span class="sa-pn__quote-role"><?php echo esc_html( $sa_quote['role'] ); ?></span><?php endif; ?>
+          <span class="sa-pn__quote-avatar" aria-hidden="true"><?php echo esc_html( mb_substr( $sa_quote['author'], 0, 1 ) ); ?></span>
+          <span class="sa-pn__quote-who">
+            <span class="sa-pn__quote-name"><?php echo esc_html( $sa_quote['author'] ); ?></span>
+            <?php if ( ! empty( $sa_quote['role'] ) ) : ?><span class="sa-pn__quote-role"><?php echo esc_html( $sa_quote['role'] ); ?></span><?php endif; ?>
+          </span>
         </figcaption>
       </figure>
     <?php endif; ?>

@@ -2665,12 +2665,44 @@ body.sa-page--work .sa-workpage-cta__actions {
 .sa-pn .sa-pn__gallery figure:hover img { transform: scale(1.05); }
 
 .sa-pn .sa-pn__quote {
+  position: relative;
   margin: clamp(3.5rem, 8vw, 6rem) 0 0;
-  padding: clamp(2rem, 5vw, 3.5rem) 0 0;
-  border-top: 1px solid var(--sa-line);
-  max-width: 46rem;
+  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 6vw, 5rem);
+  background: var(--sa-ink-900);
+  color: #f2f2f2;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.sa-pn .sa-pn__quote::after {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--sa-lime);
+}
+.sa-pn .sa-pn__quote-mark {
+  position: absolute;
+  top: clamp(1rem, 2.5vw, 2rem);
+  right: clamp(1.25rem, 4vw, 3rem);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(6rem, 14vw, 11rem);
+  line-height: 0.75;
+  color: var(--sa-lime);
+  opacity: 0.9;
+  pointer-events: none;
+}
+.sa-pn .sa-pn__quote-kicker {
+  display: block;
+  margin-bottom: 1.5rem;
+  font-family: var(--sa-font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sa-lime);
 }
 .sa-pn .sa-pn__quote-draft {
+  position: relative;
+  z-index: 1;
   display: inline-block;
   margin-bottom: 1.25rem;
   padding: 0.3rem 0.6rem;
@@ -2681,27 +2713,39 @@ body.sa-page--work .sa-workpage-cta__actions {
   background: #fff3c4;
   color: #6b5200;
 }
-.sa-pn .sa-pn__quote blockquote { margin: 0; }
+.sa-pn .sa-pn__quote blockquote { position: relative; margin: 0; max-width: 44rem; }
 .sa-pn .sa-pn__quote blockquote p {
   margin: 0;
   font-family: var(--sa-font-display);
   font-weight: 300;
-  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+  font-size: clamp(1.3rem, 2.6vw, 1.9rem);
   line-height: 1.45;
   letter-spacing: -0.01em;
-  color: var(--sa-ink);
+  color: #f2f2f2;
 }
-.sa-pn .sa-pn__quote blockquote p::before { content: "„"; }
-.sa-pn .sa-pn__quote blockquote p::after { content: "“"; }
 .sa-pn .sa-pn__quote figcaption {
-  margin-top: 1.5rem;
+  position: relative;
+  margin-top: 2.25rem;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.75rem;
-  font-size: 0.92rem;
+  align-items: center;
+  gap: 1rem;
 }
-.sa-pn .sa-pn__quote-name { font-family: var(--sa-font-display); font-weight: 600; color: var(--sa-ink); }
-.sa-pn .sa-pn__quote-role { color: var(--sa-muted); }
+.sa-pn .sa-pn__quote-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--sa-lime);
+  color: var(--sa-ink-900);
+  font-family: var(--sa-font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+.sa-pn .sa-pn__quote-who { display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.92rem; }
+.sa-pn .sa-pn__quote-name { font-family: var(--sa-font-display); font-weight: 600; color: #fff; }
+.sa-pn .sa-pn__quote-role { color: var(--sa-muted-dark); }
 
 .sa-pn .sa-pn__foot {
   margin-top: clamp(3.5rem, 8vw, 6rem);
