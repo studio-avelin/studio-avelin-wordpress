@@ -184,12 +184,18 @@
     var wrap = canvas.parentNode;
 
     var INK = "232, 232, 228";   /* light lines on the dark hero */
-    var LIME = "199, 240, 0";
+    var LIME = "182, 255, 0";
 
     var width = 0, height = 0, dpr = 1, small = false, step = 18;
     var bands = [], traces = [], particles = [], nodes = [], bursts = [];
     var inkFade = null, limeFade = null, hazeFade = null;
     var time = 0, rafId = null, running = false, last = 0, heroVisible = true;
+
+    /* Pointer wave: the cursor draws a lime wave, the bands bend around its wake. */
+    var TRAIL_LIFE = 1.3;               /* seconds a trail point lives */
+    var trail = [];                      /* {x, y, vx, vy, age} newest last */
+    var pointer = { x: 0, y: 0, vx: 0, vy: 0, has: false, lastT: 0 };
+    var wake = [];                       /* sampled trail points used for displacement */
 
     function rand(min, max) { return min + Math.random() * (max - min); }
 
@@ -350,6 +356,92 @@
       seedNodes();
     }
 
+    function updateTrail(dt) {
+      for (var i = trail.length - 1; i >= 0; i--) {
+        trail[i].age += dt;
+        if (trail[i].age > TRAIL_LIFE) trail.splice(i, 1);
+      }
+      pointer.vx *= 0.9;
+      pointer.vy *= 0.9;
+      /* sample up to 7 trail points for the band displacement */
+      wake.length = 0;
+      var n = trail.length;
+      if (!n) return;
+      var stepI = Math.max(1, Math.floor(n / 7));
+      for (var k = n - 1; k >= 0 && wake.length < 7; k -= stepI) {
+        var p = trail[k];
+        var life = 1 - p.age / TRAIL_LIFE;
+        wake.push({ x: p.x, y: p.y, vy: p.vy, vx: p.vx, s: life * life });
+      }
+    }
+
+    /* Vertical offset for a band point at (x, y): lines are pushed apart around
+       the wake and dragged along with its vertical motion. */
+    var RX = 230, RY = 150;
+    function wakeOffset(x, y) {
+      var off = 0;
+      for (var i = 0; i < wake.length; i++) {
+        var w = wake[i];
+        var dx = x - w.x;
+        if (dx > RX * 2.6 || dx < -RX * 2.6) continue;
+        var dy = y - w.y;
+        if (dy > RY * 2.6 || dy < -RY * 2.6) continue;
+        var g = Math.exp(-(dx * dx) / (2 * RX * RX) - (dy * dy) / (2 * RY * RY)) * w.s;
+        var push = dy / (Math.abs(dy) + 38);   /* smooth, no jump at dy = 0 */
+        off += g * (push * 52 + Math.max(-50, Math.min(50, w.vy * 0.05)));
+      }
+      return off;
+    }
+
+    function addPointer(clientX, clientY) {
+      var rect = wrap.getBoundingClientRect();
+      var x = clientX - rect.left, y = clientY - rect.top;
+      if (x < 0 || y < 0 || x > width || y > height) return;
+      var now = performance.now();
+      if (pointer.has) {
+        var dtp = Math.max(8, now - pointer.lastT) / 1000;
+        pointer.vx = pointer.vx * 0.6 + ((x - pointer.x) / dtp) * 0.4;
+        pointer.vy = pointer.vy * 0.6 + ((y - pointer.y) / dtp) * 0.4;
+        var last = trail[trail.length - 1];
+        if (last && Math.abs(last.x - x) + Math.abs(last.y - y) < 5) return;
+      }
+      pointer.x = x; pointer.y = y; pointer.has = true; pointer.lastT = now;
+      trail.push({ x: x, y: y, vx: pointer.vx, vy: pointer.vy, age: 0 });
+      if (trail.length > 90) trail.shift();
+    }
+
+    function drawPointerWave(t) {
+      var n = trail.length;
+      if (n < 3) return;
+      var pts = [], i, p, nx, ny, len, amp, prev, next;
+      for (i = 0; i < n; i++) {
+        p = trail[i];
+        prev = trail[Math.max(0, i - 1)];
+        next = trail[Math.min(n - 1, i + 1)];
+        nx = -(next.y - prev.y); ny = next.x - prev.x;
+        len = Math.sqrt(nx * nx + ny * ny) || 1;
+        var life = 1 - p.age / TRAIL_LIFE;
+        /* the trail itself undulates: a travelling sine along its normal */
+        amp = Math.min(18, 4 + Math.sqrt(p.vx * p.vx + p.vy * p.vy) * 0.012) * life;
+        var o = Math.sin(i * 0.55 - t * 7) * amp;
+        pts.push({ x: p.x + (nx / len) * o, y: p.y + (ny / len) * o, life: life });
+      }
+      ctx.save();
+      ctx.lineCap = "round";
+      ctx.shadowColor = "rgba(" + LIME + ", 0.55)";
+      ctx.shadowBlur = 14;
+      for (i = 1; i < pts.length - 1; i++) {
+        var a = pts[i - 1], b = pts[i], c = pts[i + 1];
+        ctx.beginPath();
+        ctx.moveTo((a.x + b.x) / 2, (a.y + b.y) / 2);
+        ctx.quadraticCurveTo(b.x, b.y, (b.x + c.x) / 2, (b.y + c.y) / 2);
+        ctx.strokeStyle = "rgba(" + LIME + ", " + (0.9 * b.life).toFixed(3) + ")";
+        ctx.lineWidth = 0.6 + 2.6 * b.life;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
     function drawStructure() {
       ctx.save();
       ctx.strokeStyle = hazeFade;
@@ -396,6 +488,7 @@
               Math.sin((x + travel) * 0.0125 + line.wobPhase + t * 0.7) *
               line.wob * 2.1;
             y = base + waveY(band, x + travel, t) * (0.72 + line.t * 0.56) + wob;
+            if (wake.length) y += wakeOffset(x, y);
             if (first) { ctx.moveTo(x, y); first = false; }
             else { ctx.lineTo(x, y); }
           }
@@ -486,6 +579,7 @@
         travel = t * band.speed * 26;
         x = width * nd.bx;
         y = band.y + (nd.line - 0.5) * band.spread + waveY(band, x + travel, t) * (0.72 + nd.line * 0.56);
+        if (wake.length) y += wakeOffset(x, y);
         pulse = 0.5 + 0.5 * Math.sin(t * nd.speed * 2 + nd.pulse);
         ctx.beginPath();
         ctx.arc(x, y, nd.r * (0.75 + pulse * 0.45), 0, 6.283);
@@ -514,6 +608,7 @@
 
     function render(dt) {
       ctx.clearRect(0, 0, width, height);
+      updateTrail(dt);
       drawStructure();
       drawBands(time);
       drawTraces(time, dt);
@@ -521,6 +616,7 @@
         drawParticles(time, dt);
         drawNodes(time);
       }
+      drawPointerWave(time);
     }
 
     function frame(now) {
@@ -539,6 +635,15 @@
     resize();
     drawStill();
     if (!reduceMotion) start();
+
+    if (!reduceMotion) {
+      var heroEl = canvas.closest(".sa-hero") || wrap;
+      heroEl.addEventListener("pointermove", function (e) {
+        if (e.pointerType === "touch" && small) return;
+        addPointer(e.clientX, e.clientY);
+      }, { passive: true });
+      heroEl.addEventListener("pointerleave", function () { pointer.has = false; }, { passive: true });
+    }
 
     var resizeTimer = null;
     window.addEventListener("resize", function () {
