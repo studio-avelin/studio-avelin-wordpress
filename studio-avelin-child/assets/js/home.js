@@ -195,7 +195,7 @@
        draws a glowing wave; it feeds a damped ripple field (a small 2D wave
        equation on a coarse grid) that bends every band line it passes. When
        nobody plays, a faint autopilot wave drifts through as an invitation. */
-    var TRAIL_LIFE = 2.0;
+    var TRAIL_LIFE = 1.5;
     var trail = [];                                  /* {x, y, age, e} newest last */
     var head = { x: 0, y: 0, vx: 0, vy: 0, init: false };
     var target = { x: 0, y: 0 };
@@ -512,8 +512,8 @@
         /* soft glow pass over the whole wave */
         ctx.beginPath();
         smoothPath(pts);
-        ctx.strokeStyle = "rgba(" + LIME + ", 0.05)";
-        ctx.lineWidth = 6;
+        ctx.strokeStyle = "rgba(" + LIME + ", 0.03)";
+        ctx.lineWidth = 5;
         ctx.stroke();
         /* core: drawn in short chunks so it can fade towards the tail */
         var chunk = 6;
@@ -525,8 +525,8 @@
           smoothPath(seg);
           /* even width; only the tail fades out (and the newest bit fades in softly) */
           var fadeIn = Math.min(1, (n - 1 - i) / 10);
-          ctx.strokeStyle = "rgba(" + LIME + ", " + (0.85 * Math.min(1, lf * 1.6) * (0.35 + 0.65 * fadeIn)).toFixed(3) + ")";
-          ctx.lineWidth = 1.4;
+          ctx.strokeStyle = "rgba(" + LIME + ", " + (0.62 * Math.min(1, lf * 1.6) * (0.35 + 0.65 * fadeIn)).toFixed(3) + ")";
+          ctx.lineWidth = 1.2;
           ctx.stroke();
         }
       }
