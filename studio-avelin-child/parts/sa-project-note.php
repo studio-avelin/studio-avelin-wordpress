@@ -7,6 +7,7 @@
  *   description (array of paragraphs)
  *   link (url|''), link_display, link_label, link_term (optional, Standard: 'Live')
  *   hero (image url|''), gallery (array of image urls)
+ *   testimonial (optional: quote, author, role, approved – nicht freigegeben = nur für Eingeloggte sichtbar)
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -85,6 +86,22 @@ $sa_link_ext  = ! empty( $sa_project['link'] ) && 0 === strpos( $sa_project['lin
         </dl>
       </aside>
     </div>
+
+    <?php
+    $sa_quote      = ! empty( $sa_project['testimonial']['quote'] ) ? $sa_project['testimonial'] : null;
+    $sa_quote_show = $sa_quote && ( ! empty( $sa_quote['approved'] ) || current_user_can( 'edit_posts' ) );
+    if ( $sa_quote_show ) : ?>
+      <figure class="sa-pn__quote sa-reveal">
+        <?php if ( empty( $sa_quote['approved'] ) ) : ?>
+          <span class="sa-pn__quote-draft">Entwurf · nur für dich sichtbar, noch nicht freigegeben</span>
+        <?php endif; ?>
+        <blockquote><p><?php echo esc_html( $sa_quote['quote'] ); ?></p></blockquote>
+        <figcaption>
+          <span class="sa-pn__quote-name"><?php echo esc_html( $sa_quote['author'] ); ?></span>
+          <?php if ( ! empty( $sa_quote['role'] ) ) : ?><span class="sa-pn__quote-role"><?php echo esc_html( $sa_quote['role'] ); ?></span><?php endif; ?>
+        </figcaption>
+      </figure>
+    <?php endif; ?>
 
     <?php if ( $sa_gallery ) : ?>
       <div class="sa-pn__gallery sa-reveal">

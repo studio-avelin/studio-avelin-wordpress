@@ -25,8 +25,16 @@ $sa_project = array(
 		'Ansatz: Eine klare Angebotsübersicht mit viel Raum für Bild und Text, warme Typografie und eine ruhige Farbwelt. Die Seite führt von der ersten Neugier bis zur Terminanfrage, ohne zu drängen.',
 		'Ergebnis: Eine statisch umgesetzte Website mit eigener visueller Identität – unabhängig vom Designsystem von Studio Avelin und ohne WordPress. Seit Oktober 2026 ist sie unter hawaiimassage-zu-hause.de live.',
 	),
-	'hero'    => get_stylesheet_directory_uri() . '/assets/img/work/hawaiimassage/hero.jpg',
-	'gallery' => array( get_stylesheet_directory_uri() . '/assets/img/work/hawaiimassage/lomi.jpg', get_stylesheet_directory_uri() . '/assets/img/work/hawaiimassage/aromaoel.jpg', get_stylesheet_directory_uri() . '/assets/img/work/hawaiimassage/hotstone.jpg' ),
+	'hero'    => '',
+	'gallery' => array(),
+	// Platzhaltertext, noch nicht von der Kundin freigegeben. Solange 'approved' false ist,
+	// sehen nur eingeloggte Redakteur:innen das Zitat. Nach Freigabe auf true setzen.
+	'testimonial' => array(
+		'quote'    => 'Die Zusammenarbeit mit Studio Avelin hat von Anfang an Spaß gemacht. Michael hat genau verstanden, wie sich meine Massagen anfühlen sollen, und das in eine Website übersetzt, die ruhig und warm wirkt. Alles lief professionell, unkompliziert und immer auf Augenhöhe. Meine Kundinnen sprechen mich heute oft auf die Seite an.',
+		'author'   => 'Anja',
+		'role'     => 'Hawaiimassage zu Hause, Kelkheim',
+		'approved' => false,
+	),
 );
 
 set_query_var( 'sa_project', $sa_project );
