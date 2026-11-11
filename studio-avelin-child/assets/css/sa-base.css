@@ -1087,14 +1087,14 @@ body .sa-slash.sa-slash {
 
 
 /* ===========================================================================
-   Brand cursor: lime arrow with dark edge; inverted over links and buttons.
+   Brand cursor: lime dot (faint dark ring for light backgrounds); a bit larger over links.
    Text inputs keep the native I-beam. Touch devices are unaffected.
    Other rules use var(--sa-cursor-link, pointer) so they pick it up too.
    =========================================================================== */
 @media (hover: hover) and (pointer: fine) {
   :root {
-    --sa-cursor: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M4 2.5v16.2l4.3-4.2 2.9 6.6 2.9-1.3-2.8-6.4h6.1z" fill="%23B6FF00" stroke="%23111111" stroke-width="1.6" stroke-linejoin="round"/></svg>') 4 2, auto;
-    --sa-cursor-link: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M4 2.5v16.2l4.3-4.2 2.9 6.6 2.9-1.3-2.8-6.4h6.1z" fill="%23111111" stroke="%23B6FF00" stroke-width="1.6" stroke-linejoin="round"/></svg>') 4 2, pointer;
+    --sa-cursor: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10.0" cy="10.0" r="5" fill="%23B6FF00" stroke="%23111111" stroke-opacity=".55" stroke-width="1.2"/></svg>') 10 10, auto;
+    --sa-cursor-link: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16.0" cy="16.0" r="8.5" fill="%23B6FF00" stroke="%23111111" stroke-opacity=".55" stroke-width="1.2"/></svg>') 16 16, pointer;
   }
   html, body { cursor: var(--sa-cursor); }
   a, button, [role="button"], label, summary, select, .sa-btn, input[type="submit"], input[type="button"] {
