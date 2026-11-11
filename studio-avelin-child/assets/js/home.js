@@ -195,7 +195,7 @@
        draws a glowing wave; it feeds a damped ripple field (a small 2D wave
        equation on a coarse grid) that bends every band line it passes. When
        nobody plays, a faint autopilot wave drifts through as an invitation. */
-    var TRAIL_LIFE = 1.6;
+    var TRAIL_LIFE = 2.4;
     var trail = [];                                  /* {x, y, age, e} newest last */
     var head = { x: 0, y: 0, vx: 0, vy: 0, init: false };
     var target = { x: 0, y: 0 };
@@ -386,7 +386,7 @@
       var a = fh[i] + (fh[i + 1] - fh[i]) * fx;
       var b = fh[i + cols] + (fh[i + cols + 1] - fh[i + cols]) * fx;
       var h = a + (b - a) * fy;
-      return 64 * Math.tanh(h / 64);               /* soft saturation instead of a hard cap */
+      return 16 * Math.tanh(h / 16);               /* subtle: background lines only breathe a little */
     }
 
     function impulse(x, y, radius, strength, dirY) {
@@ -452,7 +452,7 @@
       if (trail.length > 160) trail.splice(0, trail.length - 160);
 
       var sf = Math.min(1, speed / 700);
-      if (sf > 0.02) impulse(head.x, head.y, small ? 70 : 105, 260 * sf * playEnergy, Math.max(-140, Math.min(140, head.vy * 0.16)) * playEnergy);
+      if (sf > 0.02) impulse(head.x, head.y, small ? 80 : 120, 70 * sf * playEnergy, Math.max(-40, Math.min(40, head.vy * 0.05)) * playEnergy);
 
       var sub = dt > 0.02 ? 2 : 1;
       for (var k = 0; k < sub; k++) stepField(dt / sub);
@@ -475,7 +475,7 @@
         for (var gy = Math.max(1, Math.floor(cy - rr * 2)); gy <= Math.min(rows - 2, Math.ceil(cy + rr * 2)); gy++) {
           for (var gx = Math.max(1, Math.floor(cx - rr * 2)); gx <= Math.min(cols - 2, Math.ceil(cx + rr * 2)); gx++) {
             var dx = gx - cx, dy = gy - cy;
-            fv[gy * cols + gx] -= 520 * Math.exp(-(dx * dx + dy * dy) / (2 * rr * rr));
+            fv[gy * cols + gx] -= 160 * Math.exp(-(dx * dx + dy * dy) / (2 * rr * rr));
           }
         }
         ripples.push({ x: x, y: y, life: 1 });
@@ -505,15 +505,15 @@
           var p = trail[i], a = trail[Math.max(0, i - 2)], b = trail[Math.min(n - 1, i + 2)];
           var nx = -(b.y - a.y), ny = b.x - a.x, len = Math.sqrt(nx * nx + ny * ny) || 1;
           var life = 1 - p.age / TRAIL_LIFE;
-          var amp = (5 + p.s * 16) * life;
-          var o = Math.sin(i * 0.28 - t * 5.2) * amp;
+          var amp = (1.5 + p.s * 5) * Math.min(1, life * 1.4);
+          var o = Math.sin(i * 0.09 - t * 1.6) * amp;
           pts.push({ x: p.x + (nx / len) * o, y: p.y + (ny / len) * o, life: life * p.e });
         }
         /* soft glow pass over the whole wave */
         ctx.beginPath();
         smoothPath(pts);
-        ctx.strokeStyle = "rgba(" + LIME + ", 0.07)";
-        ctx.lineWidth = 14;
+        ctx.strokeStyle = "rgba(" + LIME + ", 0.05)";
+        ctx.lineWidth = 6;
         ctx.stroke();
         /* core: drawn in short chunks so it can fade towards the tail */
         var chunk = 6;
@@ -523,26 +523,13 @@
           var lf = seg[seg.length - 1].life;
           ctx.beginPath();
           smoothPath(seg);
-          ctx.strokeStyle = "rgba(" + LIME + ", " + (0.92 * lf).toFixed(3) + ")";
-          ctx.lineWidth = 0.8 + 2.4 * lf;
+          /* even width; only the tail fades out (and the newest bit fades in softly) */
+          var fadeIn = Math.min(1, (n - 1 - i) / 10);
+          ctx.strokeStyle = "rgba(" + LIME + ", " + (0.85 * Math.min(1, lf * 1.6) * (0.35 + 0.65 * fadeIn)).toFixed(3) + ")";
+          ctx.lineWidth = 1.4;
           ctx.stroke();
         }
       }
-
-      /* the head: a soft lime point that breathes, bigger while playing */
-      var pulse = 0.5 + 0.5 * Math.sin(t * 3.2);
-      var hr = 2.4 + playEnergy * 2.2;
-      var glow = ctx.createRadialGradient(head.x, head.y, 0, head.x, head.y, 34 + pulse * 10);
-      glow.addColorStop(0, "rgba(" + LIME + ", " + (0.28 * playEnergy).toFixed(3) + ")");
-      glow.addColorStop(1, "rgba(" + LIME + ", 0)");
-      ctx.fillStyle = glow;
-      ctx.beginPath();
-      ctx.arc(head.x, head.y, 44, 0, 6.283);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(head.x, head.y, hr, 0, 6.283);
-      ctx.fillStyle = "rgba(" + LIME + ", " + (0.35 + 0.6 * playEnergy).toFixed(3) + ")";
-      ctx.fill();
 
       for (i = 0; i < ripples.length; i++) {
         var rp = ripples[i], k = 1 - rp.life;
