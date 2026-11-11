@@ -843,7 +843,12 @@ body.sa-home .sa-main { padding-top: 0; }
 
 .sa-stmt-outline {
   display: block;
-  color: #B6FF00;
+  width: fit-content;
+  color: #111111;
+  background-image: linear-gradient(transparent 60%, #B6FF00 60%, #B6FF00 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 0.06em;
 }
 
 /* Right Side: Three Navigation Columns */
@@ -899,7 +904,11 @@ body.sa-home .sa-main { padding-top: 0; }
 }
 
 .sa-footer-links a:hover {
-  color: #B6FF00;
+  color: #111111;
+  text-decoration: underline;
+  text-decoration-color: #B6FF00;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.25em;
 }
 
 /* Divider & Lime Segment Signature */
@@ -967,7 +976,11 @@ body.sa-home .sa-main { padding-top: 0; }
 }
 
 .sa-footer-bottom-right a:hover {
-  color: #B6FF00;
+  color: #111111;
+  text-decoration: underline;
+  text-decoration-color: #B6FF00;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.25em;
 }
 
 @media (min-width: 640px) {
