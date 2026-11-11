@@ -13,9 +13,9 @@
 			"defaultGradients": false,
 			"custom": true,
 			"palette": [
-				{ "slug": "base", "color": "#F2F2F2", "name": "Off White" },
+				{ "slug": "base", "color": "#E9E9E9", "name": "Off White" },
 				{ "slug": "surface", "color": "#F8F8F8", "name": "Surface" },
-				{ "slug": "contrast", "color": "#3D3D3D", "name": "Ink" },
+				{ "slug": "contrast", "color": "#1F1F1F", "name": "Ink" },
 				{ "slug": "contrast-soft", "color": "#2A2A27", "name": "Ink Soft" },
 				{ "slug": "muted", "color": "#6B6F76", "name": "Muted" },
 				{ "slug": "line", "color": "#DCDCDA", "name": "Line" },

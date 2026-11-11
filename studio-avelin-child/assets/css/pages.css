@@ -54,7 +54,7 @@
 }
 
 .sa-contact-form label {
-  color: var(--sa-ink, #3D3D3D);
+  color: var(--sa-ink, #1F1F1F);
   font-size: 0.8rem;
   font-weight: 650;
   letter-spacing: 0.08em;
@@ -76,7 +76,7 @@
   border: 1px solid rgba(61, 61, 61, 0.2);
   border-radius: 0;
   background: #fff;
-  color: var(--sa-ink, #3D3D3D);
+  color: var(--sa-ink, #1F1F1F);
   font: inherit;
   font-size: 1rem;
   line-height: 1.4;
@@ -92,7 +92,7 @@
 .sa-contact-form input:focus,
 .sa-contact-form select:focus,
 .sa-contact-form textarea:focus {
-  border-color: #3D3D3D;
+  border-color: #1F1F1F;
   box-shadow: 0 0 0 3px rgba(190, 242, 0, 0.38);
   outline: 0;
 }
@@ -113,22 +113,22 @@
   width: 1rem;
   height: 1rem;
   margin-top: 0.18rem;
-  accent-color: #3D3D3D;
+  accent-color: #1F1F1F;
 }
 
 .sa-contact-form__consent a,
 .sa-contact-page__aside a {
   color: inherit;
-  text-decoration-color: #bef200;
+  text-decoration-color: #C7F000;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.2em;
 }
 
 .sa-contact-form__submit {
   justify-self: start;
-  border: 1px solid #bef200;
-  background: #bef200;
-  color: #3D3D3D;
+  border: 1px solid #C7F000;
+  background: #C7F000;
+  color: #1F1F1F;
   cursor: pointer;
   font: inherit;
   font-size: 0.84rem;
@@ -141,8 +141,8 @@
 
 .sa-contact-form__submit:hover,
 .sa-contact-form__submit:focus-visible {
-  background: #d0ff22;
-  border-color: #d0ff22;
+  background: #C7F000;
+  border-color: #C7F000;
   transform: translateY(-2px);
 }
 
@@ -155,7 +155,7 @@
 }
 
 .sa-contact-page__aside {
-  border-top: 2px solid #bef200;
+  border-top: 2px solid #C7F000;
   background: #25282d;
   color: #f5f5f3;
   padding: 1.75rem;
@@ -183,7 +183,7 @@
 }
 
 .sa-contact-page__channels a:last-child {
-  color: #bef200;
+  color: #C7F000;
   font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -204,7 +204,7 @@
 
 .sa-contact-notice {
   margin: 0 0 1rem;
-  border-left: 4px solid #3D3D3D;
+  border-left: 4px solid #1F1F1F;
   background: rgba(61, 61, 61, 0.06);
   padding: 1rem 1.2rem;
   line-height: 1.55;
@@ -517,7 +517,7 @@
   font-weight: 300;
   line-height: 1.2;
   letter-spacing: -0.02em;
-  color: var(--sa-ink, #3D3D3D);
+  color: var(--sa-ink, #1F1F1F);
   margin: 0 0 1.75rem 0;
 }
 
@@ -580,7 +580,7 @@
   font-size: clamp(1.4rem, 2.5vw, 1.85rem);
   font-weight: 400;
   line-height: 1.25;
-  color: var(--sa-ink, #3D3D3D);
+  color: var(--sa-ink, #1F1F1F);
   margin-top: 0;
   margin-bottom: 1.75rem;
   letter-spacing: -0.01em;
@@ -590,7 +590,7 @@
   font-family: var(--sa-font-display, "Poppins", sans-serif);
   font-size: 1.15rem;
   font-weight: 500;
-  color: var(--sa-ink, #3D3D3D);
+  color: var(--sa-ink, #1F1F1F);
   margin-top: 1.75rem;
   margin-bottom: 0.75rem;
 }
@@ -608,12 +608,12 @@
 }
 
 .sa-legal-card strong {
-  color: var(--sa-ink, #3D3D3D);
+  color: var(--sa-ink, #1F1F1F);
   font-weight: 600;
 }
 
 .sa-legal-card a {
-  color: var(--sa-ink, #3D3D3D);
+  color: var(--sa-ink, #1F1F1F);
   text-decoration: none;
   border-bottom: 1px solid var(--sa-lime, #c7f000);
   transition: background 200ms ease;
@@ -648,7 +648,7 @@
   height: 5px;
   border-radius: 50%;
   background: var(--sa-lime, #c7f000);
-  border: 1px solid var(--sa-ink, #3D3D3D);
+  border: 1px solid var(--sa-ink, #1F1F1F);
 }
 
 .sa-legal-box {
@@ -663,7 +663,7 @@
   font-size: 0.9375rem !important;
   line-height: 1.65 !important;
   letter-spacing: 0.02em;
-  color: var(--sa-ink, #3D3D3D) !important;
+  color: var(--sa-ink, #1F1F1F) !important;
   margin: 0 !important;
 }
 
@@ -673,8 +673,8 @@
    ========================================================================== */
 
 body.sa-page--about {
-  background-color: #F2F2F2 !important;
-  color: #3D3D3D !important;
+  background-color: #E9E9E9 !important;
+  color: #1F1F1F !important;
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
   margin: 0;
   padding: 0;
@@ -696,7 +696,7 @@ body.sa-page--about {
   display: flex;
   align-items: center;
   border-bottom: 1px solid rgba(61, 61, 61, 0.15);
-  background: #F2F2F2;
+  background: #E9E9E9;
   position: relative;
   z-index: 10;
 }
@@ -714,12 +714,12 @@ body.sa-page--about {
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #3D3D3D;
+  color: #1F1F1F;
   text-decoration: none;
 }
 
 .sa-about-logo__underline {
-  border-bottom: 2px solid #3D3D3D;
+  border-bottom: 2px solid #1F1F1F;
   padding-bottom: 1px;
 }
 
@@ -738,7 +738,7 @@ body.sa-page--about {
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #3D3D3D;
+  color: #1F1F1F;
   text-decoration: none;
   padding-bottom: 4px;
   border-bottom: 2px solid transparent;
@@ -746,7 +746,7 @@ body.sa-page--about {
 }
 
 .sa-about-nav__link:hover {
-  color: #3D3D3D;
+  color: #1F1F1F;
   border-bottom-color: rgba(61, 61, 61, 0.4);
 }
 
@@ -772,8 +772,8 @@ body.sa-page--services .sa-main {
    ========================================================================== */
 
 body.sa-page--services {
-  background-color: #F2F2F2 !important;
-  color: #3D3D3D !important;
+  background-color: #E9E9E9 !important;
+  color: #1F1F1F !important;
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
@@ -798,7 +798,7 @@ body.sa-page--services {
 
 .sa-services-page-hero__intro p {
   margin: 0;
-  color: #3D3D3D;
+  color: #1F1F1F;
   font-size: 1.1rem;
   line-height: 1.65;
 }
@@ -907,7 +907,7 @@ body.sa-page--services {
   position: relative;
   padding: 0.7rem 0 0.7rem 1.25rem;
   border-bottom: 1px solid rgba(61, 61, 61, 0.09);
-  color: #3D3D3D;
+  color: #1F1F1F;
   font-size: 0.8rem;
   line-height: 1.5;
 }
@@ -1018,7 +1018,7 @@ body.sa-page--services {
 .sa-services-fit__body li {
   padding: 0.9rem 0;
   border-top: 1px solid rgba(61, 61, 61, 0.1);
-  color: #3D3D3D;
+  color: #1F1F1F;
   font-size: 0.875rem;
   line-height: 1.5;
 }
@@ -1041,7 +1041,7 @@ body.sa-page--services {
   gap: 0.75rem;
   padding-bottom: 0.35rem;
   border-bottom: 2px solid #C7F000;
-  color: #3D3D3D;
+  color: #1F1F1F;
   font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -1052,7 +1052,7 @@ body.sa-page--services {
 .sa-services-contact a:hover,
 .sa-services-contact a:focus-visible {
   color: #6F7174;
-  border-color: #3D3D3D;
+  border-color: #1F1F1F;
 }
 
 @media (max-width: 720px) {
@@ -1096,7 +1096,7 @@ body.sa-page--services {
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #3D3D3D;
+  color: #1F1F1F;
   margin-bottom: 1.25rem;
 }
 
@@ -1106,7 +1106,7 @@ body.sa-page--services {
   font-weight: 400;
   line-height: 0.98;
   letter-spacing: -0.025em;
-  color: #3D3D3D;
+  color: #1F1F1F;
   margin: 0 0 2.25rem 0;
 }
 
@@ -1123,7 +1123,7 @@ body.sa-page--services {
 .sa-about-intro p {
   font-size: 1.15rem;
   line-height: 1.6;
-  color: #3D3D3D;
+  color: #1F1F1F;
   margin-top: 0;
   margin-bottom: 1.5rem;
   font-weight: 400;
@@ -1177,7 +1177,7 @@ body.sa-page--services {
 .sa-about-value-icon {
   width: 22px;
   height: 22px;
-  color: #3D3D3D;
+  color: #1F1F1F;
 }
 
 .sa-about-value-icon svg {
@@ -1190,7 +1190,7 @@ body.sa-page--services {
   flex-direction: column;
   font-size: 0.84375rem;
   line-height: 1.35;
-  color: #3D3D3D;
+  color: #1F1F1F;
   font-weight: 500;
 }
 
@@ -1227,7 +1227,7 @@ body.sa-page--services {
 
 .sa-page .sa-about-cta-btn:hover,
 .sa-page .sa-about-cta-btn:focus-visible {
-  background: #D2FF00;
+  background: #C7F000;
   color: #0A0A0B;
   transform: translateY(-2px);
   box-shadow: 0 14px 30px -18px rgba(61, 61, 61, 0.5);
@@ -1250,7 +1250,7 @@ body.sa-page--services {
   gap: 0.65rem;
   padding-bottom: 0.3rem;
   border-bottom: 1px solid #C7F000;
-  color: #3D3D3D;
+  color: #1F1F1F;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -1261,7 +1261,7 @@ body.sa-page--services {
 .sa-about-cta-link:hover,
 .sa-about-cta-link:focus-visible {
   color: #6F7174;
-  border-color: #3D3D3D;
+  border-color: #1F1F1F;
 }
 
 /* Skills & Tools Section */
@@ -1276,7 +1276,7 @@ body.sa-page--services {
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #3D3D3D;
+  color: #1F1F1F;
   margin-bottom: 1.75rem;
 }
 
@@ -1319,7 +1319,7 @@ body.sa-page--services {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #3D3D3D;
+  color: #1F1F1F;
   margin: 0 0 1rem 0;
 }
 
@@ -1401,7 +1401,7 @@ body.sa-page--services {
     font-weight: 600;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: #3D3D3D;
+    color: #1F1F1F;
   }
 }
 
@@ -1483,7 +1483,7 @@ body.sa-page--services {
 .sa-exp-hero-note__text {
   font-size: 0.95rem;
   line-height: 1.55;
-  color: #3D3D3D;
+  color: #1F1F1F;
   margin: 0;
   font-weight: 500;
 }
@@ -1514,7 +1514,7 @@ body.sa-page--services {
 .sa-exp-filter-btn {
   background: transparent;
   border: 1px solid rgba(61, 61, 61, 0.18);
-  color: #3D3D3D;
+  color: #1F1F1F;
   font-family: "Inter", sans-serif;
   font-size: 0.75rem;
   font-weight: 600;
@@ -1534,7 +1534,7 @@ body.sa-page--services {
 
 .sa-exp-filter-btn:hover:not(.is-active) {
   border-color: #C7F000;
-  color: #3D3D3D;
+  color: #1F1F1F;
 }
 
 /* Grid & Cards */
@@ -1662,7 +1662,7 @@ body.sa-page--services {
   font-family: "Inter", sans-serif;
   font-size: 1.35rem;
   font-weight: 500;
-  color: #3D3D3D;
+  color: #1F1F1F;
   margin: 0 0 1rem 0;
 }
 
@@ -1695,7 +1695,7 @@ body.sa-page--services {
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #3D3D3D;
+  color: #1F1F1F;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1740,7 +1740,7 @@ body.sa-page--services {
   font-family: "Inter", sans-serif;
   font-size: clamp(2.5rem, 5vw, 4rem);
   font-weight: 400;
-  color: #3D3D3D;
+  color: #1F1F1F;
   margin: 1rem 0 1.5rem 0;
   letter-spacing: -0.02em;
 }
@@ -1888,7 +1888,7 @@ body.sa-page--services {
 }
 
 .sa-work-status-tag--live {
-  color: #3D3D3D;
+  color: #1F1F1F;
   border-color: rgba(199, 240, 0, 0.6);
 }
 
@@ -1905,7 +1905,7 @@ body.sa-page--services {
   height: 6px;
   border-radius: 50%;
   background: #C7F000;
-  border: 1px solid #3D3D3D;
+  border: 1px solid #1F1F1F;
   display: inline-block;
 }
 
@@ -1913,7 +1913,7 @@ body.sa-page--services {
   font-family: "Inter", sans-serif;
   font-size: clamp(2.25rem, 4vw, 3.25rem);
   font-weight: 500;
-  color: #3D3D3D;
+  color: #1F1F1F;
   margin: 0;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -1934,7 +1934,7 @@ body.sa-page--services {
   font-family: "Inter", sans-serif;
   font-size: 1.4rem;
   font-weight: 400;
-  color: #3D3D3D;
+  color: #1F1F1F;
   margin: 0 0 1.25rem 0;
   line-height: 1.25;
 }
@@ -1970,7 +1970,7 @@ body.sa-page--services {
 }
 
 .sa-work-detail-val {
-  color: #3D3D3D;
+  color: #1F1F1F;
   font-weight: 500;
 }
 
@@ -1984,7 +1984,7 @@ body.sa-page--services {
 }
 
 .sa-work-browser-bar {
-  background: #3D3D3D;
+  background: #1F1F1F;
   padding: 0.65rem 1rem;
   display: flex;
   align-items: center;
@@ -2104,7 +2104,7 @@ body.sa-page--services {
 .sa-work-note-card h4 {
   font-size: 0.9rem;
   font-weight: 600;
-  color: #3D3D3D;
+  color: #1F1F1F;
   margin: 0 0 0.35rem 0;
 }
 
@@ -2172,7 +2172,7 @@ body.sa-page--services {
 
 .sa-work-sec-preview--light {
   background: #E8ECEF;
-  color: #3D3D3D;
+  color: #1F1F1F;
 }
 
 .sa-work-stat-mockup {
@@ -2244,7 +2244,7 @@ body.sa-page--services {
 .sa-work-stau-body h4 {
   font-size: 1.1rem;
   font-weight: 500;
-  color: #3D3D3D;
+  color: #1F1F1F;
   margin: 0 0 0.35rem 0;
 }
 
@@ -2262,7 +2262,7 @@ body.sa-page--services {
 .sa-work-stau-tags span {
   font-size: 0.65rem;
   font-weight: 700;
-  color: #3D3D3D;
+  color: #1F1F1F;
   background: rgba(199, 240, 0, 0.3);
   padding: 0.2rem 0.5rem;
   letter-spacing: 0.1em;
@@ -2279,7 +2279,7 @@ body.sa-page--services {
   font-family: "Inter", sans-serif;
   font-size: 2rem;
   font-weight: 500;
-  color: #3D3D3D;
+  color: #1F1F1F;
   margin: 0;
   line-height: 1;
 }
@@ -2307,7 +2307,7 @@ body.sa-page--services {
   font-size: 0.78125rem;
   font-weight: 600;
   letter-spacing: 0.14em;
-  color: #3D3D3D;
+  color: #1F1F1F;
   display: flex;
   align-items: center;
   gap: 0.4rem;
@@ -2342,7 +2342,7 @@ body.sa-page--services {
   font-family: "Inter", sans-serif;
   font-size: clamp(2.5rem, 5vw, 4rem);
   font-weight: 400;
-  color: #3D3D3D;
+  color: #1F1F1F;
   margin: 0.75rem 0 0.5rem 0;
   letter-spacing: -0.02em;
 }
@@ -2369,7 +2369,7 @@ body.sa-page--services {
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #3D3D3D;
+  color: #1F1F1F;
   text-decoration: none;
   border-bottom: 2px solid #C7F000;
   padding-bottom: 0.35rem;
@@ -2378,7 +2378,7 @@ body.sa-page--services {
 
 .sa-work-contact-link:hover {
   color: #0A0A0B;
-  border-color: #3D3D3D;
+  border-color: #1F1F1F;
 }
 
 .sa-work-services-link {
@@ -2397,7 +2397,7 @@ body.sa-page--services {
 
 .sa-work-services-link:hover,
 .sa-work-services-link:focus-visible {
-  color: #3D3D3D;
+  color: #1F1F1F;
   border-color: #C7F000;
 }
 
@@ -2451,7 +2451,7 @@ body.sa-page--experiments .sa-exp-process-headline {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: #3D3D3D;
+  color: #1F1F1F;
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -2483,7 +2483,7 @@ body.sa-page--experiments .sa-exp-process-headline {
 
 .sa-page .sa-exp-single__title {
   margin: 0 0 1rem;
-  color: #3D3D3D;
+  color: #1F1F1F;
   font-family: var(--sa-font-display, "Poppins", sans-serif);
   font-size: clamp(2.25rem, 4vw, 3.5rem);
   font-weight: 400;
@@ -2493,7 +2493,7 @@ body.sa-page--experiments .sa-exp-process-headline {
 
 .sa-exp-single__desc {
   margin: 0 0 1.25rem;
-  color: #3D3D3D;
+  color: #1F1F1F;
   font-size: 1.1rem;
   line-height: 1.6;
 }

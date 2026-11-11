@@ -5,11 +5,11 @@
    =========================================================================== */
 
 .sa-front {
-  --sa-bg: #f2f2f2;
+  --sa-bg: #E9E9E9;
   --sa-surface: #ecebe6;
-  --sa-ink: #3D3D3D;
-  --sa-ink-soft: #2a2a27;
-  --sa-ink-900: #1b1b19;
+  --sa-ink: #1F1F1F;
+  --sa-ink-soft: #181818;
+  --sa-ink-900: #111111;
   --sa-muted: #6b6f76;
   --sa-muted-dark: rgba(242, 242, 242, 0.56);
   --sa-line: #dcdcda;
@@ -123,14 +123,14 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(242, 242, 242, 0.82);
+  background: rgba(233, 233, 233, 0.82);
   -webkit-backdrop-filter: saturate(140%) blur(12px);
   backdrop-filter: saturate(140%) blur(12px);
   transition: background 400ms ease, box-shadow 400ms ease;
 }
 
 .sa-front-header.is-stuck {
-  background: rgba(242, 242, 242, 0.94);
+  background: rgba(233, 233, 233, 0.94);
   box-shadow: 0 1px 0 0 var(--sa-line);
 }
 
@@ -596,7 +596,7 @@ a:hover .sa-btn__arrow {
 
 .sa-hero__cta:hover,
 .sa-hero__cta:focus-visible {
-  background: #d2ff00;
+  background: #C7F000;
   transform: translateY(-2px);
   box-shadow: 0 14px 30px -18px rgba(61, 61, 61, 0.5);
 }
@@ -1075,7 +1075,7 @@ img.sa-visual {
   width: 7.5rem;
   height: 7.5rem;
   background: #23262D;
-  border: 1px solid #3D3D3D;
+  border: 1px solid #1F1F1F;
   padding: 0.85rem;
   z-index: 2;
 }
@@ -1106,7 +1106,7 @@ img.sa-visual {
   font-size: clamp(1.75rem, 3.2vw, 2.5rem);
   font-weight: 400;
   line-height: 1.32;
-  color: var(--sa-ink, #3D3D3D);
+  color: var(--sa-ink, #1F1F1F);
 }
 
 .sa-about__body .sa-link-lime {
@@ -1116,7 +1116,7 @@ img.sa-visual {
   margin-top: 2.5rem;
   font-size: 0.95rem;
   font-weight: 500;
-  color: var(--sa-ink, #3D3D3D);
+  color: var(--sa-ink, #1F1F1F);
   text-decoration: none;
 }
 
@@ -2668,7 +2668,7 @@ body.sa-page--work .sa-workpage-cta__actions {
   position: relative;
   margin: clamp(3.5rem, 8vw, 6rem) 0 0;
   padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 6vw, 5rem);
-  background: var(--sa-ink-900);
+  background: #383838;
   color: #f2f2f2;
   border-radius: 4px;
   overflow: hidden;

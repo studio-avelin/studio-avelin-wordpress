@@ -21,10 +21,10 @@ Text Domain: studio-avelin-child
    --------------------------------------------------------------------------- */
 
 :root {
-  --sa-bg: #f2f2f2;
+  --sa-bg: #E9E9E9;
   --sa-surface: #f8f8f8;
-  --sa-ink: #3D3D3D;
-  --sa-ink-soft: #2a2a27;
+  --sa-ink: #1F1F1F;
+  --sa-ink-soft: #181818;
   --sa-muted: #6b6f76;
   --sa-line: #dcdcda;
   --sa-lime: #c7f000;
