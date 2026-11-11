@@ -27,13 +27,12 @@ $sa_project = array(
 	),
 	'hero'    => get_stylesheet_directory_uri() . '/assets/img/work/hawaiimassage/screen.jpg',
 	'gallery' => array(),
-	// Platzhaltertext, noch nicht von der Kundin freigegeben. Solange 'approved' false ist,
-	// sehen nur eingeloggte Redakteur:innen das Zitat. Nach Freigabe auf true setzen.
+	// Von Anja freigegeben am 11.11.2026.
 	'testimonial' => array(
 		'quote'    => 'Die Zusammenarbeit mit Studio Avelin hat von Anfang an Spaß gemacht. Michael hat genau verstanden, wie sich meine Massagen anfühlen sollen, und das in eine Website übersetzt, die ruhig und warm wirkt. Alles lief professionell, unkompliziert und immer auf Augenhöhe. Meine Kundinnen sprechen mich heute oft auf die Seite an.',
 		'author'   => 'Anja',
 		'role'     => 'Hawaiimassage zu Hause, Kelkheim',
-		'approved' => false,
+		'approved' => true,
 	),
 );
 
