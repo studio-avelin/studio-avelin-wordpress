@@ -762,7 +762,7 @@ body.sa-home .sa-main { padding-top: 0; }
   border-top: 1px solid rgba(61, 61, 61, 0.14);
   background-color: #D9D9D9 !important;
   color: #111111;
-  padding: 5rem 0 3rem;
+  padding: 3.25rem 0 2rem;
   font-family: var(--sa-font-display, "Geist", "Inter", sans-serif);
 }
 
@@ -783,8 +783,8 @@ body.sa-home .sa-main { padding-top: 0; }
 .sa-footer-main {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 3.5rem;
-  margin-bottom: 4.5rem;
+  gap: 2.5rem;
+  margin-bottom: 2.5rem;
 }
 
 @media (min-width: 1024px) {
@@ -805,7 +805,7 @@ body.sa-home .sa-main { padding-top: 0; }
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  margin-bottom: 1.75rem;
+  margin-bottom: 1rem;
 }
 
 .sa-footer-brand .sa-brand__dot {
@@ -925,7 +925,7 @@ body.sa-home .sa-main { padding-top: 0; }
 /* Divider & Lime Segment Signature */
 .sa-footer-divider-wrap {
   width: 100%;
-  margin-bottom: 2.25rem;
+  margin-bottom: 1.5rem;
 }
 
 .sa-footer-divider {

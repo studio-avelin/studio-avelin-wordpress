@@ -2470,7 +2470,7 @@ body.sa-home .sa-front-footer {
   background-color: var(--sa-ink-900) !important;
   color: var(--sa-bg);
   border-top: 0;
-  padding-block: clamp(4rem, 8vw, 6.5rem) clamp(2rem, 4vw, 3rem);
+  padding-block: clamp(2.75rem, 5vw, 4rem) clamp(1.5rem, 3vw, 2.25rem);
 }
 body.sa-home .sa-front-footer a { color: rgba(242, 242, 242, 0.82); }
 body.sa-home .sa-front-footer a:hover { color: var(--sa-bg); }
