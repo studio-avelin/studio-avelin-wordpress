@@ -191,11 +191,18 @@
     var inkFade = null, limeFade = null, hazeFade = null;
     var time = 0, rafId = null, running = false, last = 0, heroVisible = true;
 
-    /* Pointer wave: the cursor draws a lime wave, the bands bend around its wake. */
-    var TRAIL_LIFE = 1.3;               /* seconds a trail point lives */
-    var trail = [];                      /* {x, y, vx, vy, age} newest last */
-    var pointer = { x: 0, y: 0, vx: 0, vy: 0, has: false, lastT: 0 };
-    var wake = [];                       /* sampled trail points used for displacement */
+    /* Interactive wave: a soft lime "head" follows the pointer with a spring and
+       draws a glowing wave; it feeds a damped ripple field (a small 2D wave
+       equation on a coarse grid) that bends every band line it passes. When
+       nobody plays, a faint autopilot wave drifts through as an invitation. */
+    var TRAIL_LIFE = 1.6;
+    var trail = [];                                  /* {x, y, age, e} newest last */
+    var head = { x: 0, y: 0, vx: 0, vy: 0, init: false };
+    var target = { x: 0, y: 0 };
+    var lastInput = -1e9;                            /* time of last pointer input */
+    var playEnergy = 0;                              /* 0..1, how "awake" the head is */
+    var CELL = 26, cols = 0, rows = 0, fh = null, fv = null;
+    var ripples = [];                                /* click/tap rings for drawing */
 
     function rand(min, max) { return min + Math.random() * (max - min); }
 
@@ -354,89 +361,195 @@
       seedTraces();
       seedParticles();
       seedNodes();
+      buildField();
     }
 
-    function updateTrail(dt) {
+    function buildField() {
+      cols = Math.ceil(width / CELL) + 3;
+      rows = Math.ceil(height / CELL) + 3;
+      fh = new Float32Array(cols * rows);
+      fv = new Float32Array(cols * rows);
+      if (!head.init) {
+        head.x = target.x = width * 0.62;
+        head.y = target.y = height * 0.5;
+        head.init = true;
+      }
+    }
+
+    /* bilinear sample of the ripple field at canvas coords */
+    function fieldAt(x, y) {
+      var gx = x / CELL + 1, gy = y / CELL + 1;
+      if (gx < 0 || gy < 0 || gx >= cols - 1 || gy >= rows - 1) return 0;
+      var ix = gx | 0, iy = gy | 0, fx = gx - ix, fy = gy - iy, i = iy * cols + ix;
+      fx = fx * fx * (3 - 2 * fx);                 /* smoothstep: no creases at cell edges */
+      fy = fy * fy * (3 - 2 * fy);
+      var a = fh[i] + (fh[i + 1] - fh[i]) * fx;
+      var b = fh[i + cols] + (fh[i + cols + 1] - fh[i + cols]) * fx;
+      var h = a + (b - a) * fy;
+      return 64 * Math.tanh(h / 64);               /* soft saturation instead of a hard cap */
+    }
+
+    function impulse(x, y, radius, strength, dirY) {
+      var r = radius / CELL, cx = x / CELL + 1, cy = y / CELL + 1;
+      var x0 = Math.max(1, Math.floor(cx - r * 2)), x1 = Math.min(cols - 2, Math.ceil(cx + r * 2));
+      var y0 = Math.max(1, Math.floor(cy - r * 2)), y1 = Math.min(rows - 2, Math.ceil(cy + r * 2));
+      for (var gy = y0; gy <= y1; gy++) {
+        for (var gx = x0; gx <= x1; gx++) {
+          var dx = gx - cx, dy = gy - cy;
+          var g = Math.exp(-(dx * dx + dy * dy) / (2 * r * r));
+          if (g < 0.01) continue;
+          /* part the lines around the head and drag them with its motion */
+          var part = dy / (Math.abs(dy) + 0.9);
+          fv[gy * cols + gx] += g * (strength * part + dirY);
+        }
+      }
+    }
+
+    function stepField(dt) {
+      var C = 150, K = 5.5, D = 2.6, n = cols * rows, i, x, y, lap;
+      for (y = 1; y < rows - 1; y++) {
+        for (x = 1; x < cols - 1; x++) {
+          i = y * cols + x;
+          lap = fh[i - 1] + fh[i + 1] + fh[i - cols] + fh[i + cols] - 4 * fh[i];
+          fv[i] += (C * lap - K * fh[i] - D * fv[i]) * dt;
+        }
+      }
+      for (i = 0; i < n; i++) {
+        fh[i] += fv[i] * dt;
+        if (fh[i] > 400) fh[i] = 400; else if (fh[i] < -400) fh[i] = -400;
+      }
+    }
+
+    function updateInteraction(dt, t) {
+      if (!fh) return;
+      var idle = t - lastInput;
+      var playing = idle < 2.2;
+      if (!playing && idle > 4) {
+        /* autopilot: a slow lissajous drift, an invitation to play */
+        var at = t * 0.32;
+        target.x = width * (0.58 + Math.sin(at) * 0.3);
+        target.y = height * (0.5 + Math.sin(at * 1.7 + 1.1) * 0.26);
+      }
+      var wantEnergy = playing ? 1 : idle > 4 ? 0.42 : 0.15;
+      playEnergy += (wantEnergy - playEnergy) * (1 - Math.exp(-dt * 2.5));
+
+      /* spring the head towards the target: soft, slightly elastic */
+      var stiff = playing ? 14 : 3.2;
+      var px = head.x, py = head.y;
+      head.vx += (target.x - head.x) * stiff * stiff * dt;
+      head.vy += (target.y - head.y) * stiff * stiff * dt;
+      var damp = Math.exp(-dt * stiff * 1.55);
+      head.vx *= damp; head.vy *= damp;
+      head.x += head.vx * dt; head.y += head.vy * dt;
+      var speed = Math.sqrt(head.vx * head.vx + head.vy * head.vy);
+
+      var moved = Math.abs(head.x - px) + Math.abs(head.y - py);
+      if (moved > 0.6) trail.push({ x: head.x, y: head.y, age: 0, e: playEnergy, s: Math.min(1, speed / 900) });
       for (var i = trail.length - 1; i >= 0; i--) {
         trail[i].age += dt;
         if (trail[i].age > TRAIL_LIFE) trail.splice(i, 1);
       }
-      pointer.vx *= 0.9;
-      pointer.vy *= 0.9;
-      /* sample up to 7 trail points for the band displacement */
-      wake.length = 0;
-      var n = trail.length;
-      if (!n) return;
-      var stepI = Math.max(1, Math.floor(n / 7));
-      for (var k = n - 1; k >= 0 && wake.length < 7; k -= stepI) {
-        var p = trail[k];
-        var life = 1 - p.age / TRAIL_LIFE;
-        wake.push({ x: p.x, y: p.y, vy: p.vy, vx: p.vx, s: life * life });
+      if (trail.length > 160) trail.splice(0, trail.length - 160);
+
+      var sf = Math.min(1, speed / 700);
+      if (sf > 0.02) impulse(head.x, head.y, small ? 70 : 105, 260 * sf * playEnergy, Math.max(-140, Math.min(140, head.vy * 0.16)) * playEnergy);
+
+      var sub = dt > 0.02 ? 2 : 1;
+      for (var k = 0; k < sub; k++) stepField(dt / sub);
+
+      for (var r = ripples.length - 1; r >= 0; r--) {
+        ripples[r].life -= dt * 0.9;
+        if (ripples[r].life <= 0) ripples.splice(r, 1);
       }
     }
 
-    /* Vertical offset for a band point at (x, y): lines are pushed apart around
-       the wake and dragged along with its vertical motion. */
-    var RX = 230, RY = 150;
-    function wakeOffset(x, y) {
-      var off = 0;
-      for (var i = 0; i < wake.length; i++) {
-        var w = wake[i];
-        var dx = x - w.x;
-        if (dx > RX * 2.6 || dx < -RX * 2.6) continue;
-        var dy = y - w.y;
-        if (dy > RY * 2.6 || dy < -RY * 2.6) continue;
-        var g = Math.exp(-(dx * dx) / (2 * RX * RX) - (dy * dy) / (2 * RY * RY)) * w.s;
-        var push = dy / (Math.abs(dy) + 38);   /* smooth, no jump at dy = 0 */
-        off += g * (push * 52 + Math.max(-50, Math.min(50, w.vy * 0.05)));
-      }
-      return off;
-    }
-
-    function addPointer(clientX, clientY) {
+    function poke(clientX, clientY, strong) {
       var rect = wrap.getBoundingClientRect();
       var x = clientX - rect.left, y = clientY - rect.top;
-      if (x < 0 || y < 0 || x > width || y > height) return;
-      var now = performance.now();
-      if (pointer.has) {
-        var dtp = Math.max(8, now - pointer.lastT) / 1000;
-        pointer.vx = pointer.vx * 0.6 + ((x - pointer.x) / dtp) * 0.4;
-        pointer.vy = pointer.vy * 0.6 + ((y - pointer.y) / dtp) * 0.4;
-        var last = trail[trail.length - 1];
-        if (last && Math.abs(last.x - x) + Math.abs(last.y - y) < 5) return;
+      if (x < 0 || y < 0 || x > width || y > height) return false;
+      target.x = x; target.y = y;
+      lastInput = time;
+      if (strong) {
+        /* a click / tap drops a stone into the field */
+        var cx = x / CELL + 1, cy = y / CELL + 1, rr = (small ? 60 : 80) / CELL;
+        for (var gy = Math.max(1, Math.floor(cy - rr * 2)); gy <= Math.min(rows - 2, Math.ceil(cy + rr * 2)); gy++) {
+          for (var gx = Math.max(1, Math.floor(cx - rr * 2)); gx <= Math.min(cols - 2, Math.ceil(cx + rr * 2)); gx++) {
+            var dx = gx - cx, dy = gy - cy;
+            fv[gy * cols + gx] -= 520 * Math.exp(-(dx * dx + dy * dy) / (2 * rr * rr));
+          }
+        }
+        ripples.push({ x: x, y: y, life: 1 });
       }
-      pointer.x = x; pointer.y = y; pointer.has = true; pointer.lastT = now;
-      trail.push({ x: x, y: y, vx: pointer.vx, vy: pointer.vy, age: 0 });
-      if (trail.length > 90) trail.shift();
+      return true;
+    }
+
+    function smoothPath(pts) {
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (var i = 1; i < pts.length - 1; i++) {
+        ctx.quadraticCurveTo(pts[i].x, pts[i].y, (pts[i].x + pts[i + 1].x) / 2, (pts[i].y + pts[i + 1].y) / 2);
+      }
+      var l = pts[pts.length - 1];
+      ctx.lineTo(l.x, l.y);
     }
 
     function drawPointerWave(t) {
-      var n = trail.length;
-      if (n < 3) return;
-      var pts = [], i, p, nx, ny, len, amp, prev, next;
-      for (i = 0; i < n; i++) {
-        p = trail[i];
-        prev = trail[Math.max(0, i - 1)];
-        next = trail[Math.min(n - 1, i + 1)];
-        nx = -(next.y - prev.y); ny = next.x - prev.x;
-        len = Math.sqrt(nx * nx + ny * ny) || 1;
-        var life = 1 - p.age / TRAIL_LIFE;
-        /* the trail itself undulates: a travelling sine along its normal */
-        amp = Math.min(18, 4 + Math.sqrt(p.vx * p.vx + p.vy * p.vy) * 0.012) * life;
-        var o = Math.sin(i * 0.55 - t * 7) * amp;
-        pts.push({ x: p.x + (nx / len) * o, y: p.y + (ny / len) * o, life: life });
-      }
+      var n = trail.length, i;
       ctx.save();
       ctx.lineCap = "round";
-      ctx.shadowColor = "rgba(" + LIME + ", 0.55)";
-      ctx.shadowBlur = 14;
-      for (i = 1; i < pts.length - 1; i++) {
-        var a = pts[i - 1], b = pts[i], c = pts[i + 1];
+      ctx.lineJoin = "round";
+
+      if (n >= 4) {
+        /* the wave undulates along its normal; amplitude grows with speed */
+        var pts = [];
+        for (i = 0; i < n; i++) {
+          var p = trail[i], a = trail[Math.max(0, i - 2)], b = trail[Math.min(n - 1, i + 2)];
+          var nx = -(b.y - a.y), ny = b.x - a.x, len = Math.sqrt(nx * nx + ny * ny) || 1;
+          var life = 1 - p.age / TRAIL_LIFE;
+          var amp = (5 + p.s * 16) * life;
+          var o = Math.sin(i * 0.28 - t * 5.2) * amp;
+          pts.push({ x: p.x + (nx / len) * o, y: p.y + (ny / len) * o, life: life * p.e });
+        }
+        /* soft glow pass over the whole wave */
         ctx.beginPath();
-        ctx.moveTo((a.x + b.x) / 2, (a.y + b.y) / 2);
-        ctx.quadraticCurveTo(b.x, b.y, (b.x + c.x) / 2, (b.y + c.y) / 2);
-        ctx.strokeStyle = "rgba(" + LIME + ", " + (0.9 * b.life).toFixed(3) + ")";
-        ctx.lineWidth = 0.6 + 2.6 * b.life;
+        smoothPath(pts);
+        ctx.strokeStyle = "rgba(" + LIME + ", 0.07)";
+        ctx.lineWidth = 14;
+        ctx.stroke();
+        /* core: drawn in short chunks so it can fade towards the tail */
+        var chunk = 6;
+        for (i = 0; i < n - 1; i += chunk) {
+          var seg = pts.slice(i, Math.min(n, i + chunk + 1));
+          if (seg.length < 2) continue;
+          var lf = seg[seg.length - 1].life;
+          ctx.beginPath();
+          smoothPath(seg);
+          ctx.strokeStyle = "rgba(" + LIME + ", " + (0.92 * lf).toFixed(3) + ")";
+          ctx.lineWidth = 0.8 + 2.4 * lf;
+          ctx.stroke();
+        }
+      }
+
+      /* the head: a soft lime point that breathes, bigger while playing */
+      var pulse = 0.5 + 0.5 * Math.sin(t * 3.2);
+      var hr = 2.4 + playEnergy * 2.2;
+      var glow = ctx.createRadialGradient(head.x, head.y, 0, head.x, head.y, 34 + pulse * 10);
+      glow.addColorStop(0, "rgba(" + LIME + ", " + (0.28 * playEnergy).toFixed(3) + ")");
+      glow.addColorStop(1, "rgba(" + LIME + ", 0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(head.x, head.y, 44, 0, 6.283);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(head.x, head.y, hr, 0, 6.283);
+      ctx.fillStyle = "rgba(" + LIME + ", " + (0.35 + 0.6 * playEnergy).toFixed(3) + ")";
+      ctx.fill();
+
+      for (i = 0; i < ripples.length; i++) {
+        var rp = ripples[i], k = 1 - rp.life;
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, 8 + k * 120, 0, 6.283);
+        ctx.strokeStyle = "rgba(" + LIME + ", " + (0.55 * rp.life * rp.life).toFixed(3) + ")";
+        ctx.lineWidth = 1.5;
         ctx.stroke();
       }
       ctx.restore();
@@ -488,7 +601,7 @@
               Math.sin((x + travel) * 0.0125 + line.wobPhase + t * 0.7) *
               line.wob * 2.1;
             y = base + waveY(band, x + travel, t) * (0.72 + line.t * 0.56) + wob;
-            if (wake.length) y += wakeOffset(x, y);
+            if (fh) y += fieldAt(x, y);
             if (first) { ctx.moveTo(x, y); first = false; }
             else { ctx.lineTo(x, y); }
           }
@@ -579,7 +692,7 @@
         travel = t * band.speed * 26;
         x = width * nd.bx;
         y = band.y + (nd.line - 0.5) * band.spread + waveY(band, x + travel, t) * (0.72 + nd.line * 0.56);
-        if (wake.length) y += wakeOffset(x, y);
+        if (fh) y += fieldAt(x, y);
         pulse = 0.5 + 0.5 * Math.sin(t * nd.speed * 2 + nd.pulse);
         ctx.beginPath();
         ctx.arc(x, y, nd.r * (0.75 + pulse * 0.45), 0, 6.283);
@@ -608,7 +721,7 @@
 
     function render(dt) {
       ctx.clearRect(0, 0, width, height);
-      updateTrail(dt);
+      updateInteraction(dt, time);
       drawStructure();
       drawBands(time);
       drawTraces(time, dt);
@@ -639,10 +752,13 @@
     if (!reduceMotion) {
       var heroEl = canvas.closest(".sa-hero") || wrap;
       heroEl.addEventListener("pointermove", function (e) {
-        if (e.pointerType === "touch" && small) return;
-        addPointer(e.clientX, e.clientY);
+        if (e.pointerType === "touch") return;       /* touch: taps only, keep scrolling free */
+        poke(e.clientX, e.clientY, false);
       }, { passive: true });
-      heroEl.addEventListener("pointerleave", function () { pointer.has = false; }, { passive: true });
+      heroEl.addEventListener("pointerdown", function (e) {
+        if (e.target.closest && e.target.closest("a, button")) return;
+        poke(e.clientX, e.clientY, true);
+      }, { passive: true });
     }
 
     var resizeTimer = null;
