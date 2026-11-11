@@ -5,7 +5,7 @@
  * Expects $sa_project (array) before including this part:
  *   title, summary, status, role, stack, state
  *   description (array of paragraphs)
- *   link (url|''), link_display, link_label
+ *   link (url|''), link_display, link_label, link_term (optional, Standard: 'Live')
  *   hero (image url|''), gallery (array of image urls)
  */
 if ( ! defined( 'ABSPATH' ) ) {
@@ -80,7 +80,7 @@ $sa_link_ext  = ! empty( $sa_project['link'] ) && 0 === strpos( $sa_project['lin
           <div><dt>Stack</dt><dd><?php echo esc_html( $sa_project['stack'] ); ?></dd></div>
           <div><dt>Stand</dt><dd><?php echo esc_html( $sa_project['state'] ); ?></dd></div>
           <?php if ( ! empty( $sa_project['link'] ) ) : ?>
-            <div><dt>Live</dt><dd><a class="sa-textlink" href="<?php echo esc_url( $sa_project['link'] ); ?>"<?php echo $sa_link_ext ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>><?php echo esc_html( $sa_project['link_display'] ); ?> <span aria-hidden="true">&rarr;</span></a></dd></div>
+            <div><dt><?php echo esc_html( ! empty( $sa_project['link_term'] ) ? $sa_project['link_term'] : 'Live' ); ?></dt><dd><a class="sa-textlink" href="<?php echo esc_url( $sa_project['link'] ); ?>"<?php echo $sa_link_ext ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>><?php echo esc_html( $sa_project['link_display'] ); ?> <span aria-hidden="true">&rarr;</span></a></dd></div>
           <?php endif; ?>
         </dl>
       </aside>

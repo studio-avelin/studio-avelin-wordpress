@@ -30,10 +30,10 @@ $sa_clients = array(
 		'name'   => 'Bäckerei Curfs',
 		'full'   => 'Handwerksbäckerei',
 		'meta'   => 'Kundenprojekt · Website',
-		'status' => 'Live',
+		'status' => 'In Arbeit',
 		'text'   => 'Ein stilvoller digitaler Auftritt für eine kleine, handwerkliche Bäckerei – reduziert, ästhetikgetrieben und einfach zu pflegen.',
 		'url'    => $sa_home . 'work/baeckerei-curfs/',
-		'image'  => $sa_uri . '/assets/img/work/baeckerei-curfs/hero.jpg',
+		'image'  => '',
 		'tint'   => 'warm',
 	),
 );
