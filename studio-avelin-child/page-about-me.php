@@ -65,8 +65,7 @@ $sa_facts = array(
 			</p>
 			<p class="sa-phero__lede">
 				Fokussierung und ein Gespür fürs Wesentliche ziehen sich durch alles, was ich tue – auch
-				abseits der Arbeit, ob beim Laufen, auf Reisen oder beim Lesen. Mehr davon im
-				<a class="sa-lime-text" href="<?php echo esc_url( $sa_home . 'journal/' ); ?>">Journal</a>.
+				abseits der Arbeit, ob beim Laufen, auf Reisen oder beim Lesen.
 			</p>
 		</section>
 

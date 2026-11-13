@@ -43,7 +43,6 @@ $sa_home_url = trailingslashit( home_url( '/' ) );
 						<li><a href="<?php echo esc_url( $sa_home_url . 'work/' ); ?>">Projekte</a></li>
 						<li><a href="<?php echo esc_url( $sa_home_url . 'services/' ); ?>">Leistungen</a></li>
 						<li><a href="<?php echo esc_url( $sa_home_url . 'about-me/' ); ?>">Über mich</a></li>
-						<li><a href="<?php echo esc_url( $sa_home_url . 'journal/' ); ?>">Journal</a></li>
 					</ul>
 				</div>
 

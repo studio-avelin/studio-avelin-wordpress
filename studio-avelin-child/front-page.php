@@ -60,17 +60,6 @@ $sa_projects = array(
 	),
 );
 
-$sa_journal_posts = new WP_Query(
-	array(
-		'post_type'           => 'post',
-		'post_status'         => 'publish',
-		'posts_per_page'      => 3,
-		'orderby'             => 'date',
-		'order'               => 'DESC',
-		'no_found_rows'       => true,
-		'ignore_sticky_posts' => true,
-	)
-);
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -223,46 +212,6 @@ $sa_journal_posts = new WP_Query(
 			</div>
 		</div>
 	</section>
-
-	<!-- ============================ JOURNAL ============================ -->
-	<?php if ( $sa_journal_posts->have_posts() ) : ?>
-	<section class="sa-section sa-section--tint" id="journal" aria-labelledby="sa-journal-title">
-		<div class="sa-shell">
-			<span class="sa-sec-kicker sa-reveal">Notizen &amp; Texte</span>
-			<h2 class="sa-sec-title sa-reveal" id="sa-journal-title">Journal</h2>
-			<p class="sa-sec-intro sa-reveal">Notizen aus Design, Entwicklung und dem Studioalltag – und aus dem, was daneben passiert.</p>
-
-			<div class="sa-jrn sa-jrn--count-<?php echo (int) $sa_journal_posts->post_count; ?>">
-				<?php while ( $sa_journal_posts->have_posts() ) : ?>
-					<?php
-					$sa_journal_posts->the_post();
-					$sa_terms    = get_the_terms( get_the_ID(), 'category' );
-					$sa_category  = ( $sa_terms && ! is_wp_error( $sa_terms ) ) ? $sa_terms[0]->name : 'Journal';
-					$sa_excerpt  = get_the_excerpt();
-					?>
-					<a class="sa-jrn__item sa-reveal" href="<?php the_permalink(); ?>">
-						<?php if ( function_exists( 'sa_journal_post_cover' ) ) : ?>
-							<span class="sa-jrn__media"><?php sa_journal_post_cover( get_the_ID(), 'medium_large' ); ?></span>
-						<?php endif; ?>
-						<span class="sa-jrn__body">
-							<span class="sa-jrn__cat"><?php echo esc_html( $sa_category ); ?></span>
-							<span class="sa-jrn__t"><?php the_title(); ?></span>
-							<?php if ( $sa_excerpt ) : ?>
-								<span class="sa-jrn__d"><?php echo esc_html( wp_trim_words( $sa_excerpt, 20, '…' ) ); ?></span>
-							<?php endif; ?>
-							<span class="sa-jrn__date"><?php echo esc_html( get_the_date() ); ?></span>
-						</span>
-					</a>
-				<?php endwhile; ?>
-				<?php wp_reset_postdata(); ?>
-			</div>
-
-			<div class="sa-sec-foot sa-reveal">
-				<a class="sa-textlink" href="<?php echo esc_url( sa_journal_archive_url() ); ?>">Alle Notizen <span aria-hidden="true">&rarr;</span></a>
-			</div>
-		</div>
-	</section>
-	<?php endif; ?>
 
 	<!-- ============================ PROJEKT STARTEN ============================ -->
 	<section class="sa-section sa-section--dark sa-closing" id="contact" aria-labelledby="sa-closing-title">
