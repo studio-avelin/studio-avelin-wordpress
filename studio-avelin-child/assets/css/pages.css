@@ -1121,21 +1121,19 @@ body.sa-page--services {
   margin: 0 0 2.25rem 0;
 }
 
-/* Accent words: bright text with a lime underline bar (like "Create." in the footer). */
+/* Accent words: a lime marker behind the lower part of the word. On the dark
+   background it is slightly translucent so the white text stays readable. */
 .sa-lime-text {
   color: #FFFFFF !important;
   font-weight: inherit;
-  background-image: linear-gradient(var(--sa-lime, #B6FF00), var(--sa-lime, #B6FF00));
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 100% 0.09em;
-  padding-bottom: 0.06em;
+  background-image: linear-gradient(transparent 58%, rgba(182, 255, 0, 0.42) 58%, rgba(182, 255, 0, 0.42) 94%, transparent 94%);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
+  padding: 0 0.06em;
   text-decoration: none;
 }
-a.sa-lime-text { transition: background-size 250ms ease; }
-a.sa-lime-text:hover { background-size: 100% 0.18em; }
+a.sa-lime-text { transition: background-image 250ms ease; }
+a.sa-lime-text:hover { background-image: linear-gradient(transparent 58%, rgba(182, 255, 0, 0.7) 58%, rgba(182, 255, 0, 0.7) 94%, transparent 94%); }
 
 .sa-about-intro {
   max-width: 600px;
