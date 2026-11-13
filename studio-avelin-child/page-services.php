@@ -132,16 +132,7 @@ $sa_process = array(
 
 	</div>
 
-	<section class="sa-section sa-section--dark sa-ctaband sa-reveal">
-		<div class="sa-shell">
-			<span class="sa-sec-kicker">Projekt besprechen</span>
-			<h2 class="sa-ctaband__h">Du hast etwas im Kopf?</h2>
-			<p class="sa-ctaband__p">Erzähl mir, woran du arbeitest, was die Website leisten soll und wo du gerade stehst.</p>
-			<a class="sa-btn sa-btn--lime" href="<?php echo esc_url( $sa_home . 'contact/' ); ?>">
-				Projekt besprechen <span class="sa-btn__arrow" aria-hidden="true">&rarr;</span>
-			</a>
-		</div>
-	</section>
+	<?php get_template_part( 'parts/sa-ctaband', null, array( 'title' => 'Du hast etwas im Kopf?', 'text' => 'Erzähl mir, woran du arbeitest, was die Website leisten soll und wo du gerade stehst.' ) ); ?>
 </main>
 
 <?php get_template_part( 'parts/sa-footer' ); ?>

@@ -56,6 +56,7 @@ FILES=(
 	"assets/img/work/monroe/hero.jpg"
 	"parts/sa-header.php"
 	"parts/sa-project-note.php"
+	"parts/sa-ctaband.php"
   "parts/sa-footer.php"
 	"patterns/datenschutz.php"
 	"patterns/impressum.php"

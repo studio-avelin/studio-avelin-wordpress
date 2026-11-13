@@ -147,20 +147,7 @@ $sa_facts = array(
 
 	</div>
 
-	<section class="sa-section sa-section--dark sa-ctaband sa-reveal">
-		<div class="sa-shell">
-			<span class="sa-sec-kicker">Projekt besprechen</span>
-			<h2 class="sa-ctaband__h">Klingt nach einer Zusammenarbeit?</h2>
-			<p class="sa-ctaband__p">Erzähl mir, woran du arbeitest und was die Website leisten soll. Eine grobe Skizze reicht.</p>
-			<a class="sa-btn sa-btn--lime" href="<?php echo esc_url( $sa_home . 'contact/' ); ?>">
-				Projekt besprechen <span class="sa-btn__arrow" aria-hidden="true">&rarr;</span>
-			</a>
-			<div class="sa-ctaband__links">
-				<a class="sa-textlink" href="<?php echo esc_url( $sa_home . 'work/' ); ?>">Projekte ansehen <span aria-hidden="true">&rarr;</span></a>
-				<a class="sa-textlink" href="<?php echo esc_url( $sa_home . 'services/' ); ?>">Leistungen entdecken <span aria-hidden="true">&rarr;</span></a>
-			</div>
-		</div>
-	</section>
+	<?php get_template_part( 'parts/sa-ctaband', null, array( 'title' => 'Klingt nach einer Zusammenarbeit?', 'text' => 'Erzähl mir, woran du arbeitest und was die Website leisten soll. Eine grobe Skizze reicht.' ) ); ?>
 </main>
 
 <?php get_template_part( 'parts/sa-footer' ); ?>

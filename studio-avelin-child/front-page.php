@@ -214,31 +214,7 @@ $sa_projects = array(
 	</section>
 
 	<!-- ============================ PROJEKT STARTEN ============================ -->
-	<section class="sa-section sa-section--dark sa-closing" id="contact" aria-labelledby="sa-closing-title">
-		<div class="sa-shell">
-			<span class="sa-sec-kicker sa-reveal">Projekt besprechen</span>
-			<h2 class="sa-closing__h sa-reveal" id="sa-closing-title">Du hast eine Website im Kopf?</h2>
-			<p class="sa-closing__p sa-reveal">
-				Erzähl mir, woran du arbeitest, was die Website leisten soll und wo du im Prozess stehst.
-				Eine grobe Skizze reicht für den Anfang.
-			</p>
-
-			<ul class="sa-closing__brief sa-reveal">
-				<li><span class="sa-slash" aria-hidden="true">/</span>Deine Idee oder bestehende Website</li>
-				<li><span class="sa-slash" aria-hidden="true">/</span>Der gewünschte Umfang</li>
-				<li><span class="sa-slash" aria-hidden="true">/</span>Dein gewünschter Zeitrahmen</li>
-			</ul>
-
-			<a class="sa-btn sa-btn--light sa-reveal" href="<?php echo esc_url( $sa_home . 'contact/' ); ?>">
-				Projekt besprechen <span class="sa-btn__arrow" aria-hidden="true">&rarr;</span>
-			</a>
-
-			<div class="sa-closing__social sa-reveal">
-				<a href="https://www.instagram.com/studio_avelin" target="_blank" rel="noopener noreferrer">Instagram</a>
-				<a href="https://github.com/studio-avelin" target="_blank" rel="noopener noreferrer">GitHub</a>
-			</div>
-		</div>
-	</section>
+	<?php get_template_part( 'parts/sa-ctaband', null, array( 'title' => 'Du hast eine Website im Kopf?', 'text' => 'Erzähl mir, woran du arbeitest, was die Website leisten soll und wo du im Prozess stehst. Eine grobe Skizze reicht für den Anfang.', 'id' => 'contact' ) ); ?>
 
 </main>
 

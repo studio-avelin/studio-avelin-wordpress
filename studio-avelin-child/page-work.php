@@ -156,19 +156,7 @@ function sa_work_block( $p, $number, $cta ) {
 
 	</div>
 
-	<section class="sa-section sa-section--dark sa-ctaband sa-reveal">
-		<div class="sa-shell">
-			<span class="sa-sec-kicker">Sag hallo</span>
-			<h2 class="sa-ctaband__h">Du hast etwas im Kopf?</h2>
-			<p class="sa-ctaband__p">Lass uns sprechen, ob und wie ich dich begleiten kann.</p>
-			<a class="sa-btn sa-btn--lime" href="<?php echo esc_url( $sa_home . 'contact/' ); ?>">
-				Projekt besprechen <span class="sa-btn__arrow" aria-hidden="true">&rarr;</span>
-			</a>
-			<div class="sa-ctaband__links">
-				<a class="sa-textlink" href="<?php echo esc_url( $sa_home . 'services/' ); ?>">Leistungen entdecken <span aria-hidden="true">&rarr;</span></a>
-			</div>
-		</div>
-	</section>
+	<?php get_template_part( 'parts/sa-ctaband', null, array( 'title' => 'Du hast etwas im Kopf?', 'text' => 'Lass uns sprechen, ob und wie ich dich begleiten kann.' ) ); ?>
 </main>
 
 <?php get_template_part( 'parts/sa-footer' ); ?>
