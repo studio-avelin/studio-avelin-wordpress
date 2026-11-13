@@ -6,10 +6,10 @@
 
 .sa-front {
   --sa-bg: #F2F2F2;
-  --sa-surface: #EAEAEA;
+  --sa-surface: #E4E4E4;
   --sa-ink: #111111;
   --sa-ink-soft: #181818;
-  --sa-ink-900: #111111;
+  --sa-ink-900: #2B2B2B;
   --sa-muted: #6b6f76;
   --sa-muted-dark: rgba(242, 242, 242, 0.56);
   --sa-line: #DCDCDC;
@@ -2921,41 +2921,9 @@ body.sa-page--about .sa-afig { border-bottom: 0; }
 
 /* Hero: plain black, no glows – only the lime mouse line on the canvas. */
 body.sa-home .sa-hero__glow { display: none; }
-body.sa-home .sa-hero--dark { background: #111111; }
+body.sa-home .sa-hero--dark { background: #2B2B2B; }
 
-/* ===========================================================================
-   Softer rhythm (2026-11-13): the dark areas are rounded panels resting on the
-   off-white page instead of hard full-bleed blocks. Matching rounded corners
-   on project visuals, project heroes and the testimonial.
-   =========================================================================== */
-:root { --sa-panel-gap: clamp(8px, 1.2vw, 14px); --sa-panel-radius: clamp(22px, 2.6vw, 36px); }
-body.sa-home .sa-hero {
-  margin: var(--sa-panel-gap) var(--sa-panel-gap) 0;
-  border-radius: var(--sa-panel-radius);
-  min-height: calc(100svh - var(--sa-panel-gap) * 2);
-  isolation: isolate;
-}
-body.sa-home .sa-closing {
-  margin: 0 var(--sa-panel-gap) var(--sa-panel-gap);
-  border-radius: var(--sa-panel-radius);
-  overflow: hidden;
-}
-/* a small lime signal in the hero's bottom-right corner */
-body.sa-home .sa-hero::after {
-  content: "";
-  position: absolute;
-  right: clamp(1.25rem, 3vw, 2.5rem);
-  bottom: clamp(1.25rem, 3vw, 2.5rem);
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--sa-lime);
-  box-shadow: 0 0 0 6px rgba(182, 255, 0, 0.12);
-  animation: sa-pulse 2.8s ease-in-out infinite;
-}
-@keyframes sa-pulse { 50% { box-shadow: 0 0 0 12px rgba(182, 255, 0, 0); } }
-@media (prefers-reduced-motion: reduce) { body.sa-home .sa-hero::after { animation: none; } }
-
+/* Rounded corners on project visuals, project heroes and the testimonial. */
 .sa-front .sa-feat__visual { border-radius: 20px; overflow: hidden; }
 .sa-pn .sa-pn__hero { border-radius: 24px; }
 .sa-pn .sa-pn__quote { border-radius: 24px; }

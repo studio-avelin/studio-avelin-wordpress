@@ -769,7 +769,7 @@
     initNavIndicator();
     initNav();
     initAnchors();
-    initHeroField();
+    /* hero animation removed (2026-11-13): plain charcoal hero */
   }
 
   if (document.readyState === "loading") {
