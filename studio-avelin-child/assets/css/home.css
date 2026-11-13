@@ -2918,3 +2918,7 @@ body.sa-page--about .sa-afig { border-bottom: 0; }
   color: var(--sa-muted-dark);
 }
 .sa-front .sa-afig__facts dd { margin: 0; font-size: 1rem; }
+
+/* Hero: plain black, no glows – only the lime mouse line on the canvas. */
+body.sa-home .sa-hero__glow { display: none; }
+body.sa-home .sa-hero--dark { background: #111111; }

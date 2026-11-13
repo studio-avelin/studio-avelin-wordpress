@@ -424,13 +424,8 @@
       if (!fh) return;
       var idle = t - lastInput;
       var playing = idle < 2.2;
-      if (!playing && idle > 4) {
-        /* autopilot: a slow lissajous drift, an invitation to play */
-        var at = t * 0.32;
-        target.x = width * (0.58 + Math.sin(at) * 0.3);
-        target.y = height * (0.5 + Math.sin(at * 1.7 + 1.1) * 0.26);
-      }
-      var wantEnergy = playing ? 1 : idle > 4 ? 0.42 : 0.15;
+      /* mouse only: no autopilot, the line exists only while the mouse moves */
+      var wantEnergy = playing ? 1 : 0;
       playEnergy += (wantEnergy - playEnergy) * (1 - Math.exp(-dt * 2.5));
 
       /* spring the head towards the target: soft, slightly elastic */
@@ -467,6 +462,8 @@
       var rect = wrap.getBoundingClientRect();
       var x = clientX - rect.left, y = clientY - rect.top;
       if (x < 0 || y < 0 || x > width || y > height) return false;
+      /* after a pause the line starts right at the pointer, not from where it stopped */
+      if (time - lastInput > 1.2) { head.x = x; head.y = y; head.vx = head.vy = 0; }
       target.x = x; target.y = y;
       lastInput = time;
       if (strong) {
@@ -709,13 +706,8 @@
     function render(dt) {
       ctx.clearRect(0, 0, width, height);
       updateInteraction(dt, time);
-      drawStructure();
-      drawBands(time);
-      drawTraces(time, dt);
-      if (!small) {
-        drawParticles(time, dt);
-        drawNodes(time);
-      }
+      /* plain black hero: only the lime mouse line is drawn
+         (the wave field, traces, particles and nodes are switched off) */
       drawPointerWave(time);
     }
 
@@ -737,7 +729,11 @@
     if (!reduceMotion) start();
 
     if (!reduceMotion) {
-      /* no mouse interaction: the lime line only drifts on its own (autopilot) */
+      var heroEl = canvas.closest(".sa-hero") || wrap;
+      heroEl.addEventListener("pointermove", function (e) {
+        if (e.pointerType === "touch") return;
+        poke(e.clientX, e.clientY, false);
+      }, { passive: true });
     }
 
     var resizeTimer = null;
