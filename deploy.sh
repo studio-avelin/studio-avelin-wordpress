@@ -20,7 +20,6 @@ FILES=(
   "front-page.php"
   "functions.php"
   "404.php"
-	"single.php"
 	"single-experiment.php"
 	"page-experiments.php"
 	"page-about-me.php"
@@ -60,19 +59,12 @@ FILES=(
   "parts/sa-footer.php"
 	"patterns/datenschutz.php"
 	"patterns/impressum.php"
-  "inc/sa-journal.php"
-  "journal/post-cover.php"
-  "journal/template-card.php"
-  "journal/header.php"
-  "journal/footer.php"
 	"assets/css/sa-fonts.css"
 	"assets/css/sa-base.css"
-  "assets/css/sa-journal.css"
 	"assets/css/home.css"
 	"assets/css/pages.css"
 	"assets/js/home.js"
 	"assets/js/sa-cursor-wave.js"
-  "assets/js/sa-journal.js"
 	"assets/fonts/poppins-300-latin.woff2"
 	"assets/fonts/poppins-300-latin-ext.woff2"
 	"assets/fonts/poppins-400-latin.woff2"
@@ -166,7 +158,6 @@ foreach file $files {
 
 foreach directory [list \
   "$remote_dir/inc" \
-  "$remote_dir/journal" \
   "$remote_dir/parts" \
 	"$remote_dir/patterns" \
   "$remote_dir/assets" \
