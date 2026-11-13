@@ -3105,3 +3105,18 @@ body.sa-home .sa-section--dark .sa-closing__brief li, body.sa-home .sa-closing__
 body.sa-home .sa-hero__claim { font-size: clamp(0.85rem, 1.1vw, 0.95rem) !important; letter-spacing: 0.16em !important; color: #C9CBCF !important; }
 body.sa-home .sa-hero__claim span { color: #FFFFFF !important; }
 body.sa-home .sa-hero__eyebrow { color: #C9CBCF !important; }
+
+/* ===========================================================================
+   Readable running text everywhere (2026-11-13): every paragraph in the
+   content area uses the size of the "Du hast eine Website im Kopf?" text.
+   Labels (kickers, meta, claims) keep their own small caps size.
+   =========================================================================== */
+body.sa-front .sa-main p:not([class*="kicker"]):not([class*="meta"]):not([class*="eyebrow"]):not([class*="claim"]):not([class*="label"]):not([class*="status"]):not(.sa-pn__subtitle) {
+  font-size: clamp(1.1rem, 1.4vw, 1.3rem) !important;
+  line-height: 1.6 !important;
+}
+body.sa-front .sa-main li:not([class*="nav"]) { font-size: clamp(1rem, 1.2vw, 1.12rem); line-height: 1.55; }
+body.sa-front .sa-main section:not(.sa-section--dark) p:not([class*="kicker"]):not([class*="meta"]):not([class*="eyebrow"]):not([class*="claim"]):not([class*="label"]) { color: #D2D4D7; }
+body.sa-front .sa-main .sa-sec-intro,
+body.sa-front .sa-main .sa-hero__lead,
+body.sa-front .sa-main .sa-phero__lede { max-width: 40rem; }
