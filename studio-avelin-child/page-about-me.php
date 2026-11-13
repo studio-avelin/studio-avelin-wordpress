@@ -66,6 +66,8 @@ $sa_facts = array(
 			<p class="sa-phero__lede">
 				Fokussierung und ein Gespür fürs Wesentliche ziehen sich durch alles, was ich tue – auch
 				abseits der Arbeit, ob beim Laufen, auf Reisen oder beim Lesen.
+				Persönliches dazu schreibe ich in meinem Journal auf
+				<a class="sa-lime-text" href="https://michaelfiebus.de/" target="_blank" rel="noopener">michaelfiebus.de</a>.
 			</p>
 		</section>
 
