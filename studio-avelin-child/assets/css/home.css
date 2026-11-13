@@ -2927,3 +2927,23 @@ body.sa-home .sa-hero--dark { background: #2B2B2B; }
 .sa-front .sa-feat__visual { border-radius: 20px; overflow: hidden; }
 .sa-pn .sa-pn__hero { border-radius: 24px; }
 .sa-pn .sa-pn__quote { border-radius: 24px; }
+
+/* ===========================================================================
+   Light accents in the dark mood: the call-to-action bands ("Projekt
+   besprechen") are light grey panels with charcoal type.
+   =========================================================================== */
+.sa-front .sa-section--dark { background: #D9D9D9; color: #2B2B2B; }
+.sa-front .sa-section--dark h2,
+.sa-front .sa-section--dark .sa-closing__h,
+.sa-front .sa-section--dark .sa-ctaband__h { color: #222222; }
+.sa-front .sa-section--dark .sa-sec-kicker,
+.sa-front .sa-section--dark .sa-sec-intro,
+.sa-front .sa-section--dark .sa-closing__p,
+.sa-front .sa-section--dark .sa-ctaband__p,
+body.sa-home .sa-section--dark .sa-sec-kicker,
+body.sa-home .sa-closing__brief li { color: #55585C; }
+.sa-front .sa-section--dark .sa-slash { color: #2B2B2B !important; }
+.sa-front .sa-section--dark a:not(.sa-btn),
+.sa-front .sa-section--dark .sa-textlink { color: #2B2B2B; }
+.sa-front .sa-section--dark .sa-btn--light { background: #2B2B2B; color: #F2F2F2; border-color: #2B2B2B; }
+.sa-front .sa-section--dark .sa-btn--light:hover { background: #111111; }

@@ -1122,9 +1122,20 @@ body.sa-page--services {
 }
 
 .sa-lime-text {
-  color: var(--sa-lime, #B6FF00) !important;
-  font-weight: 400;
+  color: #FFFFFF !important;
+  font-weight: inherit;
 }
+/* Headlines with an accent: the line itself steps back to grey,
+   the accent words stay bright – light accents instead of lime. */
+h1:has(.sa-lime-text), h2:has(.sa-lime-text), p:has(> .sa-lime-text) .sa-proc-word:not(.sa-lime-text) { color: #8E9196; }
+h1:has(.sa-lime-text), h2:has(.sa-lime-text) { color: #8E9196 !important; }
+a.sa-lime-text {
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a.sa-lime-text:hover { text-decoration-color: #FFFFFF; }
 
 .sa-about-intro {
   max-width: 600px;
