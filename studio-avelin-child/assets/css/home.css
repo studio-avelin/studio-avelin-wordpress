@@ -2947,3 +2947,66 @@ body.sa-home .sa-closing__brief li { color: #55585C; }
 .sa-front .sa-section--dark .sa-textlink { color: #2B2B2B; }
 .sa-front .sa-section--dark .sa-btn--light { background: #2B2B2B; color: #F2F2F2; border-color: #2B2B2B; }
 .sa-front .sa-section--dark .sa-btn--light:hover { background: #111111; }
+
+/* ===========================================================================
+   Section rhythm (2026-11-13): charcoal and grey alternate section by section,
+   the call-to-action band is the one light-grey accent, the footer sits
+   deepest. No hairlines between sections – the tone change is the divider.
+     charcoal  #262626   (hero / page heads / odd sections)
+     grey      #383838   (even sections)
+     light     #D9D9D9   (CTA band)
+     deep      #1E1E1E   (footer)
+   =========================================================================== */
+body.sa-front,
+body.sa-front .sa-main,
+body.sa-home .sa-hero--dark { background-color: #262626; }
+.sa-front .sa-main > section { border-bottom: 0 !important; border-top: 0 !important; }
+.sa-front .sa-main > section.sa-section:nth-of-type(odd):not(.sa-section--dark) { background: #262626; }
+.sa-front .sa-main > section.sa-section:nth-of-type(even):not(.sa-section--dark) { background: #383838; }
+.sa-front .sa-main > section.sa-section:nth-of-type(even):not(.sa-section--dark) .sa-feat__visual { box-shadow: 0 40px 90px -50px rgba(0, 0, 0, 0.6); }
+.sa-front-footer { background-color: #1E1E1E !important; border-top: 0 !important; }
+body.sa-home.is-scrolled .sa-front-header,
+body:not(.sa-home) .sa-front-header { background-color: rgba(38, 38, 38, 0.94) !important; }
+/* Inner pages: sections live inside .sa-shell – the tone runs full-bleed via
+   an outward box-shadow clipped to the section's own height. */
+.sa-front .sa-shell > section { border-bottom: 0 !important; border-top: 0 !important; }
+.sa-front .sa-shell > section.sa-section:nth-of-type(even) {
+  background: #383838;
+  box-shadow: 0 0 0 100vmax #383838;
+  clip-path: inset(0 -100vmax);
+}
+.sa-front .sa-shell > section.sa-section:nth-of-type(odd) {
+  background: #262626;
+  box-shadow: 0 0 0 100vmax #262626;
+  clip-path: inset(0 -100vmax);
+}
+/* CTA band tiles readable on light grey */
+body.sa-home .sa-section--dark .sa-closing__brief li {
+  background: rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  color: #2B2B2B;
+}
+
+/* No boxes (2026-11-13): content sits directly on the section tone,
+   separated only by hairlines. */
+.sa-front .sa-arc__item,
+.sa-arc__item { background: transparent !important; }
+.sa-front .sa-afig__panel { background: transparent !important; border-radius: 0; padding-inline: 0 !important; box-shadow: none !important; }
+body.sa-home .sa-about2__mark { background: transparent !important; padding-left: 0; }
+body.sa-home .sa-section--dark .sa-closing__brief li,
+body.sa-home .sa-closing__brief li { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.sa-front .sa-legal-box,
+.sa-front .sa-work-note-card,
+.sa-front .sa-work-sec-card,
+.sa-front .sa-exp-card,
+.sa-front .sa-contact-notice,
+.sa-front .sa-legal-hero__meta {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(237, 237, 237, 0.14) !important;
+  border-radius: 0 !important;
+  padding-inline: 0 !important;
+}
+
+body.sa-home .sa-closing__brief { background: transparent !important; border: 0 !important; box-shadow: none !important; }
