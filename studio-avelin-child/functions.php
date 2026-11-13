@@ -618,3 +618,33 @@ add_action( 'phpmailer_init', 'sa_child_configure_ionos_smtp' );
 
 require_once get_stylesheet_directory() . '/inc/sa-diag.php';
 require_once get_stylesheet_directory() . '/inc/sa-journal.php';
+
+/**
+ * The Journal moved to https://michaelfiebus.de (2026-11-13).
+ * Every old Journal URL – archive, entries, categories, tags, feeds – answers
+ * with a permanent redirect to the matching address there.
+ */
+function sa_child_journal_moved_redirect() {
+	$target = 'https://michaelfiebus.de/';
+	$path   = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
+	$old_slugs = array( 'ein-now-playing-display-fur-den-wohnzimmer-musik-stack' => 'now-playing-display-on-debian-on-macbook-pro' );
+
+	if ( is_singular( 'post' ) ) {
+		$slug = get_post_field( 'post_name', get_queried_object_id() );
+		wp_redirect( $target . $slug . '/', 301 );
+		exit;
+	}
+	if ( 'journal' === $path || 0 === strpos( $path, 'journal/' ) ) {
+		$rest = trim( substr( $path, strlen( 'journal' ) ), '/' );
+		if ( isset( $old_slugs[ $rest ] ) ) {
+			$rest = $old_slugs[ $rest ];
+		}
+		wp_redirect( $target . ( '' !== $rest ? $rest . '/' : '' ), 301 );
+		exit;
+	}
+	if ( ( is_home() && ! is_front_page() ) || is_category() || is_tag() ) {
+		wp_redirect( $target, 301 );
+		exit;
+	}
+}
+add_action( 'template_redirect', 'sa_child_journal_moved_redirect', 1 );
