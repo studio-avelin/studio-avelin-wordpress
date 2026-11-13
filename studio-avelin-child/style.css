@@ -21,12 +21,12 @@ Text Domain: studio-avelin-child
    --------------------------------------------------------------------------- */
 
 :root {
-  --sa-bg: #F2F2F2;
-  --sa-surface: #f8f8f8;
-  --sa-ink: #111111;
-  --sa-ink-soft: #181818;
-  --sa-muted: #6b6f76;
-  --sa-line: #DCDCDC;
+  --sa-bg: #2B2B2B;
+  --sa-surface: #313131;
+  --sa-ink: #EDEDED;
+  --sa-ink-soft: #F7F7F7;
+  --sa-muted: #A3A6AB;
+  --sa-line: #3A3A3A;
   --sa-lime: #B6FF00;
 
   --sa-font-display: "Poppins", "Helvetica Neue", Arial, sans-serif;

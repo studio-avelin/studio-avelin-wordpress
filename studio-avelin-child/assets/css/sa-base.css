@@ -7,12 +7,12 @@
 .sa-page,
 .sa-front-header,
 .sa-front-footer {
-  --sa-front-bg: #F2F2F2;
-  --sa-front-ink: #111111;
-  --sa-front-muted: rgba(61, 61, 61, 0.66);
-  --sa-front-soft: rgba(61, 61, 61, 0.08);
-  --sa-front-line: rgba(61, 61, 61, 0.14);
-  --sa-front-card: #FAFAFA;
+  --sa-front-bg: #2B2B2B;
+  --sa-front-ink: #EDEDED;
+  --sa-front-muted: rgba(237, 237, 237, 0.66);
+  --sa-front-soft: rgba(237, 237, 237, 0.08);
+  --sa-front-line: rgba(237, 237, 237, 0.14);
+  --sa-front-card: #333333;
   --sa-front-lime: #B6FF00;
   background: var(--sa-front-bg);
   color: var(--sa-front-ink);
@@ -148,8 +148,8 @@ body:has(.sa-page) .wp-site-blocks > footer:not(.sa-front-footer) {
   z-index: 1000;
   width: 100%;
   height: 90px;
-  background-color: #F2F2F2 !important;
-  border-bottom: 1px solid rgba(61, 61, 61, 0.12);
+  background-color: #2B2B2B !important;
+  border-bottom: 1px solid rgba(237, 237, 237, 0.12);
   display: flex;
   align-items: center;
   backdrop-filter: none !important;
@@ -191,7 +191,7 @@ body.admin-bar .sa-front-header {
   align-items: center;
   gap: 0.5rem;
   text-decoration: none;
-  color: #111111;
+  color: #EDEDED;
   background: none !important;
 }
 
@@ -283,10 +283,10 @@ body.is-scrolled .sa-brand__slash {
   font-family: var(--sa-font-display, "Poppins", sans-serif);
   font-size: 0.9rem;
   font-weight: 500;
-  color: #111111;
+  color: #EDEDED;
   text-decoration: none;
   padding: 0.6rem 1.15rem;
-  border: 1px solid rgba(61, 61, 61, 0.22);
+  border: 1px solid rgba(237, 237, 237, 0.22);
   border-radius: 999px;
   transition: border-color 200ms ease, background-color 200ms ease, transform 200ms ease;
 }
@@ -294,8 +294,9 @@ body.is-scrolled .sa-brand__slash {
 .sa-nav-cta:hover,
 .sa-nav-cta:focus-visible,
 .sa-nav-cta.is-active {
-  border-color: #111111;
-  background: rgba(255, 255, 255, 0.6);
+  border-color: var(--sa-lime, #B6FF00);
+  background: var(--sa-lime, #B6FF00);
+  color: #111111 !important;
 }
 
 .sa-nav-cta .sa-btn__arrow {
@@ -313,14 +314,14 @@ body.is-scrolled .sa-brand__slash {
 }
 
 .sa-mobile-menu .sa-mobile-menu__link--cta {
-  color: #111111;
+  color: #EDEDED;
 }
 
 .sa-front-nav__link {
   font-family: var(--sa-font-display, "Geist", "Inter", sans-serif);
   font-size: 0.9375rem;
   font-weight: 500;
-  color: #111111;
+  color: #EDEDED;
   text-decoration: none;
   text-shadow: 0 0 0 transparent;
   transition: text-shadow 220ms ease;
@@ -331,7 +332,7 @@ body.is-scrolled .sa-brand__slash {
 
 .sa-front-nav__link:hover,
 .sa-front-nav__link.is-active {
-  color: #111111;
+  color: #EDEDED;
   font-weight: 500;
   text-shadow: 0.25px 0 0 currentColor, -0.25px 0 0 currentColor;
 }
@@ -343,7 +344,7 @@ body.is-scrolled .sa-brand__slash {
   left: 0;
   right: 0;
   height: 1px;
-  background-color: rgba(61, 61, 61, 0.14);
+  background-color: rgba(237, 237, 237, 0.14);
   pointer-events: none;
 }
 
@@ -376,7 +377,7 @@ body.is-scrolled .sa-brand__slash {
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #111111;
+  color: #EDEDED;
   cursor: var(--sa-cursor-link, pointer);
   padding: 0.5rem 0;
 }
@@ -399,7 +400,7 @@ body.is-scrolled .sa-brand__slash {
   bottom: 0;
   left: 0;
   right: 0;
-  background-color: #F2F2F2;
+  background-color: #2B2B2B;
   padding: clamp(2rem, 7vh, 4.5rem) 2rem 2.5rem;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -438,7 +439,7 @@ body.sa-menu-open {
   font-family: var(--sa-font-display, "Geist", "Inter", sans-serif);
   font-size: 1.5rem;
   font-weight: 500;
-  color: #111111;
+  color: #EDEDED;
   text-decoration: none;
   display: inline-block;
   position: relative;
@@ -476,32 +477,32 @@ body.sa-home .sa-nav-cta { border-color: rgba(242, 242, 242, 0.4); }
 body.sa-home .sa-nav-baseline { background-color: rgba(242, 242, 242, 0.22); }
 
 body.sa-home.is-scrolled .sa-front-header {
-  background: rgba(242, 242, 242, 0.92) !important;
+  background: rgba(43, 43, 43, 0.92) !important;
   -webkit-backdrop-filter: saturate(150%) blur(14px);
   backdrop-filter: saturate(150%) blur(14px);
-  border-bottom-color: rgba(61, 61, 61, 0.12);
+  border-bottom-color: rgba(237, 237, 237, 0.12);
 }
 body.sa-home.is-scrolled .sa-front-header,
 body.sa-home.is-scrolled .sa-brand,
 body.sa-home.is-scrolled .sa-front-nav__link,
 body.sa-home.is-scrolled .sa-nav-cta,
 body.sa-home.is-scrolled .sa-nav-toggle {
-  color: #111111;
+  color: #EDEDED;
 }
-body.sa-home.is-scrolled .sa-nav-cta { border-color: rgba(61, 61, 61, 0.22); }
+body.sa-home.is-scrolled .sa-nav-cta { border-color: rgba(237, 237, 237, 0.22); }
 
 /* Homepage: while the mobile menu is open, dock the header solid so the
    toggle and brand stay legible against the light panel. */
 body.sa-home.sa-menu-open .sa-front-header {
-  background: #F2F2F2 !important;
-  border-bottom-color: rgba(61, 61, 61, 0.12);
+  background: #2B2B2B !important;
+  border-bottom-color: rgba(237, 237, 237, 0.12);
 }
 body.sa-home.sa-menu-open .sa-front-header,
 body.sa-home.sa-menu-open .sa-brand,
 body.sa-home.sa-menu-open .sa-nav-toggle {
-  color: #111111;
+  color: #EDEDED;
 }
-body.sa-home.is-scrolled .sa-nav-baseline { background-color: rgba(61, 61, 61, 0.14); }
+body.sa-home.is-scrolled .sa-nav-baseline { background-color: rgba(237, 237, 237, 0.14); }
 
 /* the homepage hero already carries big top padding, so the fixed header
    does not need to reserve layout space */
@@ -517,8 +518,8 @@ body.sa-home .sa-main { padding-top: 0; }
 
 .sa-front-grid {
   background-image:
-    linear-gradient(to right, rgba(61, 61, 61, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(61, 61, 61, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(237, 237, 237, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(237, 237, 237, 0.06) 1px, transparent 1px);
   background-position: -1px -1px;
   background-size: 48px 48px;
 }
@@ -587,7 +588,7 @@ body.sa-home .sa-main { padding-top: 0; }
   width: 2.5rem;
   height: 1px;
   border-radius: 0;
-  background: rgba(61, 61, 61, 0.5);
+  background: rgba(237, 237, 237, 0.5);
 }
 
 .sa-front-highlight {
@@ -620,7 +621,7 @@ body.sa-home .sa-main { padding-top: 0; }
   border-radius: 0;
   padding: 0 1.5rem;
   background: var(--sa-front-lime);
-  color: var(--sa-front-ink);
+  color: #111111;
   transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1),
     background-color 300ms ease, box-shadow 400ms ease;
 }
@@ -629,7 +630,7 @@ body.sa-home .sa-main { padding-top: 0; }
 .sa-page .sa-front-button:focus-visible {
   background: #B6FF00;
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px -18px rgba(61, 61, 61, 0.5);
+  box-shadow: 0 14px 30px -18px rgba(237, 237, 237, 0.5);
 }
 
 .sa-front-button span,
@@ -759,9 +760,9 @@ body.sa-home .sa-main { padding-top: 0; }
 /* ---------- Footer ---------- */
 
 .sa-front-footer {
-  border-top: 1px solid rgba(61, 61, 61, 0.14);
-  background-color: #F2F2F2 !important;
-  color: #111111;
+  border-top: 1px solid rgba(237, 237, 237, 0.14);
+  background-color: #2B2B2B !important;
+  color: #EDEDED;
   padding: 3.25rem 0 2rem;
   font-family: var(--sa-font-display, "Geist", "Inter", sans-serif);
 }
@@ -821,7 +822,7 @@ body.sa-home .sa-main { padding-top: 0; }
   font-family: var(--sa-font-display, "Geist", "Inter", sans-serif);
   font-size: 0.95rem;
   font-weight: 600;
-  color: #111111;
+  color: #EDEDED;
   letter-spacing: -0.01em;
 }
 
@@ -837,7 +838,7 @@ body.sa-home .sa-main { padding-top: 0; }
 }
 
 .sa-stmt-dark {
-  color: #111111;
+  color: #EDEDED;
   display: block;
 }
 
@@ -847,7 +848,7 @@ body.sa-home .sa-main { padding-top: 0; }
   width: fit-content;
   margin-top: 0.08em;
   padding-bottom: 0.22em;
-  color: #111111;
+  color: #EDEDED;
 }
 
 /* Lime-Unterstrich als Signatur (Wortmarke mit Lime-Unterstrich) */
@@ -888,7 +889,7 @@ body.sa-home .sa-main { padding-top: 0; }
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #6F7174;
+  color: #A3A6AB;
   margin-bottom: 1.25rem;
 }
 
@@ -905,7 +906,7 @@ body.sa-home .sa-main { padding-top: 0; }
   font-family: var(--sa-font-display, "Geist", "Inter", sans-serif);
   font-size: 0.9375rem;
   font-weight: 500;
-  color: #111111;
+  color: #EDEDED;
   text-decoration: none;
   transition: color 200ms ease;
   display: inline-flex;
@@ -932,7 +933,7 @@ body.sa-home .sa-main { padding-top: 0; }
   position: relative;
   width: 100%;
   height: 1px;
-  background-color: rgba(61, 61, 61, 0.14);
+  background-color: rgba(237, 237, 237, 0.14);
 }
 
 .sa-footer-lime-segment {
@@ -956,7 +957,7 @@ body.sa-home .sa-main { padding-top: 0; }
   gap: 0.85rem;
   font-family: var(--sa-font-display, "Geist", "Inter", sans-serif);
   font-size: 0.8125rem;
-  color: #6F7174;
+  color: #A3A6AB;
 }
 
 @media (min-width: 768px) {
@@ -968,16 +969,16 @@ body.sa-home .sa-main { padding-top: 0; }
 }
 
 .sa-footer-bottom-left {
-  color: #6F7174;
+  color: #A3A6AB;
 }
 
 .sa-footer-bottom-center {
-  color: #6F7174;
+  color: #A3A6AB;
   letter-spacing: 0.02em;
 }
 
 .sa-footer-bottom-right a {
-  color: #111111;
+  color: #EDEDED;
   font-weight: 500;
   text-decoration: none;
   transition: color 200ms ease;
