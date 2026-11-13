@@ -3120,3 +3120,18 @@ body.sa-front .sa-main section:not(.sa-section--dark) p:not([class*="kicker"]):n
 body.sa-front .sa-main .sa-sec-intro,
 body.sa-front .sa-main .sa-hero__lead,
 body.sa-front .sa-main .sa-phero__lede { max-width: 40rem; }
+
+/* Hero eyebrow + claim: clearly readable (2026-11-13) */
+body.sa-home .sa-hero__eyebrow {
+  font-size: clamp(0.95rem, 1.25vw, 1.1rem) !important;
+  letter-spacing: 0.06em !important;
+  font-weight: 500 !important;
+  color: #E4E6E8 !important;
+}
+body.sa-home .sa-hero__claim {
+  font-size: clamp(1rem, 1.4vw, 1.2rem) !important;
+  letter-spacing: 0.1em !important;
+  font-weight: 500 !important;
+  color: #C9CBCF !important;
+}
+body.sa-home .sa-hero__claim span { color: var(--sa-lime, #B6FF00) !important; }
