@@ -1121,19 +1121,18 @@ body.sa-page--services {
   margin: 0 0 2.25rem 0;
 }
 
-/* Accent words: a solid lime marker bar behind the lower part of the word;
-   the white letters stay readable above it. */
+/* Accent words: a half-transparent lime marker behind the lower half of the word. */
 .sa-lime-text {
   color: #FFFFFF !important;
   font-weight: inherit;
-  background-image: linear-gradient(transparent 74%, #B6FF00 74%, #B6FF00 94%, transparent 94%);
+  background-image: linear-gradient(transparent 52%, rgba(182, 255, 0, 0.62) 52%, rgba(182, 255, 0, 0.62) 94%, transparent 94%);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
   padding: 0 0.06em;
   text-decoration: none;
 }
 a.sa-lime-text { transition: background-image 250ms ease; }
-a.sa-lime-text:hover { background-image: linear-gradient(transparent 60%, #B6FF00 60%, #B6FF00 94%, transparent 94%); }
+a.sa-lime-text:hover { background-image: linear-gradient(transparent 52%, rgba(182, 255, 0, 0.85) 52%, rgba(182, 255, 0, 0.85) 94%, transparent 94%); }
 
 .sa-about-intro {
   max-width: 600px;
