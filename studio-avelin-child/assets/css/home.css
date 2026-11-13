@@ -206,8 +206,8 @@
   padding: 0.4rem 0;
   cursor: var(--sa-cursor-link, pointer);
   font-family: var(--sa-font-display);
-  font-size: 0.75rem;
-  letter-spacing: 0.16em;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--sa-ink);
 }
@@ -270,10 +270,10 @@
 
 .sa-eyebrow {
   font-family: var(--sa-font-display);
-  font-size: 0.625rem;
-  letter-spacing: 0.32em;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--sa-muted);
+  color: #C9CBCF;
 }
 
 .sa-eyebrow--dot::before {
@@ -655,8 +655,8 @@ a:hover .sa-btn__arrow {
 
 .sa-scroll-hint__label {
   font-family: var(--sa-font-display);
-  font-size: 0.6rem;
-  letter-spacing: 0.3em;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
@@ -842,10 +842,10 @@ img.sa-visual {
   top: 0.65rem;
   left: 0.75rem;
   font-family: var(--sa-font-display);
-  font-size: 0.5rem;
-  letter-spacing: 0.28em;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--sa-muted);
+  color: #C9CBCF;
 }
 
 .sa-work__body {
@@ -902,8 +902,8 @@ img.sa-visual {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.55);
   font-family: var(--sa-font-display);
-  font-size: 0.6rem;
-  letter-spacing: 0.2em;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--sa-ink-soft);
 }
@@ -1095,9 +1095,9 @@ img.sa-visual {
 
 .sa-about__mark-name {
   color: rgba(255, 255, 255, 0.72);
-  font-size: 0.52rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
@@ -1212,10 +1212,10 @@ a.sa-exp__link:hover .sa-mark,
   top: 0.5rem;
   left: 0.6rem;
   font-family: var(--sa-font-display);
-  font-size: 0.5rem;
-  letter-spacing: 0.28em;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--sa-muted);
+  color: #C9CBCF;
 }
 
 .sa-exp__title {
@@ -1267,10 +1267,10 @@ a.sa-exp__link:hover .sa-exp__line {
 }
 
 .sa-exp__open--soon {
-  color: var(--sa-muted);
-  letter-spacing: 0.16em;
+  color: #C9CBCF;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  font-size: 0.6rem;
+  font-size: 0.8rem;
 }
 
 /* -------------------------------------------------------------- Journal --- */
@@ -1345,10 +1345,10 @@ a.sa-exp__link:hover .sa-exp__line {
   align-items: center;
   gap: 0.45rem;
   font-family: var(--sa-font-display);
-  font-size: 0.5rem;
-  letter-spacing: 0.28em;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--sa-muted);
+  color: #C9CBCF;
 }
 
 .sa-journal__cat-dot {
@@ -1363,10 +1363,10 @@ a.sa-exp__link:hover .sa-exp__line {
   bottom: 0.75rem;
   right: 0.85rem;
   font-family: var(--sa-font-display);
-  font-size: 0.5rem;
-  letter-spacing: 0.28em;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--sa-muted);
+  color: #C9CBCF;
 }
 
 .sa-journal__sweep {
@@ -1552,10 +1552,10 @@ a.sa-exp__link:hover .sa-exp__line {
 }
 
 .sa-contact__social-label {
-  color: var(--sa-muted);
+  color: #C9CBCF;
   font-family: var(--sa-font-display);
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
@@ -1852,10 +1852,10 @@ a.sa-exp__link:hover .sa-exp__line {
 
 .sa-projects__meta {
   font-family: var(--sa-font-display);
-  font-size: 0.68rem;
-  letter-spacing: 0.22em;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--sa-muted);
+  color: #C9CBCF;
 }
 
 .sa-projects__name {
@@ -1914,10 +1914,10 @@ body.sa-home .sa-main { overflow: clip; }
   gap: 0.7rem;
   margin: 0;
   font-family: var(--sa-font-display);
-  font-size: 0.66rem;
-  letter-spacing: 0.3em;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--sa-muted);
+  color: #C9CBCF;
 }
 .sa-front .sa-sec-kicker::before {
   content: "";
@@ -2047,10 +2047,10 @@ body.sa-home .sa-hero__eyebrow-row {
 body.sa-home .sa-hero__rule { display: block; width: 2.5rem; height: 1px; background: var(--sa-lime); flex: none; }
 body.sa-home .sa-hero__eyebrow {
   font-family: var(--sa-font-display);
-  font-size: 0.64rem;
-  letter-spacing: 0.32em;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--sa-muted-dark);
+  color: #C9CBCF;
 }
 
 body.sa-home .sa-hero__claim {
@@ -2230,10 +2230,10 @@ body.sa-home .sa-section:last-of-type { border-bottom: 0; }
 .sa-front .sa-feat__meta {
   display: block;
   font-family: var(--sa-font-display);
-  font-size: 0.66rem;
-  letter-spacing: 0.2em;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--sa-muted);
+  color: #C9CBCF;
 }
 .sa-front .sa-feat__meta-status { color: var(--sa-ink); white-space: nowrap; }
 .sa-front .sa-feat__meta-status::before {
@@ -2304,10 +2304,10 @@ body.sa-home .sa-about2__logo {
 body.sa-home .sa-about2__logo > span { color: var(--sa-lime); }
 body.sa-home .sa-about2__name {
   font-family: var(--sa-font-display);
-  font-size: 0.6rem;
-  letter-spacing: 0.22em;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--sa-muted-dark);
+  color: #C9CBCF;
 }
 body.sa-home .sa-about2__h {
   margin-top: 1.2rem;
@@ -2376,7 +2376,7 @@ body.sa-home .sa-closing__social {
   gap: 1.5rem;
   font-size: 0.9rem;
 }
-body.sa-home .sa-closing__social span { color: var(--sa-muted-dark); font-family: var(--sa-font-display); font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase; }
+body.sa-home .sa-closing__social span { color: #C9CBCF; font-family: var(--sa-font-display); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; }
 body.sa-home .sa-closing__social a { border-bottom: 1px solid var(--sa-lime); padding-bottom: 2px; }
 
 /* --------------------------------------------------------------- reduced motion --- */
@@ -2488,8 +2488,8 @@ body.sa-page--work .sa-workpage-cta__actions {
   align-items: center;
   gap: 0.5rem;
   font-family: var(--sa-font-display);
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--sa-ink);
 }
@@ -2547,10 +2547,10 @@ body.sa-page--work .sa-workpage-cta__actions {
 }
 .sa-pn .sa-pn__facts dt {
   font-family: var(--sa-font-display);
-  font-size: 0.66rem;
-  letter-spacing: 0.16em;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--sa-muted);
+  color: #C9CBCF;
   flex: none;
 }
 .sa-pn .sa-pn__facts dd { margin: 0; text-align: right; font-size: 0.92rem; }
@@ -2597,8 +2597,8 @@ body.sa-page--work .sa-workpage-cta__actions {
   display: block;
   margin-bottom: 1.5rem;
   font-family: var(--sa-font-display);
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--sa-lime);
 }
@@ -2609,8 +2609,8 @@ body.sa-page--work .sa-workpage-cta__actions {
   margin-bottom: 1.25rem;
   padding: 0.3rem 0.6rem;
   font-family: var(--sa-font-display);
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   background: #fff3c4;
   color: #6b5200;
@@ -2826,9 +2826,9 @@ body.sa-page--contact .sa-section:last-of-type { border-bottom: 0; }
   font-family: var(--sa-font-display);
   font-weight: 400;
   font-size: 0.8rem;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--sa-muted);
+  color: #C9CBCF;
 }
 .sa-front .sa-skillgrid__col ul {
   list-style: none;
@@ -2913,9 +2913,9 @@ body.sa-page--about .sa-afig { border-bottom: 0; }
 }
 .sa-front .sa-afig__facts dt {
   font-size: 0.8rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--sa-muted-dark);
+  color: #C9CBCF;
 }
 .sa-front .sa-afig__facts dd { margin: 0; font-size: 1rem; }
 
@@ -3100,3 +3100,8 @@ body.sa-home .sa-closing .sa-shell > * { min-width: 0; }
 body.sa-home .sa-closing__brief li .sa-slash { display: inline-block !important; flex: none; margin: 0 !important; }
 
 body.sa-home .sa-section--dark .sa-closing__brief li, body.sa-home .sa-closing__brief li { display: flex !important; flex-direction: row !important; align-items: baseline !important; }
+
+/* Hero claim "DESIGN. CODE. CREATE." – readable */
+body.sa-home .sa-hero__claim { font-size: clamp(0.85rem, 1.1vw, 0.95rem) !important; letter-spacing: 0.16em !important; color: #C9CBCF !important; }
+body.sa-home .sa-hero__claim span { color: #FFFFFF !important; }
+body.sa-home .sa-hero__eyebrow { color: #C9CBCF !important; }

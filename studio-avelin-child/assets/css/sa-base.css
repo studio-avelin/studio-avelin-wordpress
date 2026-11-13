@@ -885,11 +885,11 @@ body.sa-home .sa-main { padding-top: 0; }
 .sa-footer-col-label {
   display: block;
   font-family: var(--sa-font-display, "Geist", "Inter", sans-serif);
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #A3A6AB;
+  color: #C9CBCF;
   margin-bottom: 1.25rem;
 }
 

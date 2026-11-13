@@ -348,8 +348,8 @@
   align-items: center;
   gap: 0.5rem;
   font-family: var(--sa-font-display, "Poppins", sans-serif);
-  font-size: 0.625rem;
-  letter-spacing: 0.3em;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--sa-bg, #f2f2f2);
   mix-blend-mode: difference;
@@ -499,7 +499,7 @@
   gap: 0.5rem;
   font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--sa-muted, rgba(237, 237, 237, 0.6));
   margin-bottom: 1rem;
@@ -715,7 +715,7 @@ body.sa-page--about {
   font-family: "Inter", sans-serif;
   font-size: 1.125rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #EDEDED;
   text-decoration: none;
@@ -739,7 +739,7 @@ body.sa-page--about {
   font-family: "Inter", sans-serif;
   font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #EDEDED;
   text-decoration: none;
@@ -1103,9 +1103,9 @@ body.sa-page--services {
 
 .sa-about-eyebrow {
   display: block;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #EDEDED;
   margin-bottom: 1.25rem;
@@ -1239,7 +1239,7 @@ a.sa-lime-text:hover { text-decoration-color: #FFFFFF; }
   font-family: "Inter", sans-serif;
   font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   border-radius: 0;
   transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1),
@@ -1294,9 +1294,9 @@ a.sa-lime-text:hover { text-decoration-color: #FFFFFF; }
 
 .sa-about-skills-label {
   display: block;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #EDEDED;
   margin-bottom: 1.75rem;
@@ -1339,7 +1339,7 @@ a.sa-lime-text:hover { text-decoration-color: #FFFFFF; }
 .sa-about-skills-col h4 {
   font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #EDEDED;
   margin: 0 0 1rem 0;
@@ -1419,9 +1419,9 @@ a.sa-lime-text:hover { text-decoration-color: #FFFFFF; }
     top: 0;
     height: 100%;
     writing-mode: vertical-rl;
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     font-weight: 600;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: #EDEDED;
   }
@@ -1450,9 +1450,9 @@ a.sa-lime-text:hover { text-decoration-color: #FFFFFF; }
 }
 
 .sa-about-focus-header span {
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #111111;
   text-decoration: underline;
@@ -1516,9 +1516,9 @@ a.sa-lime-text:hover { text-decoration-color: #FFFFFF; }
 
 .sa-exp-hero-note__sub {
   font-size: 0.8125rem;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #A3A6AB;
+  color: #C9CBCF;
   margin: 0.5rem 0 0 0;
 }
 
@@ -1542,9 +1542,9 @@ a.sa-lime-text:hover { text-decoration-color: #FFFFFF; }
   border: 1px solid rgba(237, 237, 237, 0.18);
   color: #EDEDED;
   font-family: "Inter", sans-serif;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   padding: 0.5rem 1.15rem;
   cursor: var(--sa-cursor-link, pointer);
@@ -1681,11 +1681,11 @@ a.sa-lime-text:hover { text-decoration-color: #FFFFFF; }
 }
 
 .sa-exp-card__eyebrow {
-  font-size: 0.6875rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #A3A6AB;
+  color: #C9CBCF;
 }
 
 .sa-page .sa-exp-card__title {
@@ -1713,10 +1713,10 @@ a.sa-lime-text:hover { text-decoration-color: #FFFFFF; }
 }
 
 .sa-exp-card__meta {
-  font-size: 0.6875rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  color: #A3A6AB;
+  letter-spacing: 0.1em;
+  color: #C9CBCF;
   text-transform: uppercase;
 }
 
@@ -1747,9 +1747,9 @@ a.sa-lime-text:hover { text-decoration-color: #FFFFFF; }
 
 .sa-exp-card__badge {
   display: inline-block;
-  font-size: 0.6875rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #A3A6AB;
   background: rgba(237, 237, 237, 0.08);
@@ -1803,11 +1803,11 @@ a.sa-lime-text:hover { text-decoration-color: #FFFFFF; }
   border-bottom: 1px solid rgba(237, 237, 237, 0.14);
   padding: 1.25rem 0;
   margin-bottom: 3.5rem;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #A3A6AB;
+  color: #C9CBCF;
 }
 
 .sa-work-featured-section {
@@ -1916,9 +1916,9 @@ a.sa-lime-text:hover { text-decoration-color: #FFFFFF; }
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.6875rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   padding: 0.25rem 0.65rem;
   border: 1px solid rgba(237, 237, 237, 0.14);
@@ -1961,9 +1961,9 @@ a.sa-lime-text:hover { text-decoration-color: #FFFFFF; }
   display: block;
   font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #A3A6AB;
+  color: #C9CBCF;
   margin-top: 0.35rem;
   margin-bottom: 1.25rem;
 }
@@ -2002,10 +2002,10 @@ a.sa-lime-text:hover { text-decoration-color: #FFFFFF; }
 
 .sa-work-detail-label {
   font-weight: 600;
-  letter-spacing: 0.12em;
-  color: #A3A6AB;
+  letter-spacing: 0.1em;
+  color: #C9CBCF;
   text-transform: uppercase;
-}
+  font-size: max(0.8rem, 1em);}
 
 .sa-work-detail-val {
   color: #EDEDED;
@@ -2409,7 +2409,7 @@ a.sa-lime-text:hover { text-decoration-color: #FFFFFF; }
   font-family: "Inter", sans-serif;
   font-size: 1.1rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #111111;
   text-decoration: none;
@@ -2496,7 +2496,7 @@ body.sa-page--experiments .sa-exp-process-headline {
   color: #EDEDED;
   font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-decoration: none;
   text-transform: uppercase;
   transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1), color 200ms ease;
@@ -2516,10 +2516,10 @@ body.sa-page--experiments .sa-exp-process-headline {
 .sa-exp-single__eyebrow {
   display: block;
   margin-bottom: 0.75rem;
-  color: #A3A6AB;
-  font-size: 0.75rem;
+  color: #C9CBCF;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
@@ -2546,9 +2546,9 @@ body.sa-page--experiments .sa-exp-process-headline {
   border: 1px solid rgba(237, 237, 237, 0.12);
   background: rgba(237, 237, 237, 0.05);
   color: var(--sa-muted, #A3A6AB);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
