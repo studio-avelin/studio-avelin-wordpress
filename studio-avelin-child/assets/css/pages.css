@@ -183,7 +183,7 @@
 }
 
 .sa-contact-page__channels a:last-child {
-  color: #111111;
+  color: #FFFFFF;
   text-decoration: underline;
   text-decoration-color: #B6FF00;
   text-decoration-thickness: 3px;
@@ -876,7 +876,7 @@ body.sa-page--services {
 }
 
 .sa-services-page-service__number {
-  color: #111111;
+  color: #FFFFFF;
   text-decoration: underline;
   text-decoration-color: #B6FF00;
   text-decoration-thickness: 3px;
@@ -976,7 +976,7 @@ body.sa-page--services {
 }
 
 .sa-services-process__steps span {
-  color: #111111;
+  color: #FFFFFF;
   text-decoration: underline;
   text-decoration-color: #B6FF00;
   text-decoration-thickness: 3px;
@@ -1052,7 +1052,7 @@ body.sa-page--services {
   gap: 0.75rem;
   padding-bottom: 0.35rem;
   border-bottom: 2px solid #B6FF00;
-  color: #111111;
+  color: #FFFFFF;
   font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -1266,7 +1266,7 @@ a.sa-lime-text:hover { text-decoration-color: var(--sa-lime, #B6FF00); }
   gap: 0.65rem;
   padding-bottom: 0.3rem;
   border-bottom: 1px solid #B6FF00;
-  color: #111111;
+  color: #FFFFFF;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -1448,7 +1448,7 @@ a.sa-lime-text:hover { text-decoration-color: var(--sa-lime, #B6FF00); }
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #111111;
+  color: #FFFFFF;
   text-decoration: underline;
   text-decoration-color: #B6FF00;
   text-decoration-thickness: 3px;
@@ -1554,7 +1554,7 @@ a.sa-lime-text:hover { text-decoration-color: var(--sa-lime, #B6FF00); }
 
 .sa-exp-filter-btn:hover:not(.is-active) {
   border-color: #B6FF00;
-  color: #111111;
+  color: #FFFFFF;
 }
 
 /* Grid & Cards */
@@ -1839,7 +1839,7 @@ a.sa-lime-text:hover { text-decoration-color: var(--sa-lime, #B6FF00); }
 }
 
 .sa-work-client-preview__label span {
-  color: #111111;
+  color: #FFFFFF;
   text-decoration: underline;
   text-decoration-color: #B6FF00;
   text-decoration-thickness: 3px;
@@ -1920,7 +1920,7 @@ a.sa-lime-text:hover { text-decoration-color: var(--sa-lime, #B6FF00); }
 }
 
 .sa-work-status-tag--live {
-  color: #111111;
+  color: #FFFFFF;
   border-color: rgba(182, 255, 0, 0.6);
 }
 
@@ -2405,7 +2405,7 @@ a.sa-lime-text:hover { text-decoration-color: var(--sa-lime, #B6FF00); }
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #111111;
+  color: #FFFFFF;
   text-decoration: none;
   border-bottom: 2px solid #B6FF00;
   padding-bottom: 0.35rem;
@@ -2433,7 +2433,7 @@ a.sa-lime-text:hover { text-decoration-color: var(--sa-lime, #B6FF00); }
 
 .sa-work-services-link:hover,
 .sa-work-services-link:focus-visible {
-  color: #111111;
+  color: #FFFFFF;
   border-color: #B6FF00;
 }
 
