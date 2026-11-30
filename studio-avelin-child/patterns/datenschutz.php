@@ -20,7 +20,7 @@
 		<div class="sa-legal-card__num" aria-hidden="true"><span class="sa-slash">/</span></div>
 		<h2>1. Datenschutz auf einen Blick</h2>
 
-		<p>Studio Avelin ist eine private, nicht gewerbliche Website, auf der ich eigene Arbeiten zeige. Es gibt hier kein Kontaktformular, keine Nutzerkonten und keine Analyse- oder Werbedienste. Die folgenden Hinweise erklären, welche personenbezogenen Daten beim Besuch dennoch verarbeitet werden. Personenbezogene Daten sind alle Daten, mit denen Sie persönlich identifiziert werden können.</p>
+		<p>Studio Avelin ist eine private, nicht gewerbliche Website, auf der ich eigene Arbeiten zeige. Es gibt hier kein Kontaktformular, keine Nutzerkonten und keine Werbedienste. Mit Ihrer Einwilligung nutze ich Google Analytics, um zu sehen, wie die Website genutzt wird. Die folgenden Hinweise erklären, welche personenbezogenen Daten beim Besuch verarbeitet werden. Personenbezogene Daten sind alle Daten, mit denen Sie persönlich identifiziert werden können.</p>
 	</section>
 
 	<!-- 02. VERANTWORTLICHER -->
@@ -63,29 +63,41 @@
 	<!-- 04. COOKIES / EINWILLIGUNG -->
 	<section class="sa-legal-card">
 		<div class="sa-legal-card__num" aria-hidden="true"><span class="sa-slash">/</span></div>
-		<h2>4. Cookie-Hinweis</h2>
-		<p>Für den Cookie-Hinweis nutze ich das WordPress-Plugin Complianz, das auf diesem Server läuft. Es speichert Ihre Auswahl in kleinen Cookies in Ihrem Browser (Namen beginnen mit „cmplz_“), damit der Hinweis nicht bei jedem Seitenaufruf erneut erscheint. Diese Cookies sind technisch erforderlich; Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG in Verbindung mit Art. 6 Abs. 1 lit. f DSGVO.</p>
+		<h2>4. Cookie-Einwilligung</h2>
+		<p>Beim ersten Besuch fragt ein Cookie-Hinweis, ob Sie der Nutzung von Statistik-Diensten zustimmen. Dafür nutze ich das WordPress-Plugin Complianz, das auf diesem Server läuft. Es speichert Ihre Auswahl in kleinen Cookies in Ihrem Browser (Namen beginnen mit „cmplz_“, Speicherdauer 365 Tage), damit der Hinweis nicht bei jedem Seitenaufruf erneut erscheint. Diese Cookies sind technisch erforderlich; Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG in Verbindung mit Art. 6 Abs. 1 lit. c und f DSGVO.</p>
+		<p>Ihre Auswahl können Sie jederzeit über die Schaltfläche „Einwilligung verwalten“ ändern oder widerrufen.</p>
 	</section>
 
-	<!-- 05. SCHRIFTEN UND LINKS -->
+	<!-- 05. GOOGLE ANALYTICS -->
 	<section class="sa-legal-card">
 		<div class="sa-legal-card__num" aria-hidden="true"><span class="sa-slash">/</span></div>
-		<h2>5. Schriftarten und externe Links</h2>
+		<h2>5. Google Analytics</h2>
+		<p>Wenn Sie im Cookie-Hinweis der Kategorie „Statistiken“ zustimmen, nutze ich Google Analytics 4, eingebunden über das WordPress-Plugin „Site Kit by Google“. Anbieter ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland („Google“).</p>
+		<p>Google Analytics zeigt mir, wie Besucherinnen und Besucher die Website nutzen, zum Beispiel welche Seiten aufgerufen werden, wie lange sie besucht werden und von welcher Website jemand gekommen ist. Dazu speichert Google Cookies in Ihrem Browser (z. B. „_ga“ und „_ga_*“, Speicherdauer bis zu 2 Jahre) und verarbeitet Angaben wie Gerät, Browser, ungefähren Standort (Land, Region) und die aufgerufenen Seiten. Ihre IP-Adresse wird dabei nur zur Bestimmung des ungefähren Standorts genutzt und in Google Analytics 4 nicht gespeichert. Ich nutze die Daten nicht, um Sie persönlich zu identifizieren.</p>
+		<p>Dabei können Daten an die Google LLC in den USA übermittelt werden. Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert; die Übermittlung erfolgt auf Grundlage des Angemessenheitsbeschlusses der EU-Kommission (Art. 45 DSGVO). Mit Google besteht ein Vertrag über Auftragsverarbeitung nach Art. 28 DSGVO.</p>
+		<p>Rechtsgrundlage ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG. Ohne Ihre Zustimmung wird Google Analytics nicht geladen. Die Einwilligung können Sie jederzeit über „Einwilligung verwalten“ widerrufen. Die erhobenen Daten werden nach Ablauf der in meinem Google-Analytics-Konto eingestellten Aufbewahrungsdauer automatisch gelöscht.</p>
+		<p>Weitere Informationen: <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noreferrer noopener">Datenschutzerklärung von Google &rarr;</a></p>
+	</section>
+
+	<!-- 06. SCHRIFTEN UND LINKS -->
+	<section class="sa-legal-card">
+		<div class="sa-legal-card__num" aria-hidden="true"><span class="sa-slash">/</span></div>
+		<h2>6. Schriftarten und externe Links</h2>
 		<p>Die Schriftarten dieser Website sind lokal eingebunden. Beim Aufruf wird keine Verbindung zu Servern von Google oder anderen Schriftanbietern aufgebaut.</p>
 		<p>Links zu Instagram, GitHub und anderen Websites sind einfache Verweise. Erst wenn Sie einen solchen Link anklicken, werden Daten an den jeweiligen Anbieter übertragen; dafür gilt dessen Datenschutzerklärung.</p>
 	</section>
 
-	<!-- 06. KONTAKT PER E-MAIL -->
+	<!-- 07. KONTAKT PER E-MAIL -->
 	<section class="sa-legal-card">
 		<div class="sa-legal-card__num" aria-hidden="true"><span class="sa-slash">/</span></div>
-		<h2>6. Kontakt per E-Mail</h2>
+		<h2>7. Kontakt per E-Mail</h2>
 		<p>Wenn Sie mir eine E-Mail schreiben, verarbeite ich Ihre Angaben (z. B. Name, E-Mail-Adresse und Inhalt der Nachricht), um Ihre Nachricht zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse liegt in der Beantwortung Ihrer Nachricht. Ich gebe diese Daten nicht weiter und lösche sie, sobald sie für die Unterhaltung nicht mehr erforderlich sind.</p>
 	</section>
 
-	<!-- 07. IHRE RECHTE -->
+	<!-- 08. IHRE RECHTE -->
 	<section class="sa-legal-card">
 		<div class="sa-legal-card__num" aria-hidden="true"><span class="sa-slash">/</span></div>
-		<h2>7. Ihre Rechte</h2>
+		<h2>8. Ihre Rechte</h2>
 
 		<h3>Speicherdauer</h3>
 		<p>Soweit in dieser Datenschutzerklärung keine speziellere Speicherdauer genannt ist, speichere ich personenbezogene Daten nur so lange, wie es für den jeweiligen Zweck erforderlich ist.</p>
