@@ -627,12 +627,12 @@ function sa_child_projects() {
 /**
  * Render one big project block (homepage and /work/).
  *
- * @param array  $p   Project data from sa_child_projects().
+ * @param array  $p   Project data from sa_child_projects() ('blank' => true opens a new tab).
  * @param string $cta Link label.
  */
 function sa_child_project_block( $p, $cta ) {
 	?>
-	<a class="sa-feat__item sa-reveal" href="<?php echo esc_url( $p['url'] ); ?>">
+	<a class="sa-feat__item sa-reveal" href="<?php echo esc_url( $p['url'] ); ?>"<?php echo ! empty( $p['blank'] ) ? ' target="_blank" rel="noopener"' : ''; ?>>
 		<div class="sa-feat__visual sa-feat__visual--<?php echo esc_attr( $p['tint'] ); ?>">
 			<?php if ( ! empty( $p['image'] ) ) : ?>
 				<img src="<?php echo esc_url( $p['image'] ); ?>" alt="" loading="lazy" />

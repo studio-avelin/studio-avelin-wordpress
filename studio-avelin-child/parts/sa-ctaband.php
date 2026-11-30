@@ -44,7 +44,7 @@ $sa_urls[ sa_child_journal_url() ] = 'Zum Journal';
 		</a>
 		<div class="sa-ctaband__links">
 			<?php foreach ( $sa_urls as $url => $label ) : ?>
-				<a class="sa-textlink" href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $label ); ?> <span aria-hidden="true">&rarr;</span></a>
+				<a class="sa-textlink" href="<?php echo esc_url( $url ); ?>"<?php echo 0 === strpos( $url, sa_child_journal_url() ) ? ' target="_blank" rel="noopener"' : ''; ?>><?php echo esc_html( $label ); ?> <span aria-hidden="true">&rarr;</span></a>
 			<?php endforeach; ?>
 		</div>
 	</div>

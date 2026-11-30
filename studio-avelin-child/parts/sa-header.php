@@ -48,7 +48,7 @@ $is_about = ( 'about-me' === $request_uri || 'about' === $request_uri );
 			</div>
 		</nav>
 
-		<a class="sa-nav-cta" href="<?php echo esc_url( sa_child_journal_url() ); ?>">
+		<a class="sa-nav-cta" href="<?php echo esc_url( sa_child_journal_url() ); ?>" target="_blank" rel="noopener">
 			Journal <span class="sa-btn__arrow" aria-hidden="true">&nearr;</span>
 		</a>
 
@@ -69,7 +69,7 @@ $is_about = ( 'about-me' === $request_uri || 'about' === $request_uri );
 				<a class="sa-mobile-menu__link<?php echo $is_about ? ' is-active' : ''; ?>" href="<?php echo esc_url( $sa_home_url . 'about-me/' ); ?>">Über mich</a>
 			</li>
 			<li>
-				<a class="sa-mobile-menu__link" href="<?php echo esc_url( sa_child_journal_url() ); ?>">Journal</a>
+				<a class="sa-mobile-menu__link" href="<?php echo esc_url( sa_child_journal_url() ); ?>" target="_blank" rel="noopener">Journal</a>
 			</li>
 		</ul>
 	</div>

@@ -157,6 +157,7 @@ $sa_journal = sa_child_journal_entries( 3 );
 								'url'    => $sa_entry['url'],
 								'image'  => '',
 								'tint'   => 'cool',
+								'blank'  => true,
 							),
 							'Lesen'
 						);
@@ -166,7 +167,7 @@ $sa_journal = sa_child_journal_entries( 3 );
 			<?php endif; ?>
 
 			<div class="sa-sec-foot sa-reveal">
-				<a class="sa-textlink" href="<?php echo esc_url( sa_child_journal_url() ); ?>">Zum Journal <span aria-hidden="true">&rarr;</span></a>
+				<a class="sa-textlink" href="<?php echo esc_url( sa_child_journal_url() ); ?>" target="_blank" rel="noopener">Zum Journal <span aria-hidden="true">&rarr;</span></a>
 			</div>
 		</div>
 	</section>
