@@ -3,8 +3,8 @@
  * Studio Avelin global header component.
  *
  * Full-width minimal header with the A/ monogram, the "Studio Avelin" wordmark
- * with a lime accent dot, a baseline navigation with a sliding lime indicator,
- * a "Projekt besprechen" call to action and a mobile menu toggle.
+ * with a lime accent dot, a baseline navigation with a sliding lime indicator
+ * and a mobile menu toggle.
  *
  * @package studio-avelin-child
  */
@@ -17,10 +17,8 @@ $sa_home_url = trailingslashit( home_url( '/' ) );
 $request_uri = trim( parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH ), '/' );
 
 // Determine the active page dynamically.
-$is_work     = ( 'work' === $request_uri || 0 === strpos( $request_uri, 'work/' ) );
-$is_services = ( 'services' === $request_uri );
-$is_about    = ( 'about-me' === $request_uri || 'about' === $request_uri );
-$is_contact  = ( 'contact' === $request_uri || 'kontakt' === $request_uri );
+$is_work  = ( 'work' === $request_uri || 0 === strpos( $request_uri, 'work/' ) );
+$is_about = ( 'about-me' === $request_uri || 'about' === $request_uri );
 ?>
 
 <header class="sa-front-header" id="sa-header">
@@ -37,10 +35,7 @@ $is_contact  = ( 'contact' === $request_uri || 'kontakt' === $request_uri );
 		<nav class="sa-front-nav" aria-label="Hauptnavigation" data-sa-nav>
 			<ul class="sa-front-nav__list">
 				<li class="sa-front-nav__item">
-					<a class="sa-front-nav__link<?php echo $is_work ? ' is-active' : ''; ?>" href="<?php echo esc_url( $sa_home_url . 'work/' ); ?>">Projekte</a>
-				</li>
-				<li class="sa-front-nav__item">
-					<a class="sa-front-nav__link<?php echo $is_services ? ' is-active' : ''; ?>" href="<?php echo esc_url( $sa_home_url . 'services/' ); ?>">Leistungen</a>
+					<a class="sa-front-nav__link<?php echo $is_work ? ' is-active' : ''; ?>" href="<?php echo esc_url( $sa_home_url . 'work/' ); ?>">Arbeiten</a>
 				</li>
 				<li class="sa-front-nav__item">
 					<a class="sa-front-nav__link<?php echo $is_about ? ' is-active' : ''; ?>" href="<?php echo esc_url( $sa_home_url . 'about-me/' ); ?>">Über mich</a>
@@ -53,10 +48,6 @@ $is_contact  = ( 'contact' === $request_uri || 'kontakt' === $request_uri );
 			</div>
 		</nav>
 
-		<a class="sa-nav-cta<?php echo $is_contact ? ' is-active' : ''; ?>" href="<?php echo esc_url( $sa_home_url . 'contact/' ); ?>">
-			Projekt besprechen <span class="sa-btn__arrow" aria-hidden="true">&rarr;</span>
-		</a>
-
 		<!-- MOBILE MENU TOGGLE BUTTON -->
 		<button class="sa-nav-toggle" type="button" aria-expanded="false" aria-controls="sa-mobile-menu" aria-label="Menü umschalten" data-sa-nav-toggle>
 			<span class="sa-nav-toggle__label">Menü</span>
@@ -68,16 +59,10 @@ $is_contact  = ( 'contact' === $request_uri || 'kontakt' === $request_uri );
 	<div class="sa-mobile-menu" id="sa-mobile-menu" aria-label="Mobile Navigation" data-sa-mobile-menu>
 		<ul class="sa-mobile-menu__list">
 			<li>
-				<a class="sa-mobile-menu__link<?php echo $is_work ? ' is-active' : ''; ?>" href="<?php echo esc_url( $sa_home_url . 'work/' ); ?>">Projekte</a>
-			</li>
-			<li>
-				<a class="sa-mobile-menu__link<?php echo $is_services ? ' is-active' : ''; ?>" href="<?php echo esc_url( $sa_home_url . 'services/' ); ?>">Leistungen</a>
+				<a class="sa-mobile-menu__link<?php echo $is_work ? ' is-active' : ''; ?>" href="<?php echo esc_url( $sa_home_url . 'work/' ); ?>">Arbeiten</a>
 			</li>
 			<li>
 				<a class="sa-mobile-menu__link<?php echo $is_about ? ' is-active' : ''; ?>" href="<?php echo esc_url( $sa_home_url . 'about-me/' ); ?>">Über mich</a>
-			</li>
-			<li>
-				<a class="sa-mobile-menu__link sa-mobile-menu__link--cta<?php echo $is_contact ? ' is-active' : ''; ?>" href="<?php echo esc_url( $sa_home_url . 'contact/' ); ?>">Projekt besprechen</a>
 			</li>
 		</ul>
 	</div>

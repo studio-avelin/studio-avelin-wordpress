@@ -14,51 +14,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $sa_home = trailingslashit( home_url( '/' ) );
-$sa_uri  = get_stylesheet_directory_uri();
 
-/** Leistungen — the four from the live site, with begleitung/beratung folded in. */
-$sa_services = array(
-	array(
-		'title' => 'Individuelle Websites',
-		'text'  => 'Individuelle, responsive Websites, die zur Arbeit, zur Zielgruppe und zum Alltag passen.',
-	),
-	array(
-		'title' => 'Landingpages & Portfolios',
-		'text'  => 'Kompakte Auftritte für Selbstständige, Dienstleistungen, Produkte und Launches.',
-	),
-	array(
-		'title' => 'WordPress & redaktionelle Systeme',
-		'text'  => 'Flexible Publishing-Systeme, mit denen Inhalte auch nach dem Launch einfach gepflegt werden können.',
-	),
-	array(
-		'title' => 'Optimierung, Betreuung & Beratung',
-		'text'  => 'Laufende Verbesserungen an Design, Performance und Bedienbarkeit – plus Beratung zu Inhalten, Sichtbarkeit und Marketing, wenn du sie brauchst.',
-	),
-);
-
-/** Two featured projects. The full list lives on /work/. */
-$sa_projects = array(
-	array(
-		'name'   => 'Hawaiimassage zu Hause',
-		'full'   => 'Mobile Wellnessmassage · Kelkheim',
-		'status' => 'Live',
-		'meta'   => 'Kundenprojekt · Website',
-		'text'   => 'Eine ruhige, warme Website für mobile Wellnessmassagen zu Hause – klare Angebotsübersicht, viel Raum für Bild und Text.',
-		'url'    => $sa_home . 'work/hawaiimassage/',
-		'image'  => $sa_uri . '/assets/img/work/hawaiimassage/screen.jpg',
-		'tint'   => 'warm',
-	),
-	array(
-		'name'   => 'Bäckerei Curfs',
-		'full'   => 'Handwerksbäckerei',
-		'status' => 'In Arbeit',
-		'meta'   => 'Kundenprojekt · Website',
-		'text'   => 'Ein stilvoller digitaler Auftritt für eine kleine, handwerkliche Bäckerei – reduziert, ästhetikgetrieben und einfach zu pflegen.',
-		'url'    => $sa_home . 'work/baeckerei-curfs/',
-		'image'  => $sa_uri . '/assets/img/work/baeckerei-curfs/screen.jpg',
-		'tint'   => 'warm',
-	),
-);
+/** Featured work; the full list lives on /work/. */
+$sa_featured = array();
+foreach ( sa_child_projects() as $sa_group ) {
+	foreach ( $sa_group as $sa_item ) {
+		if ( ! empty( $sa_item['home'] ) ) {
+			$sa_featured[] = $sa_item;
+		}
+	}
+}
 
 ?>
 <!DOCTYPE html>
@@ -91,29 +56,29 @@ $sa_projects = array(
 			<div class="sa-hero__content">
 				<div class="sa-hero__eyebrow-row">
 					<span class="sa-hero__rule" aria-hidden="true"></span>
-					<span class="sa-hero__eyebrow">Unabhängiges Webdesign, Entwicklung &amp; Marketing</span>
+					<span class="sa-hero__eyebrow">Digital Artist &middot; Apps &amp; Web</span>
 				</div>
 
 				<p class="sa-hero__claim">DESIGN. <span>CODE.</span> CREATE.</p>
 
 				<h1 class="sa-hero__title">
-					<span class="sa-rw"><span>Websites mit Charakter.</span></span><br />
-					<span class="sa-rw"><span>Gut gestaltet.</span></span><br />
-					<span class="sa-rw"><span>Sauber umgesetzt.</span></span>
+					<span class="sa-rw"><span>Ich gestalte und baue.</span></span><br />
+					<span class="sa-rw"><span>Apps und Web.</span></span><br />
+					<span class="sa-rw"><span>Aus Neugier, mit Sorgfalt.</span></span>
 				</h1>
 
 				<div class="sa-hero__foot">
 					<p class="sa-hero__lead">
-						Studio Avelin gestaltet und entwickelt individuelle Websites für Selbstständige und
-						kleine Unternehmen – persönlich betreut, von der ersten Idee bis zur Sichtbarkeit.
+						Ich bin Michael. Ich entwerfe Oberflächen und setze sie selbst in Code um – kleine
+						Apps für meinen Alltag und Websites für Menschen, die mir nahestehen. Hier zeige ich eine Auswahl.
 					</p>
 					<div class="sa-hero__actions">
 						<a class="sa-btn sa-btn--lime" href="#work">
-							<span>Projekte ansehen</span>
+							<span>Arbeiten ansehen</span>
 							<span class="sa-btn__arrow" aria-hidden="true">&rarr;</span>
 						</a>
-						<a class="sa-btn sa-btn--outline" href="<?php echo esc_url( $sa_home . 'contact/' ); ?>">
-							<span>Projekt besprechen</span>
+						<a class="sa-btn sa-btn--outline" href="<?php echo esc_url( $sa_home . 'about-me/' ); ?>">
+							<span>Über mich</span>
 							<span class="sa-btn__arrow" aria-hidden="true">&rarr;</span>
 						</a>
 					</div>
@@ -122,69 +87,23 @@ $sa_projects = array(
 		</div>
 	</section>
 
-	<!-- ============================ LEISTUNGEN ============================ -->
-	<section class="sa-section" id="services" aria-labelledby="sa-services-title">
-		<div class="sa-shell">
-			<span class="sa-sec-kicker sa-reveal">Leistungen</span>
-			<h2 class="sa-sec-title sa-reveal" id="sa-services-title">Von der ersten Idee bis zur fertigen Website.</h2>
-			<p class="sa-sec-intro sa-reveal">
-				Konzept, Design und Entwicklung kommen aus einer Hand – mit direkter Abstimmung,
-				persönlicher Betreuung und ohne wechselnde Ansprechpartner. Auf Wunsch begleite ich dich
-				auch nach dem Launch: bei Optimierung, Inhalten und Sichtbarkeit.
-			</p>
-
-			<div class="sa-arc">
-				<?php foreach ( $sa_services as $index => $service ) : ?>
-					<div class="sa-arc__item sa-reveal">
-						<span class="sa-arc__n sa-slash" aria-hidden="true">/</span>
-						<div>
-							<h3 class="sa-arc__h"><?php echo esc_html( $service['title'] ); ?></h3>
-							<p class="sa-arc__p"><?php echo esc_html( $service['text'] ); ?></p>
-						</div>
-					</div>
-				<?php endforeach; ?>
-			</div>
-
-			<div class="sa-sec-foot sa-reveal">
-				<a class="sa-textlink" href="<?php echo esc_url( $sa_home . 'services/' ); ?>">Leistungen entdecken <span aria-hidden="true">&rarr;</span></a>
-			</div>
-		</div>
-	</section>
-
-	<!-- ============================ PROJEKTE ============================ -->
+	<!-- ============================ ARBEITEN ============================ -->
 	<section class="sa-section sa-section--tint" id="work" aria-labelledby="sa-work-title">
 		<div class="sa-shell">
-			<span class="sa-sec-kicker sa-reveal">Projekte</span>
-			<h2 class="sa-sec-title sa-reveal" id="sa-work-title">Ausgewählte Projekte</h2>
+			<span class="sa-sec-kicker sa-reveal">Arbeiten</span>
+			<h2 class="sa-sec-title sa-reveal" id="sa-work-title">Ausgewählte Arbeiten</h2>
 			<p class="sa-sec-intro sa-reveal">
-				Kundenprojekte und eigene Produkte, die Gestaltung und technische Umsetzung zusammenbringen.
+				Apps und Web-Projekte, bei denen Gestaltung und Umsetzung von mir kommen.
 			</p>
 
 			<div class="sa-feat">
-				<?php foreach ( $sa_projects as $index => $project ) : ?>
-					<a class="sa-feat__item sa-reveal" href="<?php echo esc_url( $project['url'] ); ?>">
-						<div class="sa-feat__visual sa-feat__visual--<?php echo esc_attr( $project['tint'] ); ?>">
-							<?php if ( $project['image'] ) : ?>
-								<img src="<?php echo esc_url( $project['image'] ); ?>" alt="" loading="lazy" />
-							<?php else : ?>
-								<span class="sa-feat__chrome" aria-hidden="true"><span></span><span></span><span></span></span>
-								<span class="sa-feat__ph" aria-hidden="true"><?php echo esc_html( $project['name'] ); ?></span>
-							<?php endif; ?>
-						</div>
-						<div class="sa-feat__body">
-							<span class="sa-feat__index sa-slash" aria-hidden="true">/</span>
-							<span class="sa-feat__meta"><?php echo esc_html( $project['meta'] ); ?><span class="sa-feat__meta-status"><?php echo esc_html( $project['status'] ); ?></span></span>
-							<h3 class="sa-feat__name"><?php echo esc_html( $project['name'] ); ?></h3>
-							<span class="sa-feat__full"><?php echo esc_html( $project['full'] ); ?></span>
-							<p class="sa-feat__desc"><?php echo esc_html( $project['text'] ); ?></p>
-							<span class="sa-feat__link">Projekt ansehen <span aria-hidden="true">&rarr;</span></span>
-						</div>
-					</a>
+				<?php foreach ( $sa_featured as $project ) : ?>
+					<?php sa_child_project_block( $project, 'Ansehen' ); ?>
 				<?php endforeach; ?>
 			</div>
 
 			<div class="sa-sec-foot sa-reveal">
-				<a class="sa-textlink" href="<?php echo esc_url( $sa_home . 'work/' ); ?>">Alle Projekte <span aria-hidden="true">&rarr;</span></a>
+				<a class="sa-textlink" href="<?php echo esc_url( $sa_home . 'work/' ); ?>">Alle Arbeiten <span aria-hidden="true">&rarr;</span></a>
 			</div>
 		</div>
 	</section>
@@ -200,12 +119,12 @@ $sa_projects = array(
 				<div class="sa-about2__body sa-reveal d1">
 					<span class="sa-sec-kicker">Über mich</span>
 					<h2 class="sa-about2__h" id="sa-about-title">
-						Ich bin Michael, Designer und Entwickler hinter Studio Avelin. Ich verbinde
-						Gestaltung und Technik zu Websites und digitalen Produkten, die im Alltag funktionieren.
+						Ich bin Michael, Designer und Entwickler. Ich verbinde Gestaltung und Technik
+						zu Apps und Websites, die im Alltag funktionieren.
 					</h2>
 					<p class="sa-about2__p">
-						Keine Agentur mit vielen Zwischenstationen, sondern ein direkter Ansprechpartner –
-						von der ersten Idee über Design und Umsetzung bis zur Betreuung nach dem Launch.
+						Entwurf und Code entstehen bei mir aus einer Hand. Mich interessiert, wie aus einer
+						Idee etwas wird, das sich gut anfühlt und zuverlässig läuft.
 					</p>
 					<a class="sa-textlink" href="<?php echo esc_url( $sa_home . 'about-me/' ); ?>">Mehr über mich <span aria-hidden="true">&rarr;</span></a>
 				</div>
@@ -213,8 +132,8 @@ $sa_projects = array(
 		</div>
 	</section>
 
-	<!-- ============================ PROJEKT STARTEN ============================ -->
-	<?php get_template_part( 'parts/sa-ctaband', null, array( 'title' => 'Du hast eine Website im Kopf?', 'text' => 'Erzähl mir, woran du arbeitest, was die Website leisten soll und wo du im Prozess stehst. Eine grobe Skizze reicht für den Anfang.', 'id' => 'contact' ) ); ?>
+	<!-- ============================ WEITER ============================ -->
+	<?php get_template_part( 'parts/sa-ctaband', null, array( 'title' => 'Mehr sehen?', 'text' => 'Alle Arbeiten an einem Ort – oder ein paar Sätze dazu, wer dahintersteht.' ) ); ?>
 
 </main>
 

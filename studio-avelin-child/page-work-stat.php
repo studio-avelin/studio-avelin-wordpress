@@ -21,7 +21,7 @@ $sa_project = array(
 	'description'  => array(
 		'StAT ist ein persönliches Trainingstagebuch. Läufe, Krafteinheiten, Ziele, Strecken und Fortschritte an einem Ort – geschrieben für einen Nutzer: mich.',
 		'Der Punkt ist Ehrlichkeit statt Gamification. Kein Streak-Druck, keine Badges, sondern lesbare Historie und ein paar Auswertungen, die zeigen, ob sich etwas bewegt.',
-		'StAT läuft aktuell lokal, während sich das Datenmodell setzt. Hier steht es als Projektnotiz, nicht als Produkt.',
+		'StAT läuft aktuell lokal, während sich das Datenmodell setzt.',
 	),
 	'hero'    => '',
 	'gallery' => array(),

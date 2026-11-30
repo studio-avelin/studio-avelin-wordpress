@@ -12,28 +12,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 $sa_home = trailingslashit( home_url( '/' ) );
 
 $sa_values = array(
-	array( 'Design + Entwicklung', 'kommen aus einer Hand, nicht nacheinander' ),
-	array( 'Ein Ansprechpartner', 'kein anonymer Prozess, keine Zwischenstationen' ),
+	array( 'Design + Entwicklung', 'entstehen bei mir zusammen, nicht nacheinander' ),
+	array( 'Schritt für Schritt', 'kleine Versionen, die ich selbst benutze und verbessere' ),
 	array( 'Fokussierung', 'ein Gespür fürs Wesentliche, im Design wie im Alltag' ),
 	array( 'Für den Alltag gemacht', 'durchdacht statt dekorativ, auf Dauer angelegt' ),
 );
 
 $sa_skills = array(
-	'Design'     => array( 'Visuelle Identität', 'Interface-Design', 'Typografie', 'Designsysteme' ),
-	'Umsetzung'  => array( 'Individuelle Websites', 'Landingpages & Portfolios', 'Frontend-Entwicklung', 'WordPress' ),
-	'Sichtbarkeit' => array( 'Technisches SEO', 'Content-Empfehlungen', 'Performance-Review', 'Beratung zu Marketing' ),
-);
-
-$sa_available = array(
-	'Website- und Landingpage-Projekte',
-	'WordPress- und redaktionelle Systeme',
-	'Optimierung bestehender Websites',
-	'Laufende Betreuung und Beratung',
+	'Design'     => array( 'Interface-Design', 'Typografie', 'Visuelle Identität', 'Designsysteme' ),
+	'Umsetzung'  => array( 'Apps', 'Websites', 'Frontend-Entwicklung', 'WordPress' ),
+	'Werkzeuge'  => array( 'React', 'Supabase', 'Vercel', 'HTML & CSS' ),
 );
 
 $sa_facts = array(
-	'Zusammenarbeit'           => 'ortsunabhängig, komplett digital',
-	'Arbeitsweise'             => 'direkt & persönlich',
+	'Schwerpunkt'              => 'Apps & Web',
+	'Arbeitsweise'             => 'Entwurf und Code aus einer Hand',
 	'Abseits vom Schreibtisch' => 'Laufen, Reisen, Lesen',
 );
 ?>
@@ -57,15 +50,14 @@ $sa_facts = array(
 
 		<section class="sa-phero sa-reveal">
 			<span class="sa-sec-kicker">Über mich</span>
-			<h1 class="sa-phero__h">Ich bin <span class="sa-lime-text">Michael</span>, Designer und Entwickler hinter Studio Avelin.</h1>
+			<h1 class="sa-phero__h">Ich bin <span class="sa-lime-text">Michael</span>, Designer und Entwickler.</h1>
 			<p class="sa-phero__lede">
-				Ich verbinde Gestaltung und Technik zu Websites und digitalen Produkten, die im Alltag
-				funktionieren. Keine Agentur mit vielen Zwischenstationen, sondern ein direkter
-				Ansprechpartner – von der ersten Idee über Design und Umsetzung bis zur Betreuung nach dem Launch.
+				Ich gestalte Apps und Websites und setze sie selbst um. Entwurf und Code gehören für mich
+				zusammen: Ein Interface ist erst fertig, wenn es sich im Alltag bewährt.
 			</p>
 			<p class="sa-phero__lede">
-				Fokussierung und ein Gespür fürs Wesentliche ziehen sich durch alles, was ich tue – auch
-				abseits der Arbeit, ob beim Laufen, auf Reisen oder beim Lesen.
+				Fokussierung und ein Gespür fürs Wesentliche ziehen sich durch alles, was ich mache – auch
+				abseits des Bildschirms, ob beim Laufen, auf Reisen oder beim Lesen.
 				Persönliches dazu schreibe ich in meinem Journal auf
 				<a class="sa-lime-text" href="https://michaelfiebus.de/" target="_blank" rel="noopener">michaelfiebus.de</a>.
 			</p>
@@ -74,11 +66,11 @@ $sa_facts = array(
 		<section class="sa-section sa-afig sa-reveal" aria-labelledby="sa-about-figure-title">
 			<div class="sa-afig__panel">
 				<figure class="sa-afig__media">
-					<img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/about/michael.jpg' ); ?>" alt="Michael, Gründer von Studio Avelin" loading="lazy" width="1014" height="1200" />
+					<img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/about/michael.jpg' ); ?>" alt="Michael Fiebus" loading="lazy" width="1014" height="1200" />
 				</figure>
 				<div class="sa-afig__text">
 					<span class="sa-sec-kicker">Wer dahintersteht</span>
-					<p class="sa-afig__quote" id="sa-about-figure-title">„Kein Team, kein Umweg. Von der ersten Idee bis zum Launch arbeitest du direkt mit mir.“</p>
+					<p class="sa-afig__quote" id="sa-about-figure-title">„Entwurf und Code aus einer Hand. Kein Umweg zwischen Idee und Ergebnis.“</p>
 					<dl class="sa-afig__facts">
 						<?php foreach ( $sa_facts as $label => $value ) : ?>
 							<div>
@@ -93,7 +85,7 @@ $sa_facts = array(
 
 		<section class="sa-section" aria-labelledby="sa-about-work-title">
 			<span class="sa-sec-kicker sa-reveal">Wie ich arbeite</span>
-			<h2 class="sa-sec-title sa-reveal" id="sa-about-work-title">Direkt, fokussiert, für den Alltag gemacht.</h2>
+			<h2 class="sa-sec-title sa-reveal" id="sa-about-work-title">Fokussiert, reduziert, für den Alltag gemacht.</h2>
 			<div class="sa-arc">
 				<?php foreach ( $sa_values as $index => $v ) : ?>
 					<div class="sa-arc__item sa-reveal">
@@ -109,7 +101,7 @@ $sa_facts = array(
 
 		<section class="sa-section" aria-labelledby="sa-about-skills-title">
 			<span class="sa-sec-kicker sa-reveal">Was ich mache</span>
-			<h2 class="sa-sec-title sa-reveal" id="sa-about-skills-title">Drei Bereiche, ein Prozess.</h2>
+			<h2 class="sa-sec-title sa-reveal" id="sa-about-skills-title">Gestaltung und Umsetzung.</h2>
 			<div class="sa-skillgrid sa-reveal">
 				<?php foreach ( $sa_skills as $group => $items ) : ?>
 					<div class="sa-skillgrid__col">
@@ -124,30 +116,9 @@ $sa_facts = array(
 			</div>
 		</section>
 
-		<section class="sa-section" aria-labelledby="sa-about-available-title">
-			<div class="sa-split">
-				<div class="sa-reveal">
-					<span class="sa-sec-kicker">Zusammenarbeit</span>
-					<h2 class="sa-sec-title" id="sa-about-available-title">Neue Projekte entstehen auf Anfrage.</h2>
-				</div>
-				<div class="sa-reveal d1">
-					<p class="sa-sec-intro" style="margin-top:0;max-width:46ch">
-						Ich arbeite an wenigen Projekten gleichzeitig und sehe mir jede Anfrage
-						persönlich an. Eine Antwort bekommst du auf jeden Fall – und wenn es
-						zeitlich und inhaltlich passt, mit einem konkreten nächsten Schritt.
-					</p>
-					<ul class="sa-checklist">
-						<?php foreach ( $sa_available as $item ) : ?>
-							<li><?php echo esc_html( $item ); ?></li>
-						<?php endforeach; ?>
-					</ul>
-				</div>
-			</div>
-		</section>
-
 	</div>
 
-	<?php get_template_part( 'parts/sa-ctaband', null, array( 'title' => 'Klingt nach einer Zusammenarbeit?', 'text' => 'Erzähl mir, woran du arbeitest und was die Website leisten soll. Eine grobe Skizze reicht.' ) ); ?>
+	<?php get_template_part( 'parts/sa-ctaband', null, array( 'title' => 'Mehr sehen?', 'text' => 'Web-Projekte und Apps, die ich gestaltet und selbst gebaut habe.' ) ); ?>
 </main>
 
 <?php get_template_part( 'parts/sa-footer' ); ?>

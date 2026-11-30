@@ -40,8 +40,7 @@ $sa_home_url = trailingslashit( home_url( '/' ) );
 				<div class="sa-footer-col">
 					<span class="sa-footer-col-label">ENTDECKEN</span>
 					<ul class="sa-footer-links">
-						<li><a href="<?php echo esc_url( $sa_home_url . 'work/' ); ?>">Projekte</a></li>
-						<li><a href="<?php echo esc_url( $sa_home_url . 'services/' ); ?>">Leistungen</a></li>
+						<li><a href="<?php echo esc_url( $sa_home_url . 'work/' ); ?>">Arbeiten</a></li>
 						<li><a href="<?php echo esc_url( $sa_home_url . 'about-me/' ); ?>">Über mich</a></li>
 					</ul>
 				</div>
@@ -89,7 +88,7 @@ $sa_home_url = trailingslashit( home_url( '/' ) );
 			</div>
 
 			<div class="sa-footer-bottom-center">
-				Unabhängiges Design-Studio &middot; Deutschland
+				Apps &amp; Web &middot; Deutschland
 			</div>
 
 			<div class="sa-footer-bottom-right">

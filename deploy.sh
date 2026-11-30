@@ -23,14 +23,10 @@ FILES=(
 	"single-experiment.php"
 	"page-experiments.php"
 	"page-about-me.php"
-	"page-services.php"
-	"page-contact.php"
 	"page-datenschutzerklaerung.php"
 	"page-impressum.php"
 	"page-work.php"
 	"page-work-hawaiimassage.php"
-	"page-work-monroe-toyparty-landingpage.php"
-	"page-work-baeckerei-curfs.php"
 	"page-work-stan.php"
 	"page-work-stat.php"
 	"page-work-stau.php"
@@ -48,12 +44,10 @@ FILES=(
 	"assets/img/og-default.png"
 	"assets/img/project-portfolio-visual.svg"
 	"assets/img/work/hawaiimassage/screen.jpg"
-	"assets/img/work/baeckerei-curfs/screen.jpg"
 	"assets/img/work/hawaiimassage/hero.jpg"
 	"assets/img/work/hawaiimassage/lomi.jpg"
 	"assets/img/work/hawaiimassage/aromaoel.jpg"
 	"assets/img/work/hawaiimassage/hotstone.jpg"
-	"assets/img/work/monroe/hero.jpg"
 	"parts/sa-header.php"
 	"parts/sa-project-note.php"
 	"parts/sa-ctaband.php"
@@ -169,8 +163,6 @@ foreach directory [list \
   "$remote_dir/assets/img/about" \
   "$remote_dir/assets/img/work" \
   "$remote_dir/assets/img/work/hawaiimassage" \
-  "$remote_dir/assets/img/work/monroe" \
-  "$remote_dir/assets/img/work/baeckerei-curfs" \
   "$remote_dir/assets/js"] {
   send -- "mkdir $directory\r"
   wait_for_prompt "creating $directory" 1

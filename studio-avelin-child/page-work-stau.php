@@ -21,7 +21,7 @@ $sa_project = array(
 	'description'  => array(
 		'StAU sammelt Ideen vor der Reise, plant unterwegs lose Routen und behält danach die guten Teile: Ziele, Strecken, Fotos und Notizen an einem Ort.',
 		'Der Kern ist der Wechsel zwischen den drei Modi. Planen will Listen und Karten, Reisen will sehr wenig, Erinnern will Fotos und Text – die Oberfläche passt sich dem an.',
-		'StAU ist ein eigenständiges Produkt und wird unabhängig von dieser Website entwickelt. Diese Projektnotiz gibt einen Einblick in Idee und Umsetzung.',
+		'StAU ist ein eigenes Projekt und entsteht unabhängig von dieser Website. Diese Projektnotiz gibt einen Einblick in Idee und Umsetzung.',
 	),
 	'hero'    => '',
 	'gallery' => array(),

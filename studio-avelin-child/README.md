@@ -20,15 +20,17 @@ maintained files over SFTP.
 
 `functions.php` renders most routes itself via a `template_redirect` hook:
 
-    /                         front-page.php (person-centred homepage)
-    /work/                    page-work.php (client projects + own products)
-    /work/<slug>/             page-work-<slug>.php  (project notes)
-    /services/                page-services.php (Website- / Branding-Projekt, Begleitung)
+    /                         front-page.php (personal showcase homepage)
+    /work/                    page-work.php ("Arbeiten": Web-Projekte + Apps)
+    /work/<slug>/             page-work-<slug>.php  (project notes; unknown slug → 301 /work/)
     /about-me/                page-about-me.php
-    /contact/                 page-contact.php (enquiry form, email only)
-    /journal/                 native sa_journal post type (inc/sa-journal.php)
     /experiments/             page-experiments.php
     /impressum/, /datenschutzerklaerung/
+
+Since 2026-11-30 the site is a non-commercial showcase (no services, no
+enquiries). Retired routes answer with 301: /services/ → /work/,
+/contact/ and /kontakt/ → /, /work/baeckerei-curfs/ → /work/.
+/journal/* → 301 to https://michaelfiebus.de/.
 
 The homepage template is standalone: it prints its own `<head>`, calls
 `wp_head()` / `wp_body_open()` / `wp_footer()` and deliberately does **not** call
@@ -38,13 +40,13 @@ never appears.
 ## Files
 
     style.css                 Theme header + global brand tokens
-    functions.php             Routing, asset loading, fonts, favicons, contact form, SMTP
-    front-page.php            Homepage (portrait hero, offer arc, project cards, journal, CTA)
+    functions.php             Routing, redirects, meta, project data (sa_child_projects), SMTP
+    front-page.php            Homepage (hero, featured work, about teaser, closing band)
     theme.json                Brand palette / typography for the block editor
-    parts/sa-header.php       Flat header: A/ wordmark, nav, "Projekt besprechen" CTA
+    parts/sa-header.php       Flat header: A/ wordmark, nav (Arbeiten, Über mich)
     parts/sa-footer.php       Editorial footer
+    parts/sa-ctaband.php      Closing band (links to Arbeiten / Über mich, no contact)
     parts/sa-project-note.php Shared project-note renderer for /work/<slug>/
-    inc/sa-journal.php        Native Journal content model + templates in journal/
     assets/css/               sa-base.css (chrome), home.css (homepage), pages.css (inner pages)
     assets/js/home.js         Reveals, sticky header, sliding nav indicator, mobile nav, hero drift
     assets/img/favicons/      Favicon set (lime variant) + site.webmanifest
@@ -52,8 +54,8 @@ never appears.
 
 ## Editing content
 
-Homepage project cards, the offer arc and the work-page project lists are plain
-PHP arrays at the top of the respective templates. Header/footer navigation is
+All shown work lives in `sa_child_projects()` in functions.php (groups `web`
+and `apps`; `home => true` features an entry on the homepage). Header/footer navigation is
 hardcoded in `parts/sa-header.php` and `parts/sa-footer.php`.
 
 ## Brand

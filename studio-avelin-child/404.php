@@ -43,9 +43,8 @@ $sa_home = trailingslashit( home_url( '/' ) );
 				<a class="sa-btn sa-btn--lime" href="<?php echo esc_url( $sa_home ); ?>">
 					Zur Startseite <span class="sa-btn__arrow" aria-hidden="true">&rarr;</span>
 				</a>
-				<a class="sa-textlink" href="<?php echo esc_url( $sa_home . 'work/' ); ?>">Projekte <span aria-hidden="true">&rarr;</span></a>
-				<a class="sa-textlink" href="<?php echo esc_url( $sa_home . 'services/' ); ?>">Leistungen <span aria-hidden="true">&rarr;</span></a>
-				<a class="sa-textlink" href="<?php echo esc_url( $sa_home . 'contact/' ); ?>">Kontakt <span aria-hidden="true">&rarr;</span></a>
+				<a class="sa-textlink" href="<?php echo esc_url( $sa_home . 'work/' ); ?>">Arbeiten <span aria-hidden="true">&rarr;</span></a>
+				<a class="sa-textlink" href="<?php echo esc_url( $sa_home . 'about-me/' ); ?>">Über mich <span aria-hidden="true">&rarr;</span></a>
 			</div>
 		</section>
 	</div>

@@ -33,9 +33,7 @@ function sa_child_document_title( $title ) {
 	$request_path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
 
 	$studio_titles = array(
-		'work'                             => 'Projekte – Studio Avelin',
-		'services'                         => 'Leistungen – Studio Avelin',
-		'contact'                          => 'Kontakt – Studio Avelin',
+		'work'                             => 'Arbeiten – Studio Avelin',
 		'experiments'                      => 'Experiments – Studio Avelin',
 		'about-me'                         => 'Über mich – Studio Avelin',
 		'about'                            => 'Über mich – Studio Avelin',
@@ -46,8 +44,6 @@ function sa_child_document_title( $title ) {
 		'work/stat'                        => 'StAT – Studio Avelin',
 		'work/stau'                        => 'StAU – Studio Avelin',
 		'work/hawaiimassage'               => 'Hawaiimassage zu Hause – Studio Avelin',
-		'work/baeckerei-curfs'             => 'Bäckerei Curfs – Studio Avelin',
-		'work/monroe-toyparty-landingpage' => 'Portfolio Page – Studio Avelin',
 	);
 
 	if ( is_front_page() ) {
@@ -75,6 +71,20 @@ function sa_child_document_title( $title ) {
 add_filter( 'pre_get_document_title', 'sa_child_document_title', 100 );
 add_filter( 'wpseo_title', 'sa_child_document_title', 100 );
 
+/** Routes rendered directly by the child theme (see the template_redirect router). */
+function sa_child_direct_routes() {
+	return array(
+		'about-me',
+		'work',
+		'work/stan',
+		'work/stat',
+		'work/stau',
+		'work/hawaiimassage',
+		'datenschutzerklaerung',
+		'impressum',
+	);
+}
+
 /**
  * Add a canonical URL for routes rendered directly by the child theme, where
  * WordPress does not have a normal queried object to generate one from.
@@ -90,21 +100,7 @@ function sa_child_route_canonical_link() {
 		$request_path = $aliases[ $request_path ];
 	}
 
-	$direct_routes = array(
-		'services',
-		'contact',
-		'about-me',
-		'work',
-		'work/stan',
-		'work/stat',
-		'work/stau',
-		'work/hawaiimassage',
-		'work/baeckerei-curfs',
-		'work/monroe-toyparty-landingpage',
-		'datenschutzerklaerung',
-		'impressum',
-	);
-	if ( ! in_array( $request_path, $direct_routes, true ) ) {
+	if ( ! in_array( $request_path, sa_child_direct_routes(), true ) ) {
 		return;
 	}
 
@@ -118,9 +114,8 @@ function sa_child_route_wpseo_canonical( $canonical ) {
 	$request_path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
 	$request_path = 'about' === $request_path ? 'about-me' : $request_path;
 	$request_path = 'datenschutz' === $request_path ? 'datenschutzerklaerung' : $request_path;
-	$direct_routes = array( 'services', 'contact', 'about-me', 'work', 'work/stan', 'work/stat', 'work/stau', 'work/hawaiimassage', 'work/baeckerei-curfs', 'work/monroe-toyparty-landingpage', 'datenschutzerklaerung', 'impressum' );
 
-	return in_array( $request_path, $direct_routes, true ) ? false : $canonical;
+	return in_array( $request_path, sa_child_direct_routes(), true ) ? false : $canonical;
 }
 add_filter( 'wpseo_canonical', 'sa_child_route_wpseo_canonical', 100 );
 
@@ -132,13 +127,9 @@ if ( ! defined( 'SA_SITE_NOINDEX' ) ) {
 	define( 'SA_SITE_NOINDEX', true );
 }
 
-/** Client request: nothing about Maaike may show up in search engines. */
+/** Whether the current request must not be indexed. */
 function sa_child_is_noindex_route() {
-	if ( SA_SITE_NOINDEX ) {
-		return true;
-	}
-	$request_path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
-	return in_array( $request_path, array( 'work/monroe-toyparty-landingpage', 'work/maaike-fiebus' ), true );
+	return (bool) SA_SITE_NOINDEX;
 }
 
 function sa_child_noindex_header() {
@@ -163,28 +154,23 @@ function sa_child_noindex_wp_robots( $robots ) {
 }
 add_filter( 'wp_robots', 'sa_child_noindex_wp_robots', 100 );
 
-/** Intentional descriptions for the homepage, Services and native Journal routes. */
+/** Intentional descriptions for the main routes. */
 function sa_child_meta_description( $description = '' ) {
 	$request_path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
 
+	$descriptions = array(
+		'work'               => 'Web-Projekte und Apps, die ich gestaltet und selbst gebaut habe.',
+		'about-me'           => 'Michael, Designer und Entwickler: wie ich arbeite und was mich abseits des Bildschirms beschäftigt.',
+		'about'              => 'Michael, Designer und Entwickler: wie ich arbeite und was mich abseits des Bildschirms beschäftigt.',
+		'work/hawaiimassage' => 'Eine ruhige, warme Website für mobile Wellnessmassagen – gestaltet und gebaut von mir. Live seit Oktober 2026.',
+	);
+
 	if ( is_front_page() ) {
-		return 'Studio Avelin gestaltet und entwickelt individuelle Websites für Selbstständige und kleine Unternehmen – persönlich betreut, von der ersten Idee bis zur Sichtbarkeit.';
+		return 'Ich gestalte und baue Apps und Websites. Hier zeige ich eine Auswahl meiner Arbeiten – Entwurf und Code aus einer Hand.';
 	}
 
-	if ( 'services' === $request_path ) {
-		return 'Individuelle Websites, Landingpages, Portfolios und WordPress-Systeme – Konzept, Design, Entwicklung und Betreuung aus einer Hand.';
-	}
-
-	if ( 'work' === $request_path ) {
-		return 'Ausgewählte Kundenprojekte und eigene digitale Produkte von Studio Avelin – gestaltet, entwickelt und verfeinert im direkten Austausch.';
-	}
-
-	if ( 'contact' === $request_path ) {
-		return 'Projektanfrage an Studio Avelin – persönlich, unkompliziert und direkt.';
-	}
-
-	if ( is_home() || is_singular( 'post' ) || is_category() || is_tag() ) {
-		return 'Kein Marketing-Blog – ein Einblick in die Person hinter Studio Avelin: Reisen, Training und Bücher.';
+	if ( isset( $descriptions[ $request_path ] ) ) {
+		return $descriptions[ $request_path ];
 	}
 
 	return $description;
@@ -413,7 +399,7 @@ function sa_child_head_cleanup() {
 add_action( 'init', 'sa_child_head_cleanup' );
 
 /**
- * Route legal, About, Services and Contact pages to their custom Studio Avelin
+ * Route legal and About pages to their custom Studio Avelin
  * PHP templates so they use the exact flat Studio Avelin header and footer.
  */
 function sa_child_legal_template_include( $template ) {
@@ -427,18 +413,6 @@ function sa_child_legal_template_include( $template ) {
 		}
 		if ( 'about-me' === $slug || 'about' === $slug ) {
 			$php_template = get_stylesheet_directory() . '/page-about-me.php';
-			if ( file_exists( $php_template ) ) {
-				return $php_template;
-			}
-		}
-		if ( 'services' === $slug ) {
-			$php_template = get_stylesheet_directory() . '/page-services.php';
-			if ( file_exists( $php_template ) ) {
-				return $php_template;
-			}
-		}
-		if ( 'contact' === $slug || 'kontakt' === $slug ) {
-			$php_template = get_stylesheet_directory() . '/page-contact.php';
 			if ( file_exists( $php_template ) ) {
 				return $php_template;
 			}
@@ -459,11 +433,18 @@ add_action( 'template_redirect', function() {
 		return;
 	}
 	$request_uri = trim( parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH ), '/' );
-	if ( 'work/maaike-fiebus' === $request_uri ) {
-		wp_safe_redirect( home_url( '/work/monroe-toyparty-landingpage/' ), 301 );
+	// Retired pages: Leistungen and Kontakt are gone since the site became a
+	// non-commercial showcase (2026-11-30). Retired project slugs are caught by
+	// the work/ fallback below.
+	if ( 'services' === $request_uri ) {
+		wp_safe_redirect( home_url( '/work/' ), 301 );
 		exit;
 	}
-	if ( 'work/doula-anja' === $request_uri ) {
+	if ( 'contact' === $request_uri || 'kontakt' === $request_uri ) {
+		wp_safe_redirect( home_url( '/' ), 301 );
+		exit;
+	}
+	if ( 'work/baeckerei-curfs' === $request_uri ) {
 		wp_safe_redirect( home_url( '/work/' ), 301 );
 		exit;
 	}
@@ -471,18 +452,6 @@ add_action( 'template_redirect', function() {
 		status_header( 200 );
 		$GLOBALS['wp_query']->is_404 = false;
 		include get_stylesheet_directory() . '/page-about-me.php';
-		exit;
-	}
-	if ( 'services' === $request_uri ) {
-		status_header( 200 );
-		$GLOBALS['wp_query']->is_404 = false;
-		include get_stylesheet_directory() . '/page-services.php';
-		exit;
-	}
-	if ( 'contact' === $request_uri || 'kontakt' === $request_uri ) {
-		status_header( 200 );
-		$GLOBALS['wp_query']->is_404 = false;
-		include get_stylesheet_directory() . '/page-contact.php';
 		exit;
 	}
 	if ( 'datenschutzerklaerung' === $request_uri || 'datenschutz' === $request_uri ) {
@@ -519,7 +488,7 @@ add_action( 'template_redirect', function() {
 		$sub  = trim( str_replace( 'work/', '', $request_uri ), '/' );
 		$file = get_stylesheet_directory() . '/page-work-' . sanitize_file_name( $sub ) . '.php';
 		if ( ! file_exists( $file ) ) {
-			// Unknown or retired project slug (e.g. the removed "doula-anja"):
+			// Unknown or retired project slug:
 			// send it to the projects index instead of showing a soft 404.
 			wp_safe_redirect( home_url( '/work/' ), 301 );
 			exit;
@@ -531,67 +500,97 @@ add_action( 'template_redirect', function() {
 	}
 }, 0 );
 
-/** Return the public contact page URL. */
-function sa_child_contact_url() {
-	return trailingslashit( home_url( '/' ) ) . 'contact/';
+/**
+ * Shown work, shared by the homepage and /work/.
+ * Groups: 'web' (Web-Projekte) and 'apps'. 'home' marks the entries featured
+ * on the homepage. Add a new project here and give it a page-work-{slug}.php.
+ *
+ * @return array<string, array<int, array<string, string|bool>>>
+ */
+function sa_child_projects() {
+	$home = trailingslashit( home_url( '/' ) );
+	$uri  = get_stylesheet_directory_uri();
+
+	return array(
+		'web'  => array(
+			array(
+				'name'   => 'Hawaiimassage zu Hause',
+				'full'   => 'Mobile Wellnessmassage · Kelkheim',
+				'meta'   => 'Webdesign',
+				'status' => 'Live',
+				'text'   => 'Eine ruhige, warme Website für mobile Wellnessmassagen – viel Raum für Bild und Text, warme Typografie und eine ruhige Farbwelt.',
+				'url'    => $home . 'work/hawaiimassage/',
+				'image'  => $uri . '/assets/img/work/hawaiimassage/screen.jpg',
+				'tint'   => 'warm',
+				'home'   => true,
+			),
+		),
+		'apps' => array(
+			array(
+				'name'   => 'STAN',
+				'full'   => 'Studio Avelin Notes',
+				'meta'   => 'App · Eigenes Projekt',
+				'status' => 'Live-MVP',
+				'text'   => 'Eine ruhige Notiz- und Denk-App, die Ideen, Bereiche, Notizen und Tags an einem Ort zusammenhält – reduziert, schnell und für den Alltag gemacht.',
+				'url'    => $home . 'work/stan/',
+				'image'  => '',
+				'tint'   => 'cool',
+				'home'   => true,
+			),
+			array(
+				'name'   => 'StAU',
+				'full'   => 'Studio Avelin Travel Planner',
+				'meta'   => 'App · Eigenes Projekt',
+				'status' => 'Live',
+				'text'   => 'Eine ruhige App für Reiseplanung und Reisetagebuch, die Ideen, Routen und Erinnerungen an einem Ort sammelt – von der ersten gespeicherten Idee bis zum Rückblick.',
+				'url'    => $home . 'work/stau/',
+				'image'  => '',
+				'tint'   => 'rose',
+				'home'   => true,
+			),
+			array(
+				'name'   => 'StAT',
+				'full'   => 'Studio Avelin Training',
+				'meta'   => 'App · Eigenes Projekt',
+				'status' => 'In Arbeit',
+				'text'   => 'Ein privates Trainingstagebuch für Laufen, Krafttraining, Ziele, Strecken und Fortschritte – Daten, die wirklich helfen, ohne endlose Fitnessmetriken.',
+				'url'    => $home . 'work/stat/',
+				'image'  => '',
+				'tint'   => 'warm',
+				'home'   => false,
+			),
+		),
+	);
 }
 
-/** Process a project enquiry and send it by email without database storage. */
-function sa_child_handle_contact_form() {
-	$redirect = sa_child_contact_url();
-
-	if ( ! isset( $_POST['sa_contact_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['sa_contact_nonce'] ) ), 'sa_contact_submit' ) ) {
-		wp_safe_redirect( add_query_arg( 'contact', 'invalid', $redirect ) );
-		exit;
-	}
-
-	if ( ! empty( $_POST['sa_company'] ) ) {
-		wp_safe_redirect( add_query_arg( 'contact', 'sent', $redirect ) );
-		exit;
-	}
-
-	$name     = isset( $_POST['sa_name'] ) ? sanitize_text_field( wp_unslash( $_POST['sa_name'] ) ) : '';
-	$email    = isset( $_POST['sa_email'] ) ? sanitize_email( wp_unslash( $_POST['sa_email'] ) ) : '';
-	$project  = isset( $_POST['sa_project'] ) ? sanitize_key( wp_unslash( $_POST['sa_project'] ) ) : '';
-	$timeline = isset( $_POST['sa_timeline'] ) ? sanitize_text_field( wp_unslash( $_POST['sa_timeline'] ) ) : '';
-	$message  = isset( $_POST['sa_message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['sa_message'] ) ) : '';
-	$consent  = ! empty( $_POST['sa_consent'] );
-	$projects = array(
-		'website'   => 'Individuelle Website',
-		'landing'   => 'Landingpage oder Portfolio',
-		'wordpress' => 'WordPress',
-		'optimize'  => 'Bestehende Website optimieren',
-		'other'     => 'Etwas anderes',
-	);
-
-	if ( '' === $name || ! is_email( $email ) || ! isset( $projects[ $project ] ) || '' === $message || ! $consent ) {
-		wp_safe_redirect( add_query_arg( 'contact', 'missing', $redirect ) );
-		exit;
-	}
-
-	$rate_key = 'sa_contact_' . md5( (string) ( $_SERVER['REMOTE_ADDR'] ?? '' ) );
-	if ( get_transient( $rate_key ) ) {
-		wp_safe_redirect( add_query_arg( 'contact', 'later', $redirect ) );
-		exit;
-	}
-
-	$subject = sprintf( 'Projektanfrage von %s — Studio Avelin', $name );
-	$body    = "Name: {$name}\nE-Mail: {$email}\nProjekt: {$projects[$project]}\nZeitraum: " . ( $timeline ?: '–' ) . "\n\nNachricht:\n{$message}";
-	$headers = array(
-		'From: Studio Avelin <hello@studio-avelin.com>',
-		'Reply-To: ' . $name . ' <' . $email . '>',
-	);
-
-	if ( wp_mail( 'hello@studio-avelin.com', $subject, $body, $headers ) ) {
-		set_transient( $rate_key, 1, 2 * MINUTE_IN_SECONDS );
-		wp_safe_redirect( add_query_arg( 'contact', 'sent', $redirect ) );
-	} else {
-		wp_safe_redirect( add_query_arg( 'contact', 'failed', $redirect ) );
-	}
-	exit;
+/**
+ * Render one big project block (homepage and /work/).
+ *
+ * @param array  $p   Project data from sa_child_projects().
+ * @param string $cta Link label.
+ */
+function sa_child_project_block( $p, $cta ) {
+	?>
+	<a class="sa-feat__item sa-reveal" href="<?php echo esc_url( $p['url'] ); ?>">
+		<div class="sa-feat__visual sa-feat__visual--<?php echo esc_attr( $p['tint'] ); ?>">
+			<?php if ( ! empty( $p['image'] ) ) : ?>
+				<img src="<?php echo esc_url( $p['image'] ); ?>" alt="" loading="lazy" />
+			<?php else : ?>
+				<span class="sa-feat__chrome" aria-hidden="true"><span></span><span></span><span></span></span>
+				<span class="sa-feat__ph" aria-hidden="true"><?php echo esc_html( $p['name'] ); ?></span>
+			<?php endif; ?>
+		</div>
+		<div class="sa-feat__body">
+			<span class="sa-feat__index sa-slash" aria-hidden="true">/</span>
+			<span class="sa-feat__meta"><?php echo esc_html( $p['meta'] ); ?><span class="sa-feat__meta-status"><?php echo esc_html( $p['status'] ); ?></span></span>
+			<h3 class="sa-feat__name"><?php echo esc_html( $p['name'] ); ?></h3>
+			<span class="sa-feat__full"><?php echo esc_html( $p['full'] ); ?></span>
+			<p class="sa-feat__desc"><?php echo esc_html( $p['text'] ); ?></p>
+			<span class="sa-feat__link"><?php echo esc_html( $cta ); ?> <span aria-hidden="true">&rarr;</span></span>
+		</div>
+	</a>
+	<?php
 }
-add_action( 'admin_post_sa_contact_submit', 'sa_child_handle_contact_form' );
-add_action( 'admin_post_nopriv_sa_contact_submit', 'sa_child_handle_contact_form' );
 
 /**
  * Send WordPress mail through the authenticated IONOS mailbox when its

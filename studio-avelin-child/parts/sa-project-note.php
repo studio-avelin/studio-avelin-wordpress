@@ -7,7 +7,6 @@
  *   description (array of paragraphs)
  *   link (url|''), link_display, link_label, link_term (optional, Standard: 'Live')
  *   hero (image url|''), gallery (array of image urls)
- *   testimonial (optional: quote, author, role, approved – nicht freigegeben = nur für Eingeloggte sichtbar)
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -87,27 +86,6 @@ $sa_link_ext  = ! empty( $sa_project['link'] ) && 0 === strpos( $sa_project['lin
       </aside>
     </div>
 
-    <?php
-    $sa_quote      = ! empty( $sa_project['testimonial']['quote'] ) ? $sa_project['testimonial'] : null;
-    $sa_quote_show = $sa_quote && ( ! empty( $sa_quote['approved'] ) || current_user_can( 'edit_posts' ) );
-    if ( $sa_quote_show ) : ?>
-      <figure class="sa-pn__quote sa-reveal">
-        <?php if ( empty( $sa_quote['approved'] ) ) : ?>
-          <span class="sa-pn__quote-draft">Entwurf · nur für dich sichtbar, noch nicht freigegeben</span>
-        <?php endif; ?>
-        <span class="sa-pn__quote-mark" aria-hidden="true">&ldquo;</span>
-        <span class="sa-pn__quote-kicker">Stimme der Kundin</span>
-        <blockquote><p><?php echo esc_html( $sa_quote['quote'] ); ?></p></blockquote>
-        <figcaption>
-          <span class="sa-pn__quote-avatar" aria-hidden="true"><?php echo esc_html( mb_substr( $sa_quote['author'], 0, 1 ) ); ?></span>
-          <span class="sa-pn__quote-who">
-            <span class="sa-pn__quote-name"><?php echo esc_html( $sa_quote['author'] ); ?></span>
-            <?php if ( ! empty( $sa_quote['role'] ) ) : ?><span class="sa-pn__quote-role"><?php echo esc_html( $sa_quote['role'] ); ?></span><?php endif; ?>
-          </span>
-        </figcaption>
-      </figure>
-    <?php endif; ?>
-
     <?php if ( $sa_gallery ) : ?>
       <div class="sa-pn__gallery sa-reveal">
         <?php foreach ( $sa_gallery as $sa_img ) : ?>
@@ -117,8 +95,8 @@ $sa_link_ext  = ! empty( $sa_project['link'] ) && 0 === strpos( $sa_project['lin
     <?php endif; ?>
 
     <div class="sa-pn__foot sa-reveal">
-      <a class="sa-textlink" href="<?php echo esc_url( $sa_home_base . 'work/' ); ?>"><span aria-hidden="true">&larr;</span> Zurück zu den Projekten</a>
-      <a class="sa-textlink" href="<?php echo esc_url( $sa_home_base . 'about-me/' ); ?>">Über das Studio <span aria-hidden="true">&rarr;</span></a>
+      <a class="sa-textlink" href="<?php echo esc_url( $sa_home_base . 'work/' ); ?>"><span aria-hidden="true">&larr;</span> Zurück zu den Arbeiten</a>
+      <a class="sa-textlink" href="<?php echo esc_url( $sa_home_base . 'about-me/' ); ?>">Über mich <span aria-hidden="true">&rarr;</span></a>
     </div>
 
   </div>
