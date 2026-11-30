@@ -487,7 +487,9 @@ add_action( 'template_redirect', function() {
 	if ( 0 === strpos( $request_uri, 'work/' ) ) {
 		$sub  = trim( str_replace( 'work/', '', $request_uri ), '/' );
 		$file = get_stylesheet_directory() . '/page-work-' . sanitize_file_name( $sub ) . '.php';
-		if ( ! file_exists( $file ) ) {
+		// Only listed project notes are served. Retired templates may still sit
+		// on the server (deploys never delete), so file_exists alone is not enough.
+		if ( ! in_array( $request_uri, sa_child_direct_routes(), true ) || ! file_exists( $file ) ) {
 			// Unknown or retired project slug:
 			// send it to the projects index instead of showing a soft 404.
 			wp_safe_redirect( home_url( '/work/' ), 301 );
