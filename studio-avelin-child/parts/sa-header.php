@@ -3,8 +3,8 @@
  * Studio Avelin global header component.
  *
  * Full-width minimal header with the A/ monogram, the "Studio Avelin" wordmark
- * with a lime accent dot, a baseline navigation with a sliding lime indicator
- * and a mobile menu toggle.
+ * with a lime accent dot, a baseline navigation with a sliding lime indicator,
+ * a "Journal" link to michaelfiebus.de in the pill slot and a mobile menu toggle.
  *
  * @package studio-avelin-child
  */
@@ -48,6 +48,10 @@ $is_about = ( 'about-me' === $request_uri || 'about' === $request_uri );
 			</div>
 		</nav>
 
+		<a class="sa-nav-cta" href="<?php echo esc_url( sa_child_journal_url() ); ?>">
+			Journal <span class="sa-btn__arrow" aria-hidden="true">&nearr;</span>
+		</a>
+
 		<!-- MOBILE MENU TOGGLE BUTTON -->
 		<button class="sa-nav-toggle" type="button" aria-expanded="false" aria-controls="sa-mobile-menu" aria-label="Menü umschalten" data-sa-nav-toggle>
 			<span class="sa-nav-toggle__label">Menü</span>
@@ -63,6 +67,9 @@ $is_about = ( 'about-me' === $request_uri || 'about' === $request_uri );
 			</li>
 			<li>
 				<a class="sa-mobile-menu__link<?php echo $is_about ? ' is-active' : ''; ?>" href="<?php echo esc_url( $sa_home_url . 'about-me/' ); ?>">Über mich</a>
+			</li>
+			<li>
+				<a class="sa-mobile-menu__link" href="<?php echo esc_url( sa_child_journal_url() ); ?>">Journal</a>
 			</li>
 		</ul>
 	</div>

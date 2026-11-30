@@ -504,6 +504,63 @@ add_action( 'template_redirect', function() {
 	}
 }, 0 );
 
+/** The Journal lives on its own domain since 2026-11-13. */
+function sa_child_journal_url() {
+	return 'https://michaelfiebus.de/';
+}
+
+/**
+ * Latest Journal entries from michaelfiebus.de (WordPress REST API), cached
+ * for an hour. Returns an empty array when the request fails, so the homepage
+ * still renders (it then only shows the link to the Journal).
+ *
+ * @param int $count Number of entries.
+ * @return array<int, array{title:string, url:string, date:string, excerpt:string}>
+ */
+function sa_child_journal_entries( $count = 3 ) {
+	$cache_key = 'sa_journal_entries_' . (int) $count;
+	$cached    = get_transient( $cache_key );
+	if ( is_array( $cached ) ) {
+		return $cached;
+	}
+
+	$entries  = array();
+	$response = wp_remote_get(
+		add_query_arg(
+			array(
+				'per_page' => (int) $count,
+				'_fields'  => 'link,date,title,excerpt',
+			),
+			sa_child_journal_url() . 'wp-json/wp/v2/posts'
+		),
+		array( 'timeout' => 4 )
+	);
+
+	if ( ! is_wp_error( $response ) && 200 === wp_remote_retrieve_response_code( $response ) ) {
+		$posts = json_decode( wp_remote_retrieve_body( $response ), true );
+		if ( is_array( $posts ) ) {
+			foreach ( $posts as $post ) {
+				$url = isset( $post['link'] ) ? (string) $post['link'] : '';
+				if ( 0 !== strpos( $url, sa_child_journal_url() ) ) {
+					continue;
+				}
+				$entries[] = array(
+					'title'   => wp_strip_all_tags( html_entity_decode( (string) ( $post['title']['rendered'] ?? '' ), ENT_QUOTES, 'UTF-8' ) ),
+					'url'     => $url,
+					'date'    => ! empty( $post['date'] ) ? date_i18n( 'j. F Y', strtotime( $post['date'] ) ) : '',
+					'excerpt' => wp_trim_words( wp_strip_all_tags( html_entity_decode( (string) ( $post['excerpt']['rendered'] ?? '' ), ENT_QUOTES, 'UTF-8' ) ), 24, '…' ),
+				);
+			}
+		}
+		set_transient( $cache_key, $entries, HOUR_IN_SECONDS );
+	} else {
+		// Retry sooner after a failed request.
+		set_transient( $cache_key, $entries, 5 * MINUTE_IN_SECONDS );
+	}
+
+	return $entries;
+}
+
 /**
  * Shown work, shared by the homepage and /work/.
  * Groups: 'web' (Web-Projekte) and 'apps'. 'home' marks the entries featured
@@ -586,7 +643,7 @@ function sa_child_project_block( $p, $cta ) {
 		</div>
 		<div class="sa-feat__body">
 			<span class="sa-feat__index sa-slash" aria-hidden="true">/</span>
-			<span class="sa-feat__meta"><?php echo esc_html( $p['meta'] ); ?><span class="sa-feat__meta-status"><?php echo esc_html( $p['status'] ); ?></span></span>
+			<span class="sa-feat__meta"><?php echo esc_html( $p['meta'] ); ?><?php if ( ! empty( $p['status'] ) ) : ?><span class="sa-feat__meta-status"><?php echo esc_html( $p['status'] ); ?></span><?php endif; ?></span>
 			<h3 class="sa-feat__name"><?php echo esc_html( $p['name'] ); ?></h3>
 			<span class="sa-feat__full"><?php echo esc_html( $p['full'] ); ?></span>
 			<p class="sa-feat__desc"><?php echo esc_html( $p['text'] ); ?></p>

@@ -25,6 +25,8 @@ foreach ( sa_child_projects() as $sa_group ) {
 	}
 }
 
+$sa_journal = sa_child_journal_entries( 3 );
+
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -128,6 +130,43 @@ foreach ( sa_child_projects() as $sa_group ) {
 					</p>
 					<a class="sa-textlink" href="<?php echo esc_url( $sa_home . 'about-me/' ); ?>">Mehr über mich <span aria-hidden="true">&rarr;</span></a>
 				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============================ JOURNAL ============================ -->
+	<section class="sa-section sa-section--tint" id="journal" aria-labelledby="sa-journal-title">
+		<div class="sa-shell">
+			<span class="sa-sec-kicker sa-reveal">Journal</span>
+			<h2 class="sa-sec-title sa-reveal" id="sa-journal-title">Notizen und Texte</h2>
+			<p class="sa-sec-intro sa-reveal">
+				Was ich baue, lese und unterwegs erlebe – im Journal auf michaelfiebus.de.
+			</p>
+
+			<?php if ( $sa_journal ) : ?>
+				<div class="sa-feat">
+					<?php foreach ( $sa_journal as $sa_entry ) : ?>
+						<?php
+						sa_child_project_block(
+							array(
+								'name'   => $sa_entry['title'],
+								'full'   => $sa_entry['date'],
+								'meta'   => 'Journal',
+								'status' => '',
+								'text'   => $sa_entry['excerpt'],
+								'url'    => $sa_entry['url'],
+								'image'  => '',
+								'tint'   => 'cool',
+							),
+							'Lesen'
+						);
+						?>
+					<?php endforeach; ?>
+				</div>
+			<?php endif; ?>
+
+			<div class="sa-sec-foot sa-reveal">
+				<a class="sa-textlink" href="<?php echo esc_url( sa_child_journal_url() ); ?>">Zum Journal <span aria-hidden="true">&rarr;</span></a>
 			</div>
 		</div>
 	</section>

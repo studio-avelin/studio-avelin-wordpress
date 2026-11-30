@@ -28,6 +28,11 @@ $sa_links = array_filter(
 $sa_button_slug  = (string) array_key_first( $sa_links );
 $sa_button_label = $sa_links[ $sa_button_slug ];
 unset( $sa_links[ $sa_button_slug ] );
+$sa_urls = array();
+foreach ( $sa_links as $slug => $label ) {
+	$sa_urls[ $sa_home . $slug . '/' ] = $label;
+}
+$sa_urls[ sa_child_journal_url() ] = 'Zum Journal';
 ?>
 <section class="sa-section sa-section--dark sa-ctaband sa-reveal"<?php echo $sa_id ? ' id="' . esc_attr( $sa_id ) . '"' : ''; ?>>
 	<div class="sa-shell">
@@ -37,12 +42,10 @@ unset( $sa_links[ $sa_button_slug ] );
 		<a class="sa-btn sa-btn--lime" href="<?php echo esc_url( $sa_home . $sa_button_slug . '/' ); ?>">
 			<?php echo esc_html( $sa_button_label ); ?> <span class="sa-btn__arrow" aria-hidden="true">&rarr;</span>
 		</a>
-		<?php if ( $sa_links ) : ?>
-			<div class="sa-ctaband__links">
-				<?php foreach ( $sa_links as $slug => $label ) : ?>
-					<a class="sa-textlink" href="<?php echo esc_url( $sa_home . $slug . '/' ); ?>"><?php echo esc_html( $label ); ?> <span aria-hidden="true">&rarr;</span></a>
-				<?php endforeach; ?>
-			</div>
-		<?php endif; ?>
+		<div class="sa-ctaband__links">
+			<?php foreach ( $sa_urls as $url => $label ) : ?>
+				<a class="sa-textlink" href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $label ); ?> <span aria-hidden="true">&rarr;</span></a>
+			<?php endforeach; ?>
+		</div>
 	</div>
 </section>
