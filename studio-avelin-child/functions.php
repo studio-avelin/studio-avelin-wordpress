@@ -120,11 +120,13 @@ function sa_child_route_wpseo_canonical( $canonical ) {
 add_filter( 'wpseo_canonical', 'sa_child_route_wpseo_canonical', 100 );
 
 /**
- * Site-wide noindex while the project is paused (since 2026-11-11), Journal included.
- * Set to false to make the site indexable again.
+ * Site-wide noindex switch. Was on from 2026-11-11 until the showcase relaunch
+ * (2026-11-30); the site is indexable again. Set to true to hide everything.
+ * Maaike Fiebus / MONROE is kept out of the index separately via
+ * server-config/.htaccess (X-Robots-Tag), and its old /work/ routes 301 to /work/.
  */
 if ( ! defined( 'SA_SITE_NOINDEX' ) ) {
-	define( 'SA_SITE_NOINDEX', true );
+	define( 'SA_SITE_NOINDEX', false );
 }
 
 /** Whether the current request must not be indexed. */

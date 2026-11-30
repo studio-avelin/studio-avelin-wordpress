@@ -33,6 +33,14 @@ RewriteRule ^en/?$ / [R=301,L]
 RewriteRule ^en/(.*)$ /$1 [R=301,L]
 </IfModule>
 
+# Maaike Fiebus / MONROE must never be indexed: the static page, every file
+# below it (images, scripts) and the retired project image in the theme.
+<IfModule mod_headers.c>
+<If "%{REQUEST_URI} =~ m#^/(maaike-fiebus(/|$)|wp-content/themes/studio-avelin-child/assets/img/work/monroe/)#">
+Header always set X-Robots-Tag "noindex, nofollow, noimageindex"
+</If>
+</IfModule>
+
 # BEGIN WordPress
 # Die Direktiven (Zeilen) zwischen „BEGIN WordPress“ und „END WordPress“ sind
 # dynamisch generiert und sollten nur über WordPress-Filter geändert werden.
