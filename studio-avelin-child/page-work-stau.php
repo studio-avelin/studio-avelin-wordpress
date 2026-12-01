@@ -19,7 +19,7 @@ $sa_project = array(
 	'summary'      => 'Mein Travel Planner: Reisen individuell planen und mit der Familie teilen – von der Idee bis zur Erinnerung.',
 	'status'       => 'Demo',
 	'role'         => 'Konzept, Design, Frontend',
-	'stack'        => 'React, Leaflet mit OpenStreetMap, Open-Meteo, eigene API, selbst gehostet',
+	'stack'        => 'React, Leaflet mit OpenStreetMap, Open-Meteo, eigene API, eigener Server bei IONOS',
 	'state'        => 'In Arbeit, noch nicht fertig. Demo mit Beispielreisen online.',
 	'link'         => 'https://stau.studio-avelin.com/',
 	'link_display' => 'stau.studio-avelin.com',
@@ -39,7 +39,7 @@ $sa_project = array(
 		),
 		array(
 			'heading' => 'Was ich gebaut habe',
-			'text'    => array( 'Ein React-Frontend mit eigener API, selbst gehostet unter stau.studio-avelin.com. Karten zeichnet Leaflet mit OpenStreetMap, das Wetter kommt von Open-Meteo. Über „Einladen“ kommt die Familie mit in die Reise.' ),
+			'text'    => array( 'Ein React-Frontend mit eigener API, auf meinem eigenen Server bei IONOS. Karten zeichnet Leaflet mit OpenStreetMap, das Wetter kommt von Open-Meteo. Über „Einladen“ kommt die Familie mit in die Reise.' ),
 		),
 		array(
 			'heading' => 'Eine Entscheidung und warum',

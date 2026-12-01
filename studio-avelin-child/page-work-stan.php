@@ -19,7 +19,7 @@ $sa_project = array(
 	'summary'      => 'Meine eigene Notiz-App, so wie ich sie haben will: Notizen, Bereiche, Tags und Suche an einem Ort.',
 	'status'       => 'Demo',
 	'role'         => 'Konzept, Design, Frontend und API',
-	'stack'        => 'React, TypeScript, Tailwind · Fastify, Better Auth, PostgreSQL · Docker auf eigenem Server',
+	'stack'        => 'React, TypeScript, Tailwind · Fastify, Better Auth, PostgreSQL · Docker auf eigenem Server bei IONOS',
 	'state'        => 'In Arbeit, noch nicht fertig. Demo mit Beispieldaten online.',
 	'link'         => 'https://stan.studio-avelin.com/',
 	'link_display' => 'stan.studio-avelin.com',
@@ -40,13 +40,16 @@ $sa_project = array(
 		array(
 			'heading' => 'Was ich gebaut habe',
 			'text'    => array(
-				'Ein React-Frontend mit TypeScript und Tailwind, dahinter eine eigene API mit Fastify, Better Auth und PostgreSQL – in Docker auf meinem eigenen Server.',
+				'Ein React-Frontend mit TypeScript und Tailwind, dahinter eine eigene API mit Fastify, Better Auth und PostgreSQL – in Docker auf meinem eigenen Server bei IONOS.',
 				'Für die Demo bekommt jeder Besuch ein eigenes Gastkonto mit Beispielnotizen. Nach 90 Minuten verschwindet es wieder von selbst.',
 			),
 		),
 		array(
 			'heading' => 'Eine Entscheidung und warum',
-			'text'    => array(), // Offen: kommt nach Michaels Antwort.
+			'text'    => array(
+				'Weg von Supabase und Vercel, hin zu meinem eigenen Server bei IONOS.',
+				'Angefangen hat STAN auf fertigen Cloud-Diensten. Aber ich will mehrere Apps betreiben, nicht nur eine. Statt für jede App eigene Dienste zusammenzustecken, läuft jetzt alles an einem Ort: Frontend, API, Anmeldung und Datenbank auf meinem eigenen Server.',
+			),
 		),
 	),
 	'hero'     => $sa_img . 'overview.jpg',
