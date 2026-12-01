@@ -61,12 +61,27 @@ $sa_projects = sa_child_projects();
 				<span class="sa-sec-kicker sa-reveal">Apps</span>
 				<h2 class="sa-sec-title sa-reveal" id="sa-work-apps-title">Apps, die ich für mich baue.</h2>
 				<p class="sa-sec-intro sa-reveal">
-					Kleine Werkzeuge für meinen Alltag – Notizen, Reisen, Training. An ihnen probiere ich
-					Gestaltung und Technik aus.
+					Werkzeuge für meinen Alltag, so wie ich sie haben will. Noch nicht fertig –
+					aber jede hat eine Demo zum Ausprobieren.
 				</p>
 				<div class="sa-feat">
 					<?php foreach ( $sa_projects['apps'] as $project ) : ?>
 						<?php sa_child_project_block( $project, 'Ansehen' ); ?>
+					<?php endforeach; ?>
+				</div>
+			</section>
+		<?php endif; ?>
+
+		<?php if ( ! empty( $sa_projects['wip'] ) ) : ?>
+			<section class="sa-section sa-section--wip" aria-labelledby="sa-work-wip-title">
+				<span class="sa-sec-kicker sa-reveal">In Arbeit</span>
+				<h2 class="sa-sec-title sa-reveal" id="sa-work-wip-title">Was gerade entsteht.</h2>
+				<p class="sa-sec-intro sa-reveal">
+					Noch ohne eigene Seite. Hier sieht man trotzdem schon, woran ich baue.
+				</p>
+				<div class="sa-feat sa-feat--wip">
+					<?php foreach ( $sa_projects['wip'] as $project ) : ?>
+						<?php sa_child_project_block( $project, '' ); ?>
 					<?php endforeach; ?>
 				</div>
 			</section>

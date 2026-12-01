@@ -19,30 +19,28 @@ $exp_slug    = str_replace( 'experiments/', '', $request_uri );
 $exp_details = array(
 	'matrix' => array(
 		'title' => 'Matrix',
-		'eyebrow' => 'Generative Type Grid',
-		'meta' => 'CODE · TYPOGRAPHY · MOTION',
-		'desc' => 'A shifting field of characters, noise and movement. A small browser experiment exploring rhythm, density and controlled randomness.',
+		'eyebrow' => 'Generatives Schriftraster',
+		'meta' => 'CODE · TYPOGRAFIE · BEWEGUNG',
+		'desc' => 'Ein bewegtes Feld aus Zeichen, Rauschen und Bewegung. Ein kleines Browser-Experiment über Rhythmus, Dichte und kontrollierten Zufall.',
 	),
 	'avelin-signal-grid' => array(
 		'title' => 'Avelin Signal Grid',
-		'eyebrow' => 'Canvas Study',
-		'meta' => 'CODE · CANVAS · INTERACTION',
-		'desc' => 'Signals travelling across a fine digital grid. A study in small rules, interaction and quiet interference patterns.',
+		'eyebrow' => 'Canvas-Studie',
+		'meta' => 'CODE · CANVAS · INTERAKTION',
+		'desc' => 'Signale, die über ein feines digitales Raster wandern. Eine Studie über kleine Regeln, Interaktion und leise Interferenzmuster.',
 	),
 	'poster-generator' => array(
-		'title' => 'Poster Generator',
-		'eyebrow' => 'Design Tool',
-		'meta' => 'DESIGN · TYPOGRAPHY · TOOL',
-		'desc' => 'A small tool for generating editorial posters using typography, spacing and a single accent colour.',
+		'title' => 'Poster-Generator',
+		'eyebrow' => 'Gestaltungswerkzeug',
+		'meta' => 'DESIGN · TYPOGRAFIE · WERKZEUG',
+		'desc' => 'Ein kleines Werkzeug für Plakate aus Typografie, Weißraum und einer einzigen Akzentfarbe.',
 	),
 );
 
-$current_exp = isset( $exp_details[ $exp_slug ] ) ? $exp_details[ $exp_slug ] : array(
-	'title' => ucfirst( str_replace( '-', ' ', $exp_slug ) ),
-	'eyebrow' => 'Creative Experiment',
-	'meta' => 'CODE · DESIGN · LAB',
-	'desc' => 'An interactive digital experiment from Studio Avelin.',
-);
+if ( ! isset( $exp_details[ $exp_slug ] ) ) {
+	sa_child_render_404();
+}
+$current_exp = $exp_details[ $exp_slug ];
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -55,7 +53,7 @@ $current_exp = isset( $exp_details[ $exp_slug ] ) ? $exp_details[ $exp_slug ] : 
 <body <?php body_class( array( 'home', 'sa-front', 'sa-page', 'sa-page--experiment-single' ) ); ?>>
 <?php wp_body_open(); ?>
 
-<a class="sa-skip" href="#sa-main">Skip to content</a>
+<a class="sa-skip" href="#sa-main">Zum Inhalt springen</a>
 
 <?php get_template_part( 'parts/sa-header' ); ?>
 
@@ -66,7 +64,7 @@ $current_exp = isset( $exp_details[ $exp_slug ] ) ? $exp_details[ $exp_slug ] : 
 		<!-- TOP NAVIGATION LINK -->
 		<div class="sa-exp-single__back">
 			<a href="<?php echo esc_url( $sa_home . 'experiments/' ); ?>" class="sa-exp-back-link">
-				&larr; Back to Experiments
+				&larr; Zurück zu den Experimenten
 			</a>
 		</div>
 
@@ -192,7 +190,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 			ctx.fillStyle = '#3D3D3D';
 			ctx.font = '16px monospace';
-			ctx.fillText('CREATIVE CODING & TYPOGRAPHY SYSTEM', 40, 150);
+			ctx.fillText('CREATIVE CODING & TYPOGRAFIE', 40, 150);
 
 			ctx.strokeStyle = '#3D3D3D';
 			ctx.lineWidth = 1;

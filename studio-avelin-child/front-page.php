@@ -122,12 +122,12 @@ $sa_show_journal = sa_child_show_journal_teaser( $sa_journal );
 				<div class="sa-about2__body sa-reveal d1">
 					<span class="sa-sec-kicker">Über mich</span>
 					<h2 class="sa-about2__h" id="sa-about-title">
-						Ich bin Michael, Digital Artist. Ich verbinde Gestaltung und Technik
-						zu Apps und Websites, die im Alltag funktionieren.
+						Ich bin Michael, Digital Artist. Ich baue mir die Werkzeuge, die mir
+						fehlen – und gestalte sie gleich mit.
 					</h2>
 					<p class="sa-about2__p">
-						Entwurf und Code entstehen bei mir aus einer Hand. Mich interessiert, wie aus einer
-						Idee etwas wird, das sich gut anfühlt und zuverlässig läuft.
+						Notizen, Reisen, Training, Bücher: Was ich baue, kommt aus meinem Alltag.
+						Gestaltung und Code entstehen dabei gleichzeitig, nicht nacheinander.
 					</p>
 					<a class="sa-textlink" href="<?php echo esc_url( $sa_home . 'about-me/' ); ?>">Mehr über mich <span aria-hidden="true">&rarr;</span></a>
 				</div>

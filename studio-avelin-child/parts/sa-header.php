@@ -19,6 +19,7 @@ $request_uri = trim( parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH ), '/' );
 // Determine the active page dynamically.
 $is_work  = ( 'work' === $request_uri || 0 === strpos( $request_uri, 'work/' ) );
 $is_about = ( 'about-me' === $request_uri || 'about' === $request_uri );
+$is_exp   = ( 'experiments' === $request_uri || 0 === strpos( $request_uri, 'experiments/' ) );
 ?>
 
 <header class="sa-front-header" id="sa-header">
@@ -36,6 +37,9 @@ $is_about = ( 'about-me' === $request_uri || 'about' === $request_uri );
 			<ul class="sa-front-nav__list">
 				<li class="sa-front-nav__item">
 					<a class="sa-front-nav__link<?php echo $is_work ? ' is-active' : ''; ?>" href="<?php echo esc_url( $sa_home_url . 'work/' ); ?>">Arbeiten</a>
+				</li>
+				<li class="sa-front-nav__item">
+					<a class="sa-front-nav__link<?php echo $is_exp ? ' is-active' : ''; ?>" href="<?php echo esc_url( $sa_home_url . 'experiments/' ); ?>">Experimente</a>
 				</li>
 				<li class="sa-front-nav__item">
 					<a class="sa-front-nav__link<?php echo $is_about ? ' is-active' : ''; ?>" href="<?php echo esc_url( $sa_home_url . 'about-me/' ); ?>">Über mich</a>
@@ -64,6 +68,9 @@ $is_about = ( 'about-me' === $request_uri || 'about' === $request_uri );
 		<ul class="sa-mobile-menu__list">
 			<li>
 				<a class="sa-mobile-menu__link<?php echo $is_work ? ' is-active' : ''; ?>" href="<?php echo esc_url( $sa_home_url . 'work/' ); ?>">Arbeiten</a>
+			</li>
+			<li>
+				<a class="sa-mobile-menu__link<?php echo $is_exp ? ' is-active' : ''; ?>" href="<?php echo esc_url( $sa_home_url . 'experiments/' ); ?>">Experimente</a>
 			</li>
 			<li>
 				<a class="sa-mobile-menu__link<?php echo $is_about ? ' is-active' : ''; ?>" href="<?php echo esc_url( $sa_home_url . 'about-me/' ); ?>">Über mich</a>

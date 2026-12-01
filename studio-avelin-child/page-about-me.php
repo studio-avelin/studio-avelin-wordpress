@@ -12,22 +12,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 $sa_home = trailingslashit( home_url( '/' ) );
 
 $sa_values = array(
-	array( 'Design + Entwicklung', 'entstehen bei mir zusammen, nicht nacheinander' ),
-	array( 'Schritt für Schritt', 'kleine Versionen, die ich selbst benutze und verbessere' ),
-	array( 'Fokussierung', 'ein Gespür fürs Wesentliche, im Design wie im Alltag' ),
-	array( 'Für den Alltag gemacht', 'durchdacht statt dekorativ, auf Dauer angelegt' ),
+	array( 'Gestalten und bauen', 'passiert bei mir gleichzeitig, nicht nacheinander' ),
+	array( 'Erst für mich', 'ich baue, was ich selbst brauche – dann merke ich sofort, was nicht passt' ),
+	array( 'Kleine Schritte', 'eine Version, die läuft, ist mir lieber als drei, die nur geplant sind' ),
+	array( 'Ausprobieren', 'in den Experimenten spiele ich mit Code und Typografie, einfach so' ),
 );
-
 $sa_skills = array(
-	'Design'     => array( 'Interface-Design', 'Typografie', 'Visuelle Identität', 'Designsysteme' ),
-	'Umsetzung'  => array( 'Apps', 'Websites', 'Frontend-Entwicklung', 'WordPress' ),
-	'Werkzeuge'  => array( 'React', 'Leaflet', 'HTML & CSS' ),
+	'Gestaltung' => array( 'Interface-Design', 'Typografie', 'Visuelle Identität', 'Designsysteme' ),
+	'Umsetzung'  => array( 'Apps', 'Websites', 'APIs und Server', 'WordPress' ),
+	'Werkzeuge'  => array( 'React', 'TypeScript', 'Tailwind', 'PostgreSQL', 'Docker' ),
 );
-
 $sa_facts = array(
-	'Schwerpunkt'              => 'Apps & Web',
-	'Arbeitsweise'             => 'Entwurf und Code aus einer Hand',
-	'Abseits vom Schreibtisch' => 'Laufen, Reisen, Lesen',
+	'Mache ich'                => 'Apps, Websites, Experimente',
+	'Baue ich gerade'          => 'STAN, StAU, StAT, Avelin Books',
+	'Abseits vom Bildschirm'   => 'Laufen, Reisen, Lesen',
 );
 ?>
 <!DOCTYPE html>
@@ -50,15 +48,16 @@ $sa_facts = array(
 
 		<section class="sa-phero sa-reveal">
 			<span class="sa-sec-kicker">Über mich</span>
-			<h1 class="sa-phero__h">Ich bin <span class="sa-lime-text">Michael</span>, Digital Artist.</h1>
+			<h1 class="sa-phero__h">Ich bin <span class="sa-lime-text">Michael</span>. Ich baue mir die Werkzeuge, die mir fehlen.</h1>
 			<p class="sa-phero__lede">
-				Ich gestalte Apps und Websites und setze sie selbst um. Entwurf und Code gehören für mich
-				zusammen: Ein Interface ist erst fertig, wenn es sich im Alltag bewährt.
+				Als Digital Artist gestalte ich Oberflächen und schreibe den Code dazu selbst. Meistens fängt es
+				mit einer Kleinigkeit an, die mich stört – und endet mit einer App, die genau so funktioniert,
+				wie ich sie haben will.
 			</p>
 			<p class="sa-phero__lede">
-				Fokussierung und ein Gespür fürs Wesentliche ziehen sich durch alles, was ich mache – auch
-				abseits des Bildschirms, ob beim Laufen, auf Reisen oder beim Lesen.
-				Persönliches dazu schreibe ich in meinem Journal auf
+				Eine Notiz-App, ein Reiseplaner, ein Trainingstagebuch, eine Bibliothek: Was ich baue, kommt aus
+				meinem Alltag. Für Menschen, die mir nahestehen, wird daraus auch mal eine Website. Persönliches
+				schreibe ich in mein Journal auf
 				<a class="sa-lime-text" href="https://michaelfiebus.de/" target="_blank" rel="noopener">michaelfiebus.de</a>.
 			</p>
 		</section>
@@ -69,8 +68,8 @@ $sa_facts = array(
 					<img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/about/michael.jpg' ); ?>" alt="Michael Fiebus" loading="lazy" width="1014" height="1200" />
 				</figure>
 				<div class="sa-afig__text">
-					<span class="sa-sec-kicker">Wer dahintersteht</span>
-					<p class="sa-afig__quote" id="sa-about-figure-title">„Entwurf und Code aus einer Hand. Kein Umweg zwischen Idee und Ergebnis.“</p>
+					<span class="sa-sec-kicker">Kurz gesagt</span>
+					<p class="sa-afig__quote" id="sa-about-figure-title">Gestalten. Bauen. Selbst benutzen. Und dann noch mal von vorn.</p>
 					<dl class="sa-afig__facts">
 						<?php foreach ( $sa_facts as $label => $value ) : ?>
 							<div>
@@ -85,7 +84,7 @@ $sa_facts = array(
 
 		<section class="sa-section" aria-labelledby="sa-about-work-title">
 			<span class="sa-sec-kicker sa-reveal">Wie ich arbeite</span>
-			<h2 class="sa-sec-title sa-reveal" id="sa-about-work-title">Fokussiert, reduziert, für den Alltag gemacht.</h2>
+			<h2 class="sa-sec-title sa-reveal" id="sa-about-work-title">Klein anfangen. Selbst benutzen. Besser machen.</h2>
 			<div class="sa-arc">
 				<?php foreach ( $sa_values as $index => $v ) : ?>
 					<div class="sa-arc__item sa-reveal">
@@ -101,7 +100,7 @@ $sa_facts = array(
 
 		<section class="sa-section" aria-labelledby="sa-about-skills-title">
 			<span class="sa-sec-kicker sa-reveal">Was ich mache</span>
-			<h2 class="sa-sec-title sa-reveal" id="sa-about-skills-title">Gestaltung und Umsetzung.</h2>
+			<h2 class="sa-sec-title sa-reveal" id="sa-about-skills-title">Gestalten, bauen, ausprobieren.</h2>
 			<div class="sa-skillgrid sa-reveal">
 				<?php foreach ( $sa_skills as $group => $items ) : ?>
 					<div class="sa-skillgrid__col">

@@ -39,7 +39,7 @@ function sa_child_document_title( $title ) {
 
 	$studio_titles = array(
 		'work'                             => 'Arbeiten – Studio Avelin',
-		'experiments'                      => 'Experiments – Studio Avelin',
+		'experiments'                      => 'Experimente – Studio Avelin',
 		'about-me'                         => 'Über mich – Studio Avelin',
 		'about'                            => 'Über mich – Studio Avelin',
 		'datenschutzerklaerung'            => 'Datenschutzerklärung – Studio Avelin',
@@ -135,12 +135,7 @@ if ( ! defined( 'SA_SITE_NOINDEX' ) ) {
 
 /** Whether the current request must not be indexed. */
 function sa_child_is_noindex_route() {
-	if ( SA_SITE_NOINDEX ) {
-		return true;
-	}
-	// The English experiments playground is not part of the portfolio.
-	$path = sa_child_request_path();
-	return 'experiments' === $path || 0 === strpos( $path, 'experiments/' );
+	return (bool) SA_SITE_NOINDEX;
 }
 
 function sa_child_noindex_header() {
@@ -173,9 +168,10 @@ function sa_child_meta_description( $description = '' ) {
 		'work'               => 'Web-Projekte und Apps, die ich gestaltet und selbst gebaut habe.',
 		'about-me'           => 'Michael, Digital Artist: wie ich arbeite und was mich abseits des Bildschirms beschäftigt.',
 		'about'              => 'Michael, Digital Artist: wie ich arbeite und was mich abseits des Bildschirms beschäftigt.',
-		'work/hawaiimassage' => 'Eine ruhige, warme Website für mobile Wellnessmassagen – gestaltet und gebaut von mir. Live seit Oktober 2026.',
-		'work/stan'          => 'STAN, meine Notiz- und Denk-App: Ideen, Notizen und Tags an einem Ort – gestaltet und gebaut von mir.',
-		'work/stau'          => 'StAU, meine App für Reiseplanung und Reisetagebuch: Ideen, Routen und Erinnerungen an einem Ort – gestaltet und gebaut von mir.',
+		'work/hawaiimassage' => 'Eine ruhige, warme Website für mobile Wellnessmassagen, die ich für eine Bekannte gestaltet und gebaut habe. Live seit Oktober 2026.',
+		'work/stan'          => 'STAN, meine eigene Notiz-App: Notizen, Bereiche, Tags und Suche, so wie ich sie haben will. Mit Demo zum Ausprobieren.',
+		'work/stau'          => 'StAU, mein Travel Planner: Reisen individuell planen und mit der Familie teilen – von der Idee bis zur Erinnerung. Mit Demo zum Ausprobieren.',
+		'experiments'        => 'Kleine Experimente mit Code und Gestaltung im Browser – Ideen, die ich ausprobiere, bevor sie Projekte werden.',
 		'impressum'          => 'Impressum von studio-avelin.com, der privaten, nicht gewerblichen Portfolio-Seite von Michael Fiebus.',
 		'datenschutzerklaerung' => 'Welche Daten beim Besuch von studio-avelin.com verarbeitet werden und welche Rechte Sie haben.',
 		'datenschutz'        => 'Welche Daten beim Besuch von studio-avelin.com verarbeitet werden und welche Rechte Sie haben.',
@@ -219,14 +215,16 @@ add_action( 'wp_head', 'sa_child_meta_description_tag', 2 );
  * setting, not theme code.
  */
 function sa_child_social_image_url() {
-	// Per-project sharing image (1200×630): assets/img/og/{slug}.png, e.g.
-	// og/stan.png for /work/stan/. Falls back to the default image.
+	// Per-project sharing image (1200×630): assets/img/og/{slug}.jpg (or .png),
+	// e.g. og/stan.jpg for /work/stan/. Falls back to the default image.
 	$path = sa_child_request_path();
 	if ( 0 === strpos( $path, 'work/' ) ) {
 		$slug = sanitize_file_name( substr( $path, 5 ) );
-		$file = '/assets/img/og/' . $slug . '.png';
-		if ( $slug && file_exists( get_stylesheet_directory() . $file ) ) {
-			return get_stylesheet_directory_uri() . $file;
+		foreach ( array( 'jpg', 'png' ) as $ext ) {
+			$file = '/assets/img/og/' . $slug . '.' . $ext;
+			if ( $slug && file_exists( get_stylesheet_directory() . $file ) ) {
+				return get_stylesheet_directory_uri() . $file;
+			}
 		}
 	}
 	return get_stylesheet_directory_uri() . '/assets/img/og-default.png';
@@ -649,7 +647,7 @@ function sa_child_journal_entries( $count = 3 ) {
 
 /**
  * Shown work, shared by the homepage and /work/.
- * Groups: 'web' (Web-Projekte) and 'apps'. 'home' marks the entries featured
+ * Groups: 'web' (Web-Projekte), 'apps' and 'wip' (In Arbeit). 'home' marks the entries featured
  * on the homepage, 'hidden' keeps an entry out of every list. Add a new project here and give it a page-work-{slug}.php.
  *
  * @return array<string, array<int, array<string, string|bool>>>
@@ -681,7 +679,7 @@ function sa_child_projects_all() {
 				'full'   => 'Mobile Wellnessmassage · Kelkheim',
 				'meta'   => 'Webdesign',
 				'status' => 'Live',
-				'text'   => 'Eine ruhige, warme Website für mobile Wellnessmassagen – viel Raum für Bild und Text, warme Typografie und eine ruhige Farbwelt.',
+				'text'   => 'Eine ruhige, warme Website für mobile Wellnessmassagen, gebaut für eine Bekannte – viel Raum für Bild und Text, warme Typografie und eine ruhige Farbwelt.',
 				'url'    => $home . 'work/hawaiimassage/',
 				'live'   => 'https://hawaiimassage-zu-hause.de/',
 				'image'  => $uri . '/assets/img/work/hawaiimassage/screen.jpg',
@@ -694,39 +692,50 @@ function sa_child_projects_all() {
 				'name'   => 'STAN',
 				'full'   => 'Studio Avelin Notes',
 				'meta'   => 'App · Eigenes Projekt',
-				'status' => 'Live-MVP',
-				'text'   => 'Eine ruhige Notiz- und Denk-App, die Ideen, Notizen und Tags an einem Ort zusammenhält.',
+				'status' => 'Demo',
+				'text'   => 'Meine eigene Notiz-App, so wie ich sie haben will: Notizen, Bereiche, Tags und Suche an einem Ort. Noch nicht fertig, aber als Demo zum Ausprobieren.',
 				'url'    => $home . 'work/stan/',
 				'live'   => 'https://stan.studio-avelin.com/',
-				'image'  => '',
+				'image'  => $uri . '/assets/img/work/stan/overview.jpg',
 				'tint'   => 'cool',
 				'home'   => true,
 			),
 			array(
 				'name'   => 'StAU',
-				'full'   => 'Studio Avelin Urlaubsplaner',
+				'full'   => 'Studio Avelin Travel Planner',
 				'meta'   => 'App · Eigenes Projekt',
-				'status' => 'Live',
-				'text'   => 'Eine ruhige App für Reiseplanung und Reisetagebuch, die Ideen, Routen und Erinnerungen an einem Ort sammelt – von der ersten gespeicherten Idee bis zum Rückblick.',
+				'status' => 'Demo',
+				'text'   => 'Mein Travel Planner: Reisen individuell planen und mit der Familie teilen – vom Tagesplan über die Packliste bis zur Erinnerung. Noch nicht fertig, aber als Demo zum Ausprobieren.',
 				'url'    => $home . 'work/stau/',
 				'live'   => 'https://stau.studio-avelin.com/',
-				'image'  => '',
+				'image'  => $uri . '/assets/img/work/stau/dashboard.jpg',
 				'tint'   => 'rose',
 				'home'   => true,
 			),
+		),
+		// Unfinished things, shown small on /work/ under "In Arbeit". No own page.
+		'wip'  => array(
 			array(
 				'name'   => 'StAT',
 				'full'   => 'Studio Avelin Training',
 				'meta'   => 'App · Eigenes Projekt',
 				'status' => 'In Arbeit',
-				'text'   => 'Ein privates Trainingstagebuch für Laufen, Krafttraining, Ziele, Strecken und Fortschritte – Daten, die wirklich helfen, ohne endlose Fitnessmetriken.',
-				'url'    => $home . 'work/stat/',
+				'text'   => 'Ein privates Trainingstagebuch für Laufen, Krafttraining und Fortschritte. Läuft bisher nur lokal.',
+				'url'    => '',
 				'image'  => '',
 				'tint'   => 'warm',
 				'home'   => false,
-				// Not shown for now; set to false to list it again (and add
-				// 'work/stat' back to sa_child_direct_routes()).
-				'hidden' => true,
+			),
+			array(
+				'name'   => 'Avelin Books',
+				'full'   => 'Studio Avelin Books',
+				'meta'   => 'App · Eigenes Projekt',
+				'status' => 'Prototyp',
+				'text'   => 'Meine Bibliothek: was ich lese, gelesen habe und noch lesen will – mit Bewertung, Notizen, Lieblingszitat und einer kleinen Lese-Statistik.',
+				'url'    => '',
+				'image'  => '',
+				'tint'   => 'cool',
+				'home'   => false,
 			),
 		),
 	);
@@ -740,10 +749,11 @@ function sa_child_projects_all() {
  */
 function sa_child_project_block( $p, $cta ) {
 	?>
-	<a class="sa-feat__item sa-reveal" href="<?php echo esc_url( $p['url'] ); ?>"<?php echo ! empty( $p['blank'] ) ? ' target="_blank" rel="noopener"' : ''; ?>>
+	<?php $sa_tag = ! empty( $p['url'] ) ? 'a' : 'div'; ?>
+	<<?php echo $sa_tag; ?> class="sa-feat__item sa-reveal<?php echo 'div' === $sa_tag ? ' sa-feat__item--static' : ''; ?>"<?php if ( 'a' === $sa_tag ) : ?> href="<?php echo esc_url( $p['url'] ); ?>"<?php echo ! empty( $p['blank'] ) ? ' target="_blank" rel="noopener"' : ''; ?><?php endif; ?>>
 		<div class="sa-feat__visual sa-feat__visual--<?php echo esc_attr( $p['tint'] ); ?>">
 			<?php if ( ! empty( $p['image'] ) ) : ?>
-				<img src="<?php echo esc_url( $p['image'] ); ?>" alt="" loading="lazy" />
+				<img src="<?php echo esc_url( $p['image'] ); ?>" alt="<?php echo esc_attr( ! empty( $p['image_alt'] ) ? $p['image_alt'] : 'Screenshot: ' . $p['name'] ); ?>" loading="lazy" />
 			<?php else : ?>
 				<span class="sa-feat__chrome" aria-hidden="true"><span></span><span></span><span></span></span>
 				<span class="sa-feat__ph" aria-hidden="true"><?php echo esc_html( $p['name'] ); ?></span>
@@ -755,9 +765,11 @@ function sa_child_project_block( $p, $cta ) {
 			<h3 class="sa-feat__name"><?php echo esc_html( $p['name'] ); ?></h3>
 			<span class="sa-feat__full"><?php echo esc_html( $p['full'] ); ?></span>
 			<p class="sa-feat__desc"><?php echo esc_html( $p['text'] ); ?></p>
-			<span class="sa-feat__link"><?php echo esc_html( $cta ); ?> <span aria-hidden="true">&rarr;</span></span>
+			<?php if ( 'a' === $sa_tag && $cta ) : ?>
+				<span class="sa-feat__link"><?php echo esc_html( $cta ); ?> <span aria-hidden="true">&rarr;</span></span>
+			<?php endif; ?>
 		</div>
-	</a>
+	</<?php echo $sa_tag; ?>>
 	<?php
 }
 
@@ -941,7 +953,7 @@ add_filter( 'wpseo_schema_graph', 'sa_child_schema_graph', 20 );
 
 /** Leftover WordPress pages that must not appear in the sitemap. */
 function sa_child_sitemap_exclude_ids( $ids ) {
-	foreach ( array( 'home', 'journal', 'about', 'experiments' ) as $slug ) {
+	foreach ( array( 'home', 'journal', 'about' ) as $slug ) {
 		$page = get_page_by_path( $slug );
 		if ( $page ) {
 			$ids[] = (int) $page->ID;
@@ -963,9 +975,16 @@ add_filter( 'wpseo_sitemap_exclude_author', '__return_empty_array' );
 /** Add the routes the theme renders itself (About and the project pages). */
 function sa_child_sitemap_extra_pages( $content ) {
 	$home  = trailingslashit( home_url( '/' ) );
-	$paths = array( 'about-me' => 'page-about-me.php' );
+	$paths = array(
+		'about-me'                       => 'page-about-me.php',
+		'experiments/avelin-signal-grid' => 'single-experiment.php',
+		'experiments/poster-generator'   => 'single-experiment.php',
+	);
 	foreach ( sa_child_projects() as $group ) {
 		foreach ( $group as $project ) {
+			if ( empty( $project['url'] ) ) {
+				continue;
+			}
 			$slug = trim( str_replace( $home, '', $project['url'] ), '/' );
 			$paths[ $slug ] = 'page-' . str_replace( '/', '-', $slug ) . '.php';
 		}

@@ -1,8 +1,8 @@
 <?php
 /**
- * Studio Avelin — Experiments page template.
+ * Studio Avelin — Experimente.
  *
- * Visual laboratory, sketchbook and archive of creative coding experiments.
+ * Skizzenbuch für kleine Code- und Gestaltungsexperimente im Browser.
  *
  * @package studio-avelin-child
  */
@@ -24,7 +24,7 @@ $sa_home = trailingslashit( home_url( '/' ) );
 <body <?php body_class( array( 'home', 'sa-front', 'sa-page', 'sa-page--experiments' ) ); ?>>
 <?php wp_body_open(); ?>
 
-<a class="sa-skip" href="#sa-main">Skip to content</a>
+<a class="sa-skip" href="#sa-main">Zum Inhalt springen</a>
 
 <?php get_template_part( 'parts/sa-header' ); ?>
 
@@ -35,19 +35,19 @@ $sa_home = trailingslashit( home_url( '/' ) );
 		<!-- HERO SECTION -->
 		<section class="sa-exp-hero">
 			<div class="sa-exp-hero__left">
-				<span class="sa-about-eyebrow">EXPERIMENTS</span>
+				<span class="sa-about-eyebrow">EXPERIMENTE</span>
 
 				<h1 class="sa-about-hero-headline">
-					ideas in <span class="sa-lime-text">progress</span>.
+					Ideen im <span class="sa-lime-text">Entstehen</span>.
 				</h1>
 
 				<div class="sa-about-intro" style="max-width: 620px;">
 					<p>
-						A playground for experiments, side projects and early ideas.<br />
-						Nothing here is final. Everything is a test, a learning, a step forward.
+						Hier probiere ich aus: kleine Experimente im Browser, Nebenprojekte und frühe Ideen.<br />
+						Nichts davon ist fertig. Alles ist ein Versuch, ein Lernschritt, ein Schritt weiter.
 					</p>
 					<p>
-						Concepts, code, visuals &mdash; works in progress.
+						Konzepte, Code, Bilder &ndash; alles in Arbeit.
 					</p>
 				</div>
 			</div>
@@ -56,11 +56,11 @@ $sa_home = trailingslashit( home_url( '/' ) );
 				<div class="sa-exp-hero-note">
 					<span class="sa-exp-lime-line" aria-hidden="true"></span>
 					<p class="sa-exp-hero-note__text">
-						Exploring the intersection of<br />
-						design, code and curiosity.
+						Irgendwo zwischen<br />
+						Gestaltung, Code und Neugier.
 					</p>
 					<p class="sa-exp-hero-note__sub">
-						Building. Testing. Learning.
+						Bauen. Testen. Lernen.
 					</p>
 				</div>
 			</div>
@@ -68,12 +68,12 @@ $sa_home = trailingslashit( home_url( '/' ) );
 
 		<!-- FILTER / CATEGORY CONTROL -->
 		<section class="sa-exp-filters-wrapper">
-			<div class="sa-exp-filters" role="tablist" aria-label="Filter experiments">
-				<button class="sa-exp-filter-btn is-active" type="button" data-filter="all">ALL</button>
+			<div class="sa-exp-filters" role="tablist" aria-label="Experimente filtern">
+				<button class="sa-exp-filter-btn is-active" type="button" data-filter="all">ALLE</button>
 				<button class="sa-exp-filter-btn" type="button" data-filter="code">CODE</button>
 				<button class="sa-exp-filter-btn" type="button" data-filter="design">DESIGN</button>
-				<button class="sa-exp-filter-btn" type="button" data-filter="interaction">INTERACTION</button>
-				<button class="sa-exp-filter-btn" type="button" data-filter="visuals">VISUALS</button>
+				<button class="sa-exp-filter-btn" type="button" data-filter="interaction">INTERAKTION</button>
+				<button class="sa-exp-filter-btn" type="button" data-filter="visuals">VISUELL</button>
 			</div>
 		</section>
 
@@ -90,15 +90,15 @@ $sa_home = trailingslashit( home_url( '/' ) );
 						<div class="sa-exp-card__body">
 							<div class="sa-exp-card__head">
 								<span class="sa-exp-card__num sa-slash" aria-hidden="true">/</span>
-								<span class="sa-exp-card__eyebrow">GENERATIVE TYPE GRID</span>
+								<span class="sa-exp-card__eyebrow">GENERATIVES SCHRIFTRASTER</span>
 							</div>
 							<h2 class="sa-exp-card__title">Matrix</h2>
 							<p class="sa-exp-card__desc">
-								A shifting field of characters, noise and movement. A small browser experiment exploring rhythm, density and controlled randomness.
+								Ein bewegtes Feld aus Zeichen, Rauschen und Bewegung. Ein kleines Browser-Experiment über Rhythmus, Dichte und kontrollierten Zufall.
 							</p>
 							<div class="sa-exp-card__foot">
-								<span class="sa-exp-card__meta">CODE &middot; TYPOGRAPHY &middot; MOTION</span>
-								<span class="sa-exp-card__cta">Open experiment <span class="sa-exp-arrow">&rarr;</span></span>
+								<span class="sa-exp-card__meta">CODE &middot; TYPOGRAFIE &middot; BEWEGUNG</span>
+								<span class="sa-exp-card__cta">Experiment öffnen <span class="sa-exp-arrow">&rarr;</span></span>
 							</div>
 						</div>
 					</a>
@@ -113,15 +113,15 @@ $sa_home = trailingslashit( home_url( '/' ) );
 						<div class="sa-exp-card__body">
 							<div class="sa-exp-card__head">
 								<span class="sa-exp-card__num sa-slash" aria-hidden="true">/</span>
-								<span class="sa-exp-card__eyebrow">CANVAS STUDY</span>
+								<span class="sa-exp-card__eyebrow">CANVAS-STUDIE</span>
 							</div>
 							<h2 class="sa-exp-card__title">Avelin Signal Grid</h2>
 							<p class="sa-exp-card__desc">
-								Signals travelling across a fine digital grid. A study in small rules, interaction and quiet interference patterns.
+								Signale, die über ein feines digitales Raster wandern. Eine Studie über kleine Regeln, Interaktion und leise Interferenzmuster.
 							</p>
 							<div class="sa-exp-card__foot">
-								<span class="sa-exp-card__meta">CODE &middot; CANVAS &middot; INTERACTION</span>
-								<span class="sa-exp-card__cta">Open experiment <span class="sa-exp-arrow">&rarr;</span></span>
+								<span class="sa-exp-card__meta">CODE &middot; CANVAS &middot; INTERAKTION</span>
+								<span class="sa-exp-card__cta">Experiment öffnen <span class="sa-exp-arrow">&rarr;</span></span>
 							</div>
 						</div>
 					</a>
@@ -136,15 +136,15 @@ $sa_home = trailingslashit( home_url( '/' ) );
 						<div class="sa-exp-card__body">
 							<div class="sa-exp-card__head">
 								<span class="sa-exp-card__num sa-slash" aria-hidden="true">/</span>
-								<span class="sa-exp-card__eyebrow">DESIGN TOOL</span>
+								<span class="sa-exp-card__eyebrow">GESTALTUNGSWERKZEUG</span>
 							</div>
-							<h2 class="sa-exp-card__title">Poster Generator</h2>
+							<h2 class="sa-exp-card__title">Poster-Generator</h2>
 							<p class="sa-exp-card__desc">
-								A small tool for generating editorial posters using typography, spacing and a single accent colour. Controlled randomness turns a few simple rules into constantly changing compositions.
+								Ein kleines Werkzeug für Plakate aus Typografie, Weißraum und einer einzigen Akzentfarbe. Kontrollierter Zufall macht aus wenigen Regeln immer neue Kompositionen.
 							</p>
 							<div class="sa-exp-card__foot">
-								<span class="sa-exp-card__meta">DESIGN &middot; TYPOGRAPHY &middot; TOOL</span>
-								<span class="sa-exp-card__cta">Open experiment <span class="sa-exp-arrow">&rarr;</span></span>
+								<span class="sa-exp-card__meta">DESIGN &middot; TYPOGRAFIE &middot; WERKZEUG</span>
+								<span class="sa-exp-card__cta">Experiment öffnen <span class="sa-exp-arrow">&rarr;</span></span>
 							</div>
 						</div>
 					</a>
@@ -162,14 +162,14 @@ $sa_home = trailingslashit( home_url( '/' ) );
 						<div class="sa-exp-card__body">
 							<div class="sa-exp-card__head">
 								<span class="sa-exp-card__num sa-slash" aria-hidden="true">/</span>
-								<span class="sa-exp-card__eyebrow">IN PROGRESS</span>
+								<span class="sa-exp-card__eyebrow">IN ARBEIT</span>
 							</div>
-							<h2 class="sa-exp-card__title">Future Experiments</h2>
+							<h2 class="sa-exp-card__title">Nächste Experimente</h2>
 							<p class="sa-exp-card__desc">
-								Small ideas usually start here. Some become projects. Some remain experiments. Both are useful.
+								Kleine Ideen fangen meistens hier an. Manche werden Projekte, manche bleiben Experimente. Beides ist gut so.
 							</p>
 							<div class="sa-exp-card__foot">
-								<span class="sa-exp-card__badge">IN PROGRESS</span>
+								<span class="sa-exp-card__badge">IN ARBEIT</span>
 							</div>
 						</div>
 					</div>
@@ -180,18 +180,18 @@ $sa_home = trailingslashit( home_url( '/' ) );
 
 		<!-- THE PROCESS STATEMENT SECTION -->
 		<section class="sa-exp-process-section">
-			<span class="sa-about-eyebrow">THE PROCESS</span>
+			<span class="sa-about-eyebrow">DER ABLAUF</span>
 
 			<h2 class="sa-exp-process-headline">
-				<span class="sa-proc-word">build</span>.
-				<span class="sa-proc-word">break</span>.
-				<span class="sa-proc-word sa-lime-text">learn</span>.
-				<span class="sa-proc-word">repeat</span>.
+				<span class="sa-proc-word">bauen</span>.
+				<span class="sa-proc-word">kaputt machen</span>.
+				<span class="sa-proc-word sa-lime-text">lernen</span>.
+				<span class="sa-proc-word">wiederholen</span>.
 			</h2>
 
 			<p class="sa-exp-process-desc">
-				Experiments are not unfinished projects.<br />
-				They are a way to understand ideas by making them real.
+				Experimente sind keine unfertigen Projekte.<br />
+				Sie sind mein Weg, Ideen zu verstehen, indem ich sie baue.
 			</p>
 		</section>
 
@@ -358,7 +358,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 			ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
 			ctx.font = '11px sans-serif';
-			ctx.fillText('SYSTEM / TYPOGRAPHY / SPACE', 35, 95);
+			ctx.fillText('SYSTEM / TYPOGRAFIE / RAUM', 35, 95);
 
 			const boxW = 60 + Math.sin(pFrame * 0.03) * 30;
 			ctx.fillStyle = '#B6FF00';
