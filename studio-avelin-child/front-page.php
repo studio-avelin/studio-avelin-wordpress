@@ -121,7 +121,7 @@ $sa_journal = sa_child_journal_entries( 3 );
 				<div class="sa-about2__body sa-reveal d1">
 					<span class="sa-sec-kicker">Über mich</span>
 					<h2 class="sa-about2__h" id="sa-about-title">
-						Ich bin Michael, Designer und Entwickler. Ich verbinde Gestaltung und Technik
+						Ich bin Michael, Digital Artist. Ich verbinde Gestaltung und Technik
 						zu Apps und Websites, die im Alltag funktionieren.
 					</h2>
 					<p class="sa-about2__p">

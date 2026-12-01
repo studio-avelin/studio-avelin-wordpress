@@ -77,7 +77,6 @@ function sa_child_direct_routes() {
 		'about-me',
 		'work',
 		'work/stan',
-		'work/stat',
 		'work/stau',
 		'work/hawaiimassage',
 		'datenschutzerklaerung',
@@ -162,8 +161,8 @@ function sa_child_meta_description( $description = '' ) {
 
 	$descriptions = array(
 		'work'               => 'Web-Projekte und Apps, die ich gestaltet und selbst gebaut habe.',
-		'about-me'           => 'Michael, Designer und Entwickler: wie ich arbeite und was mich abseits des Bildschirms beschäftigt.',
-		'about'              => 'Michael, Designer und Entwickler: wie ich arbeite und was mich abseits des Bildschirms beschäftigt.',
+		'about-me'           => 'Michael, Digital Artist: wie ich arbeite und was mich abseits des Bildschirms beschäftigt.',
+		'about'              => 'Michael, Digital Artist: wie ich arbeite und was mich abseits des Bildschirms beschäftigt.',
 		'work/hawaiimassage' => 'Eine ruhige, warme Website für mobile Wellnessmassagen – gestaltet und gebaut von mir. Live seit Oktober 2026.',
 	);
 
@@ -576,11 +575,27 @@ function sa_child_journal_entries( $count = 3 ) {
 /**
  * Shown work, shared by the homepage and /work/.
  * Groups: 'web' (Web-Projekte) and 'apps'. 'home' marks the entries featured
- * on the homepage. Add a new project here and give it a page-work-{slug}.php.
+ * on the homepage, 'hidden' keeps an entry out of every list. Add a new project here and give it a page-work-{slug}.php.
  *
  * @return array<string, array<int, array<string, string|bool>>>
  */
 function sa_child_projects() {
+	$groups = sa_child_projects_all();
+	foreach ( $groups as $key => $items ) {
+		$groups[ $key ] = array_values(
+			array_filter(
+				$items,
+				function ( $item ) {
+					return empty( $item['hidden'] );
+				}
+			)
+		);
+	}
+	return $groups;
+}
+
+/** Every project entry, including hidden ones. Use sa_child_projects() for output. */
+function sa_child_projects_all() {
 	$home = trailingslashit( home_url( '/' ) );
 	$uri  = get_stylesheet_directory_uri();
 
@@ -604,7 +619,7 @@ function sa_child_projects() {
 				'full'   => 'Studio Avelin Notes',
 				'meta'   => 'App · Eigenes Projekt',
 				'status' => 'Live-MVP',
-				'text'   => 'Eine ruhige Notiz- und Denk-App, die Ideen, Bereiche, Notizen und Tags an einem Ort zusammenhält – reduziert, schnell und für den Alltag gemacht.',
+				'text'   => 'Eine ruhige Notiz- und Denk-App, die Ideen, Notizen und Tags an einem Ort zusammenhält.',
 				'url'    => $home . 'work/stan/',
 				'image'  => '',
 				'tint'   => 'cool',
@@ -612,7 +627,7 @@ function sa_child_projects() {
 			),
 			array(
 				'name'   => 'StAU',
-				'full'   => 'Studio Avelin Travel Planner',
+				'full'   => 'Studio Avelin Urlaubsplaner',
 				'meta'   => 'App · Eigenes Projekt',
 				'status' => 'Live',
 				'text'   => 'Eine ruhige App für Reiseplanung und Reisetagebuch, die Ideen, Routen und Erinnerungen an einem Ort sammelt – von der ersten gespeicherten Idee bis zum Rückblick.',
@@ -631,6 +646,9 @@ function sa_child_projects() {
 				'image'  => '',
 				'tint'   => 'warm',
 				'home'   => false,
+				// Not shown for now; set to false to list it again (and add
+				// 'work/stat' back to sa_child_direct_routes()).
+				'hidden' => true,
 			),
 		),
 	);

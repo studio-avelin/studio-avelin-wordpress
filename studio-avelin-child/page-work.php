@@ -66,7 +66,7 @@ $sa_projects = sa_child_projects();
 				</p>
 				<div class="sa-feat">
 					<?php foreach ( $sa_projects['apps'] as $project ) : ?>
-						<?php sa_child_project_block( $project, 'Projektnotiz lesen' ); ?>
+						<?php sa_child_project_block( $project, 'Ansehen' ); ?>
 					<?php endforeach; ?>
 				</div>
 			</section>

@@ -4,9 +4,14 @@
  *
  * Expects $sa_project (array) before including this part:
  *   title, summary, status, role, stack, state
- *   description (array of paragraphs)
+ *   sections: array of array( 'heading' => string, 'text' => array of paragraphs ).
+ *     Fixed order for every project: Worum es geht / Was ich gestaltet habe /
+ *     Was ich gebaut habe / Eine Entscheidung und warum. Empty sections are skipped.
+ *   description (array of paragraphs, legacy fallback when there are no sections)
  *   link (url|''), link_display, link_label, link_term (optional, Standard: 'Live')
- *   hero (image url|''), gallery (array of image urls)
+ *   hero (image url|''), hero_alt (optional)
+ *   gallery: array of image urls, or of array( 'src', 'alt', 'caption' ) –
+ *     3–4 screenshots per project. Empty: no gallery.
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -57,7 +62,7 @@ $sa_link_ext  = ! empty( $sa_project['link'] ) && 0 === strpos( $sa_project['lin
 
     <?php if ( $sa_hero_img ) : ?>
       <figure class="sa-pn__hero sa-reveal">
-        <img src="<?php echo esc_url( $sa_hero_img ); ?>" alt="<?php echo esc_attr( trim( $sa_project['title'] . ( ! empty( $sa_project['subtitle'] ) ? ' – ' . $sa_project['subtitle'] : '' ) ) ); ?>" loading="eager" />
+        <img src="<?php echo esc_url( $sa_hero_img ); ?>" alt="<?php echo esc_attr( ! empty( $sa_project['hero_alt'] ) ? $sa_project['hero_alt'] : trim( $sa_project['title'] . ( ! empty( $sa_project['subtitle'] ) ? ' – ' . $sa_project['subtitle'] : '' ) ) ); ?>" loading="eager" />
       </figure>
     <?php else : ?>
       <div class="sa-pn__hero sa-pn__hero--placeholder sa-reveal" aria-hidden="true">
@@ -68,9 +73,19 @@ $sa_link_ext  = ! empty( $sa_project['link'] ) && 0 === strpos( $sa_project['lin
 
     <div class="sa-pn__body">
       <div class="sa-pn__text sa-reveal">
-        <?php foreach ( $sa_project['description'] as $sa_paragraph ) : ?>
-          <p><?php echo esc_html( $sa_paragraph ); ?></p>
-        <?php endforeach; ?>
+        <?php if ( ! empty( $sa_project['sections'] ) ) : ?>
+          <?php foreach ( $sa_project['sections'] as $sa_section ) : ?>
+            <?php if ( empty( $sa_section['text'] ) ) { continue; } ?>
+            <h2 class="sa-sec-kicker sa-pn__h"><?php echo esc_html( $sa_section['heading'] ); ?></h2>
+            <?php foreach ( (array) $sa_section['text'] as $sa_paragraph ) : ?>
+              <p><?php echo esc_html( $sa_paragraph ); ?></p>
+            <?php endforeach; ?>
+          <?php endforeach; ?>
+        <?php else : ?>
+          <?php foreach ( (array) ( $sa_project['description'] ?? array() ) as $sa_paragraph ) : ?>
+            <p><?php echo esc_html( $sa_paragraph ); ?></p>
+          <?php endforeach; ?>
+        <?php endif; ?>
       </div>
 
       <aside class="sa-pn__facts sa-reveal">
@@ -89,7 +104,14 @@ $sa_link_ext  = ! empty( $sa_project['link'] ) && 0 === strpos( $sa_project['lin
     <?php if ( $sa_gallery ) : ?>
       <div class="sa-pn__gallery sa-reveal">
         <?php foreach ( $sa_gallery as $sa_img ) : ?>
-          <figure><img src="<?php echo esc_url( $sa_img ); ?>" alt="" loading="lazy" /></figure>
+          <?php
+          $sa_img = is_array( $sa_img ) ? $sa_img : array( 'src' => $sa_img );
+          $sa_cap = isset( $sa_img['caption'] ) ? $sa_img['caption'] : '';
+          ?>
+          <figure<?php echo $sa_cap ? ' class="has-caption"' : ''; ?>>
+            <img src="<?php echo esc_url( $sa_img['src'] ); ?>" alt="<?php echo esc_attr( isset( $sa_img['alt'] ) ? $sa_img['alt'] : '' ); ?>" loading="lazy" />
+            <?php if ( $sa_cap ) : ?><figcaption><?php echo esc_html( $sa_cap ); ?></figcaption><?php endif; ?>
+          </figure>
         <?php endforeach; ?>
       </div>
     <?php endif; ?>

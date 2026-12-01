@@ -21,7 +21,7 @@ $sa_values = array(
 $sa_skills = array(
 	'Design'     => array( 'Interface-Design', 'Typografie', 'Visuelle Identität', 'Designsysteme' ),
 	'Umsetzung'  => array( 'Apps', 'Websites', 'Frontend-Entwicklung', 'WordPress' ),
-	'Werkzeuge'  => array( 'React', 'Supabase', 'Vercel', 'HTML & CSS' ),
+	'Werkzeuge'  => array( 'React', 'Leaflet', 'HTML & CSS' ),
 );
 
 $sa_facts = array(
@@ -50,7 +50,7 @@ $sa_facts = array(
 
 		<section class="sa-phero sa-reveal">
 			<span class="sa-sec-kicker">Über mich</span>
-			<h1 class="sa-phero__h">Ich bin <span class="sa-lime-text">Michael</span>, Designer und Entwickler.</h1>
+			<h1 class="sa-phero__h">Ich bin <span class="sa-lime-text">Michael</span>, Digital Artist.</h1>
 			<p class="sa-phero__lede">
 				Ich gestalte Apps und Websites und setze sie selbst um. Entwurf und Code gehören für mich
 				zusammen: Ein Interface ist erst fertig, wenn es sich im Alltag bewährt.
