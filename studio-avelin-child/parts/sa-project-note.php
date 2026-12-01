@@ -25,6 +25,8 @@ $sa_hero_img  = ! empty( $sa_project['hero'] ) ? $sa_project['hero'] : '';
 $sa_gallery   = ! empty( $sa_project['gallery'] ) && is_array( $sa_project['gallery'] ) ? $sa_project['gallery'] : array();
 $sa_home_base = trailingslashit( home_url( '/' ) );
 $sa_link_ext  = ! empty( $sa_project['link'] ) && 0 === strpos( $sa_project['link'], 'http' );
+// Shared names with the project card, so the card morphs into this page.
+$sa_vt        = sanitize_title( basename( sa_child_request_path() ) );
 ?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
@@ -45,7 +47,7 @@ $sa_link_ext  = ! empty( $sa_project['link'] ) && 0 === strpos( $sa_project['lin
 
     <header class="sa-pn__head sa-reveal">
       <span class="sa-sec-kicker">Projektnotiz</span>
-      <h1 class="sa-pn__title"><?php echo esc_html( $sa_project['title'] ); ?></h1>
+      <h1 class="sa-pn__title" style="view-transition-name: sa-title-<?php echo esc_attr( $sa_vt ); ?>"><?php echo esc_html( $sa_project['title'] ); ?></h1>
       <?php if ( ! empty( $sa_project['subtitle'] ) ) : ?>
         <p class="sa-pn__subtitle"><?php echo esc_html( $sa_project['subtitle'] ); ?></p>
       <?php endif; ?>
@@ -61,11 +63,11 @@ $sa_link_ext  = ! empty( $sa_project['link'] ) && 0 === strpos( $sa_project['lin
     </header>
 
     <?php if ( $sa_hero_img ) : ?>
-      <figure class="sa-pn__hero sa-reveal">
+      <figure class="sa-pn__hero sa-reveal" style="view-transition-name: sa-shot-<?php echo esc_attr( $sa_vt ); ?>">
         <img src="<?php echo esc_url( $sa_hero_img ); ?>" alt="<?php echo esc_attr( ! empty( $sa_project['hero_alt'] ) ? $sa_project['hero_alt'] : trim( $sa_project['title'] . ( ! empty( $sa_project['subtitle'] ) ? ' – ' . $sa_project['subtitle'] : '' ) ) ); ?>" loading="eager" />
       </figure>
     <?php else : ?>
-      <div class="sa-pn__hero sa-pn__hero--placeholder sa-reveal" aria-hidden="true">
+      <div class="sa-pn__hero sa-pn__hero--placeholder sa-reveal" aria-hidden="true" style="view-transition-name: sa-shot-<?php echo esc_attr( $sa_vt ); ?>">
         <span class="sa-pn__chrome"><span></span><span></span><span></span></span>
         <span class="sa-pn__ph"><?php echo esc_html( $sa_project['title'] ); ?></span>
       </div>

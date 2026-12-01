@@ -42,6 +42,7 @@ $sa_home_url = trailingslashit( home_url( '/' ) );
 					<ul class="sa-footer-links">
 						<li><a href="<?php echo esc_url( $sa_home_url . 'work/' ); ?>">Arbeiten</a></li>
 						<li><a href="<?php echo esc_url( $sa_home_url . 'experiments/' ); ?>">Experimente</a></li>
+						<li><a href="<?php echo esc_url( $sa_home_url . 'werkstatt/' ); ?>">Werkstatt</a></li>
 						<li><a href="<?php echo esc_url( $sa_home_url . 'about-me/' ); ?>">Über mich</a></li>
 						<li><a href="<?php echo esc_url( sa_child_journal_url() ); ?>" target="_blank" rel="noopener">Journal</a></li>
 					</ul>
@@ -91,6 +92,9 @@ $sa_home_url = trailingslashit( home_url( '/' ) );
 
 			<div class="sa-footer-bottom-center">
 				Apps &amp; Web &middot; Deutschland
+				<button type="button" class="sa-kbd-hint" data-sa-cmdk-open aria-label="Schnellsuche öffnen">
+					<kbd>⌘</kbd><kbd>K</kbd>
+				</button>
 			</div>
 		</div>
 

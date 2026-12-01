@@ -1,0 +1,237 @@
+/* ===========================================================================
+ * Studio Avelin — the playful layer (see assets/js/sa-play.js).
+ * Same tokens as the rest of the site: Charcoal, Off-White, Lime sparingly,
+ * Poppins for display. Motion only when the visitor allows it.
+ * ======================================================================== */
+
+/* ------------------------------------------------ Page transitions --- */
+/* Cross-document View Transitions: a project card morphs into the project
+   page (shared names sa-shot-{slug} / sa-title-{slug}). Browsers without
+   support simply navigate as before. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 320ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 520ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* The header stays put while the page changes underneath. */
+  .sa-front-header { view-transition-name: sa-header; }
+}
+
+/* --------------------------------------------------- ⌘K palette --- */
+.sa-cmdk {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 12vh 16px 16px;
+}
+.sa-cmdk[hidden] { display: none; }
+
+.sa-cmdk__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 20, 20, 0.62);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.sa-cmdk__panel {
+  position: relative;
+  width: min(640px, 100%);
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  background: #2B2B2B;
+  color: #EDEDED;
+  border: 1px solid rgba(237, 237, 237, 0.14);
+  border-radius: 18px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  font-family: var(--sa-font-display, "Poppins", sans-serif);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sa-cmdk__panel { animation: sa-cmdk-in 220ms cubic-bezier(0.16, 1, 0.3, 1); }
+}
+@keyframes sa-cmdk-in {
+  from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+.sa-cmdk__head {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem 1.15rem;
+  border-bottom: 1px solid rgba(237, 237, 237, 0.1);
+}
+.sa-cmdk__mark { color: #C7F000; font-weight: 500; letter-spacing: -0.02em; }
+.sa-cmdk__input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: #F2F2F2;
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 300;
+}
+.sa-cmdk__input::placeholder { color: rgba(237, 237, 237, 0.45); }
+
+.sa-cmdk kbd,
+.sa-kbd-hint kbd {
+  font-family: inherit;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  padding: 0.15rem 0.45rem;
+  border-radius: 6px;
+  border: 1px solid rgba(237, 237, 237, 0.2);
+  color: #C9CBCF;
+}
+
+.sa-cmdk__list {
+  list-style: none;
+  margin: 0;
+  padding: 0.4rem;
+  overflow-y: auto;
+}
+.sa-cmdk__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.sa-cmdk__item.is-active { background: #333333; }
+.sa-cmdk__item.is-active .sa-cmdk__t { color: #FFFFFF; }
+.sa-cmdk__item.is-active .sa-cmdk__t::before { background: #C7F000; }
+.sa-cmdk__t {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 1rem;
+  color: #EDEDED;
+}
+.sa-cmdk__t::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(237, 237, 237, 0.25);
+  flex: none;
+}
+.sa-cmdk__s {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #A3A6AB;
+  white-space: nowrap;
+}
+.sa-cmdk__empty { padding: 1rem 0.85rem; color: #A3A6AB; }
+.sa-cmdk__foot {
+  display: flex;
+  gap: 1.4rem;
+  padding: 0.7rem 1.15rem;
+  border-top: 1px solid rgba(237, 237, 237, 0.1);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: #A3A6AB;
+}
+html.sa-cmdk-open { overflow: hidden; }
+
+/* Footer hint that opens the palette. */
+.sa-kbd-hint {
+  margin-left: 0.75rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 0.2rem;
+  vertical-align: middle;
+}
+.sa-kbd-hint:hover kbd,
+.sa-kbd-hint:focus-visible kbd { border-color: #C7F000; color: #F2F2F2; }
+@media (hover: none) { .sa-kbd-hint { display: none; } }
+
+/* ------------------------------------------------------ Easter egg --- */
+.sa-egg {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  background: #2B2B2B;
+}
+.sa-egg__canvas { display: block; }
+.sa-egg__card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(420px, calc(100% - 32px));
+  padding: 1.75rem;
+  background: rgba(43, 43, 43, 0.92);
+  border: 1px solid rgba(237, 237, 237, 0.14);
+  border-radius: 18px;
+  color: #EDEDED;
+  font-family: var(--sa-font-display, "Poppins", sans-serif);
+  text-align: center;
+}
+.sa-egg__k { color: #C7F000; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.sa-egg__p { margin: 0.75rem 0 1.25rem; font-size: 1.15rem; font-weight: 300; }
+.sa-egg__link { color: #F2F2F2; text-decoration: underline; text-decoration-color: #C7F000; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+.sa-egg__close {
+  display: block;
+  margin: 1.25rem auto 0;
+  background: none;
+  border: 1px solid rgba(237, 237, 237, 0.2);
+  border-radius: 999px;
+  color: #C9CBCF;
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.45rem 1rem;
+  cursor: pointer;
+}
+.sa-egg__close:hover,
+.sa-egg__close:focus-visible { border-color: #C7F000; color: #F2F2F2; }
+
+/* ------------------------------------------------ Hero experiment --- */
+.sa-hero__exp {
+  position: absolute;
+  right: var(--sa-pad, 1.5rem);
+  bottom: 1.5rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  font-family: var(--sa-font-display, "Poppins", sans-serif);
+  font-size: 0.8rem;
+  color: #A3A6AB;
+  text-decoration: none;
+}
+.sa-hero__exp[hidden] { display: none; }
+.sa-hero__exp-k { letter-spacing: 0.1em; text-transform: uppercase; }
+.sa-hero__exp-t { color: #EDEDED; }
+.sa-hero__exp:hover .sa-hero__exp-t,
+.sa-hero__exp:focus-visible .sa-hero__exp-t {
+  text-decoration: underline;
+  text-decoration-color: #C7F000;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+@media (max-width: 640px) { .sa-hero__exp { bottom: 1rem; font-size: 0.72rem; } }
+
+/* ------------------------------------------------------- Flipbook --- */
+.sa-feat__visual.is-flipping img { transition: none; }

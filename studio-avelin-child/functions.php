@@ -40,6 +40,7 @@ function sa_child_document_title( $title ) {
 	$studio_titles = array(
 		'work'                             => 'Arbeiten – Studio Avelin',
 		'experiments'                      => 'Experimente – Studio Avelin',
+		'werkstatt'                        => 'Werkstatt – Studio Avelin',
 		'about-me'                         => 'Über mich – Studio Avelin',
 		'about'                            => 'Über mich – Studio Avelin',
 		'datenschutzerklaerung'            => 'Datenschutzerklärung – Studio Avelin',
@@ -84,6 +85,7 @@ function sa_child_direct_routes() {
 		'work/stan',
 		'work/stau',
 		'work/hawaiimassage',
+		'werkstatt',
 		'datenschutzerklaerung',
 		'impressum',
 	);
@@ -171,6 +173,7 @@ function sa_child_meta_description( $description = '' ) {
 		'work/hawaiimassage' => 'Eine ruhige, warme Website für mobile Wellnessmassagen, die ich für eine Bekannte gestaltet und gebaut habe. Live seit Oktober 2026.',
 		'work/stan'          => 'STAN, meine eigene Notiz-App: Notizen, Bereiche, Tags und Suche, so wie ich sie haben will. Mit Demo zum Ausprobieren.',
 		'work/stau'          => 'Travel Planner, meine App für Reisen: Reisen individuell planen und mit der Familie teilen – von der Idee bis zur Erinnerung. Mit Demo zum Ausprobieren.',
+		'werkstatt'          => 'Was auf meinem Server läuft: STAN und Travel Planner live, dazu Training und Books auf dem Schreibtisch – mit Stack und Aufbau.',
 		'experiments'        => 'Kleine Experimente mit Code und Gestaltung im Browser – Ideen, die ich ausprobiere, bevor sie Projekte werden.',
 		'impressum'          => 'Impressum von studio-avelin.com, der privaten, nicht gewerblichen Portfolio-Seite von Michael Fiebus.',
 		'datenschutzerklaerung' => 'Welche Daten beim Besuch von studio-avelin.com verarbeitet werden und welche Rechte Sie haben.',
@@ -215,16 +218,26 @@ add_action( 'wp_head', 'sa_child_meta_description_tag', 2 );
  * setting, not theme code.
  */
 function sa_child_social_image_url() {
-	// Per-project sharing image (1200×630): assets/img/og/{slug}.jpg (or .png),
-	// e.g. og/stan.jpg for /work/stan/. Falls back to the default image.
+	// Sharing images (1200×630) live in assets/img/og/, one per page:
+	// home, work, about-me, experiments, werkstatt, the project slugs
+	// (stan, stau, hawaiimassage) and exp-{slug} for single experiments.
+	// Regenerate with tools/og/render.mjs. Falls back to og-default.png.
 	$path = sa_child_request_path();
-	if ( 0 === strpos( $path, 'work/' ) ) {
-		$slug = sanitize_file_name( substr( $path, 5 ) );
-		foreach ( array( 'jpg', 'png' ) as $ext ) {
-			$file = '/assets/img/og/' . $slug . '.' . $ext;
-			if ( $slug && file_exists( get_stylesheet_directory() . $file ) ) {
-				return get_stylesheet_directory_uri() . $file;
-			}
+	$path = 'about' === $path ? 'about-me' : $path;
+	if ( '' === $path ) {
+		$key = 'home';
+	} elseif ( 0 === strpos( $path, 'work/' ) ) {
+		$key = substr( $path, 5 );
+	} elseif ( 0 === strpos( $path, 'experiments/' ) ) {
+		$key = 'exp-' . substr( $path, 12 );
+	} else {
+		$key = $path;
+	}
+	$key = sanitize_file_name( $key );
+	foreach ( array( 'jpg', 'png' ) as $ext ) {
+		$file = '/assets/img/og/' . $key . '.' . $ext;
+		if ( $key && file_exists( get_stylesheet_directory() . $file ) ) {
+			return get_stylesheet_directory_uri() . $file;
 		}
 	}
 	return get_stylesheet_directory_uri() . '/assets/img/og-default.png';
@@ -391,6 +404,66 @@ function sa_child_enqueue_assets() {
 add_action( 'wp_enqueue_scripts', 'sa_child_enqueue_assets' );
 
 /**
+ * Playful layer: view transitions, ⌘K palette, easter egg, hero experiment,
+ * flipbook cards. Everything degrades to the plain page without JS and
+ * respects prefers-reduced-motion. No external requests.
+ */
+function sa_child_enqueue_play() {
+	$dir = get_stylesheet_directory();
+	$uri = get_stylesheet_directory_uri();
+	wp_enqueue_style( 'sa-play', $uri . '/assets/css/sa-play.css', array( 'sa-pages' ), (string) filemtime( $dir . '/assets/css/sa-play.css' ) );
+	wp_enqueue_script( 'sa-play', $uri . '/assets/js/sa-play.js', array(), (string) filemtime( $dir . '/assets/js/sa-play.js' ), true );
+	wp_add_inline_script( 'sa-play', 'window.SA_PLAY = ' . wp_json_encode( sa_child_play_data() ) . ';', 'before' );
+}
+add_action( 'wp_enqueue_scripts', 'sa_child_enqueue_play', 20 );
+
+/** Data for the ⌘K palette and the hero experiment. */
+function sa_child_play_data() {
+	$home  = trailingslashit( home_url( '/' ) );
+	$items = array(
+		array( 't' => 'Startseite', 's' => 'Seite', 'u' => $home, 'k' => 'home start' ),
+		array( 't' => 'Arbeiten', 's' => 'Seite', 'u' => $home . 'work/', 'k' => 'projekte work' ),
+		array( 't' => 'Experimente', 's' => 'Seite', 'u' => $home . 'experiments/', 'k' => 'lab code' ),
+		array( 't' => 'Werkstatt', 's' => 'Seite', 'u' => $home . 'werkstatt/', 'k' => 'server stack status' ),
+		array( 't' => 'Über mich', 's' => 'Seite', 'u' => $home . 'about-me/', 'k' => 'about michael' ),
+	);
+	foreach ( sa_child_projects() as $group ) {
+		foreach ( $group as $p ) {
+			if ( ! empty( $p['url'] ) ) {
+				$items[] = array( 't' => $p['name'], 's' => 'Projekt', 'u' => $p['url'], 'k' => trim( $p['full'] . ' ' . $p['meta'] ) );
+			}
+			if ( ! empty( $p['live'] ) && false === strpos( $p['live'], 'hawaiimassage' ) ) {
+				$items[] = array( 't' => $p['name'] . ' – Demo', 's' => 'App', 'u' => $p['live'], 'k' => 'demo app öffnen', 'x' => 1 );
+			}
+		}
+	}
+	foreach ( sa_child_experiments() as $slug => $e ) {
+		$items[] = array( 't' => $e['title'], 's' => 'Experiment', 'u' => $home . 'experiments/' . $slug . '/', 'k' => $e['meta'] );
+	}
+	$items[] = array( 't' => 'Journal', 's' => 'Extern', 'u' => sa_child_journal_url(), 'k' => 'michaelfiebus blog', 'x' => 1 );
+	$items[] = array( 't' => 'Impressum', 's' => 'Rechtliches', 'u' => $home . 'impressum/', 'k' => '' );
+	$items[] = array( 't' => 'Datenschutzerklärung', 's' => 'Rechtliches', 'u' => $home . 'datenschutzerklaerung/', 'k' => 'privacy' );
+
+	return array(
+		'items'       => $items,
+		'experiments' => array(
+			'matrix' => array( 'title' => 'Matrix', 'url' => $home . 'experiments/matrix/' ),
+			'signal' => array( 'title' => 'Avelin Signal Grid', 'url' => $home . 'experiments/avelin-signal-grid/' ),
+			'poster' => array( 'title' => 'Poster-Generator', 'url' => $home . 'experiments/poster-generator/' ),
+		),
+	);
+}
+
+/** The browser experiments (shared by the experiments pages and the palette). */
+function sa_child_experiments() {
+	return array(
+		'matrix'             => array( 'title' => 'Matrix', 'meta' => 'Code Typografie Bewegung' ),
+		'avelin-signal-grid' => array( 'title' => 'Avelin Signal Grid', 'meta' => 'Code Canvas Interaktion' ),
+		'poster-generator'   => array( 'title' => 'Poster-Generator', 'meta' => 'Design Typografie Werkzeug' ),
+	);
+}
+
+/**
  * Drop the parent theme's global block styles on the homepage. The custom
  * template supplies its own layout and does not need block-theme chrome.
  */
@@ -513,6 +586,12 @@ add_action( 'template_redirect', function() {
 		status_header( 200 );
 		$GLOBALS['wp_query']->is_404 = false;
 		include get_stylesheet_directory() . '/page-impressum.php';
+		exit;
+	}
+	if ( 'werkstatt' === $request_uri ) {
+		status_header( 200 );
+		$GLOBALS['wp_query']->is_404 = false;
+		include get_stylesheet_directory() . '/page-werkstatt.php';
 		exit;
 	}
 	if ( 'experiments' === $request_uri ) {
@@ -697,6 +776,7 @@ function sa_child_projects_all() {
 				'url'    => $home . 'work/stan/',
 				'live'   => 'https://stan.studio-avelin.com/',
 				'image'  => $uri . '/assets/img/work/stan/overview.jpg',
+				'frames' => array( 'overview', 'note', 'light', 'login' ),
 				'tint'   => 'cool',
 				'home'   => true,
 			),
@@ -709,6 +789,7 @@ function sa_child_projects_all() {
 				'url'    => $home . 'work/stau/',
 				'live'   => 'https://stau.studio-avelin.com/',
 				'image'  => $uri . '/assets/img/work/stau/dashboard.jpg',
+				'frames' => array( 'dashboard', 'trips', 'trip', 'memories' ),
 				'tint'   => 'rose',
 				'home'   => true,
 			),
@@ -749,9 +830,19 @@ function sa_child_projects_all() {
  */
 function sa_child_project_block( $p, $cta ) {
 	?>
-	<?php $sa_tag = ! empty( $p['url'] ) ? 'a' : 'div'; ?>
+	<?php
+	$sa_tag    = ! empty( $p['url'] ) ? 'a' : 'div';
+	$sa_slug   = ! empty( $p['url'] ) ? sanitize_title( basename( untrailingslashit( (string) wp_parse_url( $p['url'], PHP_URL_PATH ) ) ) ) : '';
+	$sa_frames = array();
+	if ( $sa_slug && ! empty( $p['frames'] ) ) {
+		foreach ( $p['frames'] as $sa_frame ) {
+			$sa_frames[] = get_stylesheet_directory_uri() . '/assets/img/work/' . $sa_slug . '/' . $sa_frame . '.jpg';
+		}
+	}
+	$sa_vt = ( $sa_slug && empty( $p['blank'] ) ) ? $sa_slug : '';
+	?>
 	<<?php echo $sa_tag; ?> class="sa-feat__item sa-reveal<?php echo 'div' === $sa_tag ? ' sa-feat__item--static' : ''; ?>"<?php if ( 'a' === $sa_tag ) : ?> href="<?php echo esc_url( $p['url'] ); ?>"<?php echo ! empty( $p['blank'] ) ? ' target="_blank" rel="noopener"' : ''; ?><?php endif; ?>>
-		<div class="sa-feat__visual sa-feat__visual--<?php echo esc_attr( $p['tint'] ); ?>">
+		<div class="sa-feat__visual sa-feat__visual--<?php echo esc_attr( $p['tint'] ); ?>"<?php echo $sa_vt ? ' style="view-transition-name: sa-shot-' . esc_attr( $sa_vt ) . '"' : ''; ?><?php echo $sa_frames ? " data-sa-frames='" . esc_attr( wp_json_encode( $sa_frames ) ) . "'" : ''; ?>>
 			<?php if ( ! empty( $p['image'] ) ) : ?>
 				<img src="<?php echo esc_url( $p['image'] ); ?>" alt="<?php echo esc_attr( ! empty( $p['image_alt'] ) ? $p['image_alt'] : 'Screenshot: ' . $p['name'] ); ?>" loading="lazy" />
 			<?php else : ?>
@@ -762,7 +853,7 @@ function sa_child_project_block( $p, $cta ) {
 		<div class="sa-feat__body">
 			<span class="sa-feat__index sa-slash" aria-hidden="true">/</span>
 			<span class="sa-feat__meta"><?php echo esc_html( $p['meta'] ); ?><?php if ( ! empty( $p['status'] ) ) : ?><span class="sa-feat__meta-status"><?php echo esc_html( $p['status'] ); ?></span><?php endif; ?></span>
-			<h3 class="sa-feat__name"><?php echo esc_html( $p['name'] ); ?></h3>
+			<h3 class="sa-feat__name"<?php echo $sa_vt ? ' style="view-transition-name: sa-title-' . esc_attr( $sa_vt ) . '"' : ''; ?>><?php echo esc_html( $p['name'] ); ?></h3>
 			<?php if ( ! empty( $p['full'] ) ) : ?>
 				<span class="sa-feat__full"><?php echo esc_html( $p['full'] ); ?></span>
 			<?php endif; ?>
@@ -981,6 +1072,7 @@ function sa_child_sitemap_extra_pages( $content ) {
 	$home  = trailingslashit( home_url( '/' ) );
 	$paths = array(
 		'about-me'                       => 'page-about-me.php',
+		'werkstatt'                      => 'page-werkstatt.php',
 		'experiments/avelin-signal-grid' => 'single-experiment.php',
 		'experiments/poster-generator'   => 'single-experiment.php',
 	);
@@ -1005,3 +1097,89 @@ function sa_child_sitemap_extra_pages( $content ) {
 	return $content;
 }
 add_filter( 'wpseo_sitemap_page_content', 'sa_child_sitemap_extra_pages' );
+
+/* ---------------------------------------------------------------------------
+ * Werkstatt: what runs on the own server, with a live status check.
+ * ------------------------------------------------------------------------ */
+
+/**
+ * Apps for the Werkstatt page. "changed" = date of the last commit in the
+ * app's repository when this list was last updated (by hand, see the
+ * comment in page-werkstatt.php).
+ */
+function sa_child_werkstatt_apps() {
+	$home = trailingslashit( home_url( '/' ) );
+	return array(
+		'server' => array(
+			array(
+				'name'    => 'STAN',
+				'what'    => 'Notiz-App',
+				'url'     => 'https://stan.studio-avelin.com/',
+				'page'    => $home . 'work/stan/',
+				'stack'   => array( 'React', 'TypeScript', 'Tailwind', 'Fastify', 'Better Auth', 'PostgreSQL', 'Docker' ),
+				'changed' => '2026-10-22',
+			),
+			array(
+				'name'    => 'Travel Planner',
+				'what'    => 'Reisen planen, mit der Familie teilen',
+				'url'     => 'https://stau.studio-avelin.com/',
+				'page'    => $home . 'work/stau/',
+				'stack'   => array( 'React', 'Leaflet', 'OpenStreetMap', 'Open-Meteo', 'eigene API' ),
+				'changed' => '',
+			),
+		),
+		'desk'   => array(
+			array(
+				'name'    => 'Training',
+				'what'    => 'Trainingstagebuch',
+				'where'   => 'läuft lokal',
+				'changed' => '2026-10-07',
+			),
+			array(
+				'name'    => 'Books',
+				'what'    => 'Meine Bibliothek',
+				'where'   => 'Prototyp',
+				'changed' => '2026-05-26',
+			),
+			array(
+				'name'    => 'studio-avelin.com',
+				'what'    => 'Diese Website',
+				'where'   => 'WordPress auf IONOS Webhosting, Deploy über GitHub Actions',
+				'changed' => '',
+			),
+		),
+	);
+}
+
+/**
+ * Is the app reachable? Server-to-server request (no visitor data leaves the
+ * browser), cached for five minutes.
+ *
+ * @param string $url App URL.
+ * @return array{up:bool, ms:int, checked:int}
+ */
+function sa_child_app_status( $url ) {
+	$key    = 'sa_status_' . md5( $url );
+	$cached = get_transient( $key );
+	if ( is_array( $cached ) ) {
+		return $cached;
+	}
+	$start    = microtime( true );
+	$response = wp_remote_get(
+		$url,
+		array(
+			'timeout'     => 4,
+			'redirection' => 2,
+			'user-agent'  => 'studio-avelin.com Werkstatt-Status',
+		)
+	);
+	$ms     = (int) round( ( microtime( true ) - $start ) * 1000 );
+	$code   = is_wp_error( $response ) ? 0 : (int) wp_remote_retrieve_response_code( $response );
+	$status = array(
+		'up'      => $code >= 200 && $code < 400,
+		'ms'      => $ms,
+		'checked' => time(),
+	);
+	set_transient( $key, $status, 5 * MINUTE_IN_SECONDS );
+	return $status;
+}

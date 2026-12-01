@@ -20,3 +20,5 @@ wp-content/backup*/
 # FTP temp files
 *.tmp
 .deploy-backups/
+tools/og/.tmp/
+tools/og/node_modules/
