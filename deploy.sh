@@ -42,7 +42,6 @@ FILES=(
 	"assets/img/portrait.jpg"
 	"assets/img/about/michael.jpg"
 	"assets/img/og-default.png"
-	"assets/img/project-portfolio-visual.svg"
 	"assets/img/work/hawaiimassage/screen.jpg"
 	"assets/img/work/hawaiimassage/hero.jpg"
 	"assets/img/work/hawaiimassage/lomi.jpg"

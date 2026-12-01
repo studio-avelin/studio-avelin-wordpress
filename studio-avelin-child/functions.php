@@ -122,8 +122,8 @@ add_filter( 'wpseo_canonical', 'sa_child_route_wpseo_canonical', 100 );
 /**
  * Site-wide noindex switch. Was on from 2026-11-11 until the showcase relaunch
  * (2026-11-30); the site is indexable again. Set to true to hide everything.
- * Maaike Fiebus / MONROE is kept out of the index separately via
- * server-config/.htaccess (X-Robots-Tag), and its old /work/ routes 301 to /work/.
+ * Static side folders carry their own X-Robots-Tag via .htaccess; removed
+ * project slugs under /work/ answer with 404.
  */
 if ( ! defined( 'SA_SITE_NOINDEX' ) ) {
 	define( 'SA_SITE_NOINDEX', false );
@@ -446,7 +446,8 @@ add_action( 'template_redirect', function() {
 		wp_safe_redirect( home_url( '/' ), 301 );
 		exit;
 	}
-	if ( 'work/baeckerei-curfs' === $request_uri ) {
+	// Retired showcase projects that may still be linked from elsewhere.
+	if ( in_array( $request_uri, array( 'work/baeckerei-curfs', 'work/doula-anja' ), true ) ) {
 		wp_safe_redirect( home_url( '/work/' ), 301 );
 		exit;
 	}
@@ -492,10 +493,8 @@ add_action( 'template_redirect', function() {
 		// Only listed project notes are served. Retired templates may still sit
 		// on the server (deploys never delete), so file_exists alone is not enough.
 		if ( ! in_array( $request_uri, sa_child_direct_routes(), true ) || ! file_exists( $file ) ) {
-			// Unknown or retired project slug:
-			// send it to the projects index instead of showing a soft 404.
-			wp_safe_redirect( home_url( '/work/' ), 301 );
-			exit;
+			// Unknown or removed project slug: a real 404, no redirect.
+			sa_child_render_404();
 		}
 		status_header( 200 );
 		$GLOBALS['wp_query']->is_404 = false;
@@ -503,6 +502,19 @@ add_action( 'template_redirect', function() {
 		exit;
 	}
 }, 0 );
+
+/**
+ * Answer the current request with the theme's 404 page and stop.
+ * Used for removed project slugs, which must not redirect anywhere.
+ */
+function sa_child_render_404() {
+	global $wp_query;
+	$wp_query->set_404();
+	status_header( 404 );
+	nocache_headers();
+	include get_stylesheet_directory() . '/404.php';
+	exit;
+}
 
 /** The Journal lives on its own domain since 2026-11-13. */
 function sa_child_journal_url() {

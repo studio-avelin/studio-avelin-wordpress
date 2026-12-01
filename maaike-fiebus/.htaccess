@@ -1,0 +1,6 @@
+# Dieser Ordner bleibt online, wird aber nie indexiert.
+# Gilt für alle Dateien in diesem Ordner und darunter (HTML, Bilder, Skripte).
+# Kein robots.txt-Disallow: Suchmaschinen müssen den Header sehen können.
+<IfModule mod_headers.c>
+Header always set X-Robots-Tag "noindex, nofollow, noimageindex"
+</IfModule>
