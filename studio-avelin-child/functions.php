@@ -47,7 +47,7 @@ function sa_child_document_title( $title ) {
 		'impressum'                        => 'Impressum – Studio Avelin',
 		'work/stan'                        => 'STAN – Studio Avelin',
 		'work/stat'                        => 'StAT – Studio Avelin',
-		'work/stau'                        => 'StAU – Studio Avelin',
+		'work/stau'                        => 'Travel Planner – Studio Avelin',
 		'work/hawaiimassage'               => 'Hawaiimassage zu Hause – Studio Avelin',
 	);
 
@@ -170,7 +170,7 @@ function sa_child_meta_description( $description = '' ) {
 		'about'              => 'Michael, Digital Artist: wie ich arbeite und was mich abseits des Bildschirms beschäftigt.',
 		'work/hawaiimassage' => 'Eine ruhige, warme Website für mobile Wellnessmassagen, die ich für eine Bekannte gestaltet und gebaut habe. Live seit Oktober 2026.',
 		'work/stan'          => 'STAN, meine eigene Notiz-App: Notizen, Bereiche, Tags und Suche, so wie ich sie haben will. Mit Demo zum Ausprobieren.',
-		'work/stau'          => 'StAU, mein Travel Planner: Reisen individuell planen und mit der Familie teilen – von der Idee bis zur Erinnerung. Mit Demo zum Ausprobieren.',
+		'work/stau'          => 'Travel Planner, meine App für Reisen: Reisen individuell planen und mit der Familie teilen – von der Idee bis zur Erinnerung. Mit Demo zum Ausprobieren.',
 		'experiments'        => 'Kleine Experimente mit Code und Gestaltung im Browser – Ideen, die ich ausprobiere, bevor sie Projekte werden.',
 		'impressum'          => 'Impressum von studio-avelin.com, der privaten, nicht gewerblichen Portfolio-Seite von Michael Fiebus.',
 		'datenschutzerklaerung' => 'Welche Daten beim Besuch von studio-avelin.com verarbeitet werden und welche Rechte Sie haben.',
@@ -701,8 +701,8 @@ function sa_child_projects_all() {
 				'home'   => true,
 			),
 			array(
-				'name'   => 'StAU',
-				'full'   => 'Studio Avelin Travel Planner',
+				'name'   => 'Travel Planner',
+				'full'   => '',
 				'meta'   => 'App · Eigenes Projekt',
 				'status' => 'Demo',
 				'text'   => 'Mein Travel Planner: Reisen individuell planen und mit der Familie teilen – vom Tagesplan über die Packliste bis zur Erinnerung. Noch nicht fertig, aber als Demo zum Ausprobieren.',
@@ -716,8 +716,8 @@ function sa_child_projects_all() {
 		// Unfinished things, shown small on /work/ under "In Arbeit". No own page.
 		'wip'  => array(
 			array(
-				'name'   => 'StAT',
-				'full'   => 'Studio Avelin Training',
+				'name'   => 'Training',
+				'full'   => '',
 				'meta'   => 'App · Eigenes Projekt',
 				'status' => 'In Arbeit',
 				'text'   => 'Ein privates Trainingstagebuch für Laufen, Krafttraining und Fortschritte. Läuft bisher nur lokal.',
@@ -727,8 +727,8 @@ function sa_child_projects_all() {
 				'home'   => false,
 			),
 			array(
-				'name'   => 'Avelin Books',
-				'full'   => 'Studio Avelin Books',
+				'name'   => 'Books',
+				'full'   => '',
 				'meta'   => 'App · Eigenes Projekt',
 				'status' => 'Prototyp',
 				'text'   => 'Meine Bibliothek: was ich lese, gelesen habe und noch lesen will – mit Bewertung, Notizen, Lieblingszitat und einer kleinen Lese-Statistik.',
@@ -763,7 +763,9 @@ function sa_child_project_block( $p, $cta ) {
 			<span class="sa-feat__index sa-slash" aria-hidden="true">/</span>
 			<span class="sa-feat__meta"><?php echo esc_html( $p['meta'] ); ?><?php if ( ! empty( $p['status'] ) ) : ?><span class="sa-feat__meta-status"><?php echo esc_html( $p['status'] ); ?></span><?php endif; ?></span>
 			<h3 class="sa-feat__name"><?php echo esc_html( $p['name'] ); ?></h3>
-			<span class="sa-feat__full"><?php echo esc_html( $p['full'] ); ?></span>
+			<?php if ( ! empty( $p['full'] ) ) : ?>
+				<span class="sa-feat__full"><?php echo esc_html( $p['full'] ); ?></span>
+			<?php endif; ?>
 			<p class="sa-feat__desc"><?php echo esc_html( $p['text'] ); ?></p>
 			<?php if ( 'a' === $sa_tag && $cta ) : ?>
 				<span class="sa-feat__link"><?php echo esc_html( $cta ); ?> <span aria-hidden="true">&rarr;</span></span>
@@ -927,13 +929,15 @@ function sa_child_schema_graph( $graph ) {
 			'@type'       => 'CreativeWork',
 			'@id'         => $page_url . '#work',
 			'name'        => $project['name'],
-			'alternateName' => $project['full'],
 			'description' => $project['text'],
 			'url'         => $page_url,
 			'author'      => array( '@id' => $person['@id'] ),
 			'creator'     => array( '@id' => $person['@id'] ),
 			'inLanguage'  => 'de',
 		);
+		if ( ! empty( $project['full'] ) ) {
+			$work['alternateName'] = $project['full'];
+		}
 		if ( ! empty( $project['live'] ) ) {
 			$work['sameAs'] = $project['live'];
 		}

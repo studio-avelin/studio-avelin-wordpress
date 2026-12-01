@@ -24,7 +24,7 @@ $sa_skills = array(
 );
 $sa_facts = array(
 	'Mache ich'                => 'Apps, Websites, Experimente',
-	'Baue ich gerade'          => 'STAN, StAU, StAT, Avelin Books',
+	'Baue ich gerade'          => 'STAN, Travel Planner, Training, Books',
 	'Abseits vom Bildschirm'   => 'Laufen, Reisen, Lesen',
 );
 ?>

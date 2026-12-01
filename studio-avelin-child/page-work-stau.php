@@ -1,6 +1,6 @@
 <?php
 /**
- * Template Name: Studio Avelin – Projekt: StAU
+ * Template Name: Studio Avelin – Projekt: Travel Planner
  * Projektnotiz: /work/stau/
  *
  * Belege an der Live-App (stau.studio-avelin.com): React mit Leaflet/OpenStreetMap,
@@ -14,8 +14,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 $sa_img = get_stylesheet_directory_uri() . '/assets/img/work/stau/';
 
 $sa_project = array(
-	'title'        => 'StAU',
-	'subtitle'     => 'Studio Avelin Travel Planner',
+	'title'        => 'Travel Planner',
+	'subtitle'     => '',
 	'summary'      => 'Mein Travel Planner: Reisen individuell planen und mit der Familie teilen – von der Idee bis zur Erinnerung.',
 	'status'       => 'Demo',
 	'role'         => 'Konzept, Design, Frontend',
@@ -30,7 +30,7 @@ $sa_project = array(
 			'heading' => 'Worum es geht',
 			'text'    => array(
 				'Ein Reiseplaner nach meinen Vorstellungen: individuell und mit der Familie teilbar. Alles zu einer Reise liegt an einem Ort – Tagesplan, Aufgaben, Packliste, Budget, Links, Journal und Galerie. Nach der Reise bleibt die Erinnerung.',
-				'StAU ist noch nicht fertig. Die Demo zeigt den aktuellen Stand mit Beispielreisen.',
+				'Der Travel Planner ist noch nicht fertig. Die Demo zeigt den aktuellen Stand mit Beispielreisen.',
 			),
 		),
 		array(
@@ -47,11 +47,11 @@ $sa_project = array(
 		),
 	),
 	'hero'     => $sa_img . 'dashboard.jpg',
-	'hero_alt' => 'StAU: Dashboard mit der nächsten Reise nach Kyoto (Demo-Daten)',
+	'hero_alt' => 'Travel Planner: Dashboard mit der nächsten Reise nach Kyoto (Demo-Daten)',
 	'gallery'  => array(
-		array( 'src' => $sa_img . 'trips.jpg', 'alt' => 'StAU: Übersicht aller Reisen', 'caption' => 'Alle Reisen: was kommt und was schon war.' ),
-		array( 'src' => $sa_img . 'trip.jpg', 'alt' => 'StAU: eine Reise mit Unterkunft, Transport und Wetter', 'caption' => 'Eine Reise mit Unterkunft, Transport und Wetter.' ),
-		array( 'src' => $sa_img . 'memories.jpg', 'alt' => 'StAU: Erinnerungsalbum vergangener Reisen', 'caption' => 'Erinnerungen: vergangene Reisen als Album.' ),
+		array( 'src' => $sa_img . 'trips.jpg', 'alt' => 'Travel Planner: Übersicht aller Reisen', 'caption' => 'Alle Reisen: was kommt und was schon war.' ),
+		array( 'src' => $sa_img . 'trip.jpg', 'alt' => 'Travel Planner: eine Reise mit Unterkunft, Transport und Wetter', 'caption' => 'Eine Reise mit Unterkunft, Transport und Wetter.' ),
+		array( 'src' => $sa_img . 'memories.jpg', 'alt' => 'Travel Planner: Erinnerungsalbum vergangener Reisen', 'caption' => 'Erinnerungen: vergangene Reisen als Album.' ),
 	),
 );
 
