@@ -2597,3 +2597,13 @@ body.sa-page--experiments .sa-exp-process-headline {
   line-height: 1.6;
   color: #C9CBCF;
 }
+
+/* Arbeiten: Karten ohne eigene Seite ("In Arbeit") – gleiche Komponente,
+   kein Link-Verhalten. */
+.sa-feat__item--static { cursor: default; }
+.sa-feat__item--static:hover img,
+.sa-feat__item--static:hover .sa-feat__visual { transform: none; }
+
+/* Screenshots in der Projekt-Galerie: Bildschirmformat, oben links verankert. */
+.sa-pn .sa-pn__gallery figure.has-caption img { aspect-ratio: 16 / 10; object-position: top left; }
+.sa-pn .sa-pn__hero img { object-position: top left; }

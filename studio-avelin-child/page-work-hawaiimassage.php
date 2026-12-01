@@ -9,6 +9,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+$sa_img = get_stylesheet_directory_uri() . '/assets/img/work/hawaiimassage/';
+
 $sa_project = array(
 	'title'        => 'Hawaiimassage zu Hause',
 	'subtitle'     => 'Mobile Wellnessmassage · Kelkheim',
@@ -23,7 +25,7 @@ $sa_project = array(
 	'sections'     => array(
 		array(
 			'heading' => 'Worum es geht',
-			'text'    => array( 'Wellnessmassagen, für die die Masseurin zu den Menschen nach Hause kommt. Die Website sollte genauso entspannt wirken wie die Behandlung selbst.' ),
+			'text'    => array( 'Eine Website für eine Bekannte, die mit ihren Wellnessmassagen zu den Menschen nach Hause kommt. Die Seite sollte genauso entspannt wirken wie die Behandlung selbst.' ),
 		),
 		array(
 			'heading' => 'Was ich gestaltet habe',
@@ -38,9 +40,13 @@ $sa_project = array(
 			'text'    => array(), // Offen: kommt nach Michaels Antwort.
 		),
 	),
-	'hero'     => get_stylesheet_directory_uri() . '/assets/img/work/hawaiimassage/screen.jpg',
+	'hero'     => $sa_img . 'screen.jpg',
 	'hero_alt' => 'Startseite von hawaiimassage-zu-hause.de',
-	'gallery'  => array(),
+	'gallery'  => array(
+		array( 'src' => $sa_img . 'lomi.jpg', 'alt' => 'Hände mit Massageöl auf hellem Leinen', 'caption' => 'Aus der Bildwelt der Website: Lomi Lomi.' ),
+		array( 'src' => $sa_img . 'aromaoel.jpg', 'alt' => 'Ölfläschchen, Lavendel und eine Schale Öl', 'caption' => 'Warme Töne, natürliche Materialien: Aromaöl.' ),
+		array( 'src' => $sa_img . 'hotstone.jpg', 'alt' => 'Gestapelte Hot Stones mit Kerzen', 'caption' => 'Ruhig und nah: Hot Stone.' ),
+	),
 );
 
 set_query_var( 'sa_project', $sa_project );

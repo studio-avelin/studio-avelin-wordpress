@@ -3,44 +3,59 @@
  * Template Name: Studio Avelin – Projekt: STAN
  * Projektnotiz: /work/stan/
  *
- * Stack belegt an der Live-App (stan.studio-avelin.com, Stand 2026-12-01):
- * React-Bundle, eigene /api/-Endpunkte, Server „Caddy“ – kein Supabase, kein Vercel.
+ * Belege: Repos studio-avelin/stan (React, TypeScript, Tailwind, Vite) und
+ * studio-avelin/stan-api (Fastify, Better Auth, PostgreSQL, Docker, Demo-Modus mit
+ * Gastkonten, 90 Minuten). Screenshots aus der Live-Demo, nur Beispieldaten.
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+$sa_img = get_stylesheet_directory_uri() . '/assets/img/work/stan/';
+
 $sa_project = array(
 	'title'        => 'STAN',
 	'subtitle'     => 'Studio Avelin Notes',
-	'summary'      => 'Eine ruhige Notiz- und Denk-App, die Ideen, Notizen und Tags an einem Ort zusammenhält.',
-	'status'       => 'Live-MVP',
-	'role'         => 'Konzept, Design, Frontend',
-	'stack'        => 'React, eigene API, selbst gehostet',
-	'state'        => 'Live-MVP unter eigener Subdomain',
+	'summary'      => 'Meine eigene Notiz-App, so wie ich sie haben will: Notizen, Bereiche, Tags und Suche an einem Ort.',
+	'status'       => 'Demo',
+	'role'         => 'Konzept, Design, Frontend und API',
+	'stack'        => 'React, TypeScript, Tailwind · Fastify, Better Auth, PostgreSQL · Docker auf eigenem Server',
+	'state'        => 'In Arbeit, noch nicht fertig. Demo mit Beispieldaten online.',
 	'link'         => 'https://stan.studio-avelin.com/',
 	'link_display' => 'stan.studio-avelin.com',
-	'link_label'   => 'STAN öffnen',
+	'link_label'   => 'Demo ansehen',
+	'link_term'    => 'Demo',
 	'sections'     => array(
 		array(
 			'heading' => 'Worum es geht',
-			'text'    => array( 'STAN ist ein kleines Werkzeug für Notizen und Ideen. Es hält Texte und Tags an einem Ort zusammen, statt sie auf mehrere Apps zu verteilen.' ),
+			'text'    => array(
+				'Ich wollte eine Notiz-App, die so funktioniert, wie ich denke – nicht so, wie andere Apps es mir vorgeben. Also habe ich sie mir gebaut.',
+				'STAN ist noch nicht fertig und ich nutze es noch nicht jeden Tag. Die Demo zeigt aber schon, wohin es geht.',
+			),
 		),
 		array(
 			'heading' => 'Was ich gestaltet habe',
-			'text'    => array( 'Die Oberfläche ist auf einen einfachen Ablauf ausgelegt: Gedanken schnell festhalten und später ordnen.' ),
+			'text'    => array( 'Drei Spalten, ein Ablauf: links Bereiche und Tags, in der Mitte die Liste, rechts der Text. Dunkel als Standard, hell auf Knopfdruck, Lime als einziger Akzent. Favoriten, Archiv und Suche sind immer einen Klick entfernt.' ),
 		),
 		array(
 			'heading' => 'Was ich gebaut habe',
-			'text'    => array( 'Ein React-Frontend mit eigener API, selbst gehostet unter stan.studio-avelin.com.' ),
+			'text'    => array(
+				'Ein React-Frontend mit TypeScript und Tailwind, dahinter eine eigene API mit Fastify, Better Auth und PostgreSQL – in Docker auf meinem eigenen Server.',
+				'Für die Demo bekommt jeder Besuch ein eigenes Gastkonto mit Beispielnotizen. Nach 90 Minuten verschwindet es wieder von selbst.',
+			),
 		),
 		array(
 			'heading' => 'Eine Entscheidung und warum',
 			'text'    => array(), // Offen: kommt nach Michaels Antwort.
 		),
 	),
-	'hero'    => '',
-	'gallery' => array(), // 3–4 Screenshots mit Demo-Daten, je array( 'src', 'alt', 'caption' ).
+	'hero'     => $sa_img . 'overview.jpg',
+	'hero_alt' => 'STAN: Notizliste im Bereich „Persönlich“ mit geöffneter Buchnotiz (Demo-Daten)',
+	'gallery'  => array(
+		array( 'src' => $sa_img . 'login.jpg', 'alt' => 'STAN: Anmeldeseite mit Demo-Zugang', 'caption' => 'Anmeldung – mit Demo-Zugang ohne Konto.' ),
+		array( 'src' => $sa_img . 'note.jpg', 'alt' => 'STAN: geöffnete Notiz im dunklen Modus', 'caption' => 'Eine Notiz mit Tags, dunkler Modus.' ),
+		array( 'src' => $sa_img . 'light.jpg', 'alt' => 'STAN: dieselbe Ansicht im hellen Modus', 'caption' => 'Dieselbe Ansicht im hellen Modus.' ),
+	),
 );
 
 set_query_var( 'sa_project', $sa_project );
