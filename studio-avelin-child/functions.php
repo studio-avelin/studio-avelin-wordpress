@@ -28,6 +28,11 @@ function sa_child_favicon() {
 }
 add_action( 'wp_head', 'sa_child_favicon', 100 );
 
+/** Current request path without leading/trailing slashes. */
+function sa_child_request_path() {
+	return trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
+}
+
 /** Return the intentional browser and search-result title for Studio pages. */
 function sa_child_document_title( $title ) {
 	$request_path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
@@ -130,7 +135,12 @@ if ( ! defined( 'SA_SITE_NOINDEX' ) ) {
 
 /** Whether the current request must not be indexed. */
 function sa_child_is_noindex_route() {
-	return (bool) SA_SITE_NOINDEX;
+	if ( SA_SITE_NOINDEX ) {
+		return true;
+	}
+	// The English experiments playground is not part of the portfolio.
+	$path = sa_child_request_path();
+	return 'experiments' === $path || 0 === strpos( $path, 'experiments/' );
 }
 
 function sa_child_noindex_header() {
@@ -164,6 +174,11 @@ function sa_child_meta_description( $description = '' ) {
 		'about-me'           => 'Michael, Digital Artist: wie ich arbeite und was mich abseits des Bildschirms beschäftigt.',
 		'about'              => 'Michael, Digital Artist: wie ich arbeite und was mich abseits des Bildschirms beschäftigt.',
 		'work/hawaiimassage' => 'Eine ruhige, warme Website für mobile Wellnessmassagen – gestaltet und gebaut von mir. Live seit Oktober 2026.',
+		'work/stan'          => 'STAN, meine Notiz- und Denk-App: Ideen, Notizen und Tags an einem Ort – gestaltet und gebaut von mir.',
+		'work/stau'          => 'StAU, meine App für Reiseplanung und Reisetagebuch: Ideen, Routen und Erinnerungen an einem Ort – gestaltet und gebaut von mir.',
+		'impressum'          => 'Impressum von studio-avelin.com, der privaten, nicht gewerblichen Portfolio-Seite von Michael Fiebus.',
+		'datenschutzerklaerung' => 'Welche Daten beim Besuch von studio-avelin.com verarbeitet werden und welche Rechte Sie haben.',
+		'datenschutz'        => 'Welche Daten beim Besuch von studio-avelin.com verarbeitet werden und welche Rechte Sie haben.',
 	);
 
 	if ( is_front_page() ) {
@@ -204,8 +219,28 @@ add_action( 'wp_head', 'sa_child_meta_description_tag', 2 );
  * setting, not theme code.
  */
 function sa_child_social_image_url() {
+	// Per-project sharing image (1200×630): assets/img/og/{slug}.png, e.g.
+	// og/stan.png for /work/stan/. Falls back to the default image.
+	$path = sa_child_request_path();
+	if ( 0 === strpos( $path, 'work/' ) ) {
+		$slug = sanitize_file_name( substr( $path, 5 ) );
+		$file = '/assets/img/og/' . $slug . '.png';
+		if ( $slug && file_exists( get_stylesheet_directory() . $file ) ) {
+			return get_stylesheet_directory_uri() . $file;
+		}
+	}
 	return get_stylesheet_directory_uri() . '/assets/img/og-default.png';
 }
+
+/** og:url for the routes the theme renders itself (Yoast leaves it empty there). */
+function sa_child_og_url( $url ) {
+	$path = sa_child_request_path();
+	if ( in_array( $path, sa_child_direct_routes(), true ) ) {
+		return trailingslashit( home_url( '/' ) ) . trailingslashit( $path );
+	}
+	return $url;
+}
+add_filter( 'wpseo_opengraph_url', 'sa_child_og_url', 20 );
 
 function sa_child_og_title( $title ) {
 	$intentional = sa_child_document_title( '' );
@@ -445,12 +480,26 @@ add_action( 'template_redirect', function() {
 		wp_safe_redirect( home_url( '/' ), 301 );
 		exit;
 	}
+	// Leftover WordPress page "Home" and the old About slug.
+	if ( 'home' === $request_uri ) {
+		wp_safe_redirect( home_url( '/' ), 301 );
+		exit;
+	}
+	if ( 'about' === $request_uri ) {
+		wp_safe_redirect( home_url( '/about-me/' ), 301 );
+		exit;
+	}
+	// No site search on a portfolio: it rendered parent-theme chrome.
+	if ( is_search() ) {
+		wp_safe_redirect( home_url( '/' ), 301 );
+		exit;
+	}
 	// Retired showcase projects that may still be linked from elsewhere.
 	if ( in_array( $request_uri, array( 'work/baeckerei-curfs', 'work/doula-anja' ), true ) ) {
 		wp_safe_redirect( home_url( '/work/' ), 301 );
 		exit;
 	}
-	if ( 'about-me' === $request_uri || 'about' === $request_uri ) {
+	if ( 'about-me' === $request_uri ) {
 		status_header( 200 );
 		$GLOBALS['wp_query']->is_404 = false;
 		include get_stylesheet_directory() . '/page-about-me.php';
@@ -634,6 +683,7 @@ function sa_child_projects_all() {
 				'status' => 'Live',
 				'text'   => 'Eine ruhige, warme Website für mobile Wellnessmassagen – viel Raum für Bild und Text, warme Typografie und eine ruhige Farbwelt.',
 				'url'    => $home . 'work/hawaiimassage/',
+				'live'   => 'https://hawaiimassage-zu-hause.de/',
 				'image'  => $uri . '/assets/img/work/hawaiimassage/screen.jpg',
 				'tint'   => 'warm',
 				'home'   => true,
@@ -647,6 +697,7 @@ function sa_child_projects_all() {
 				'status' => 'Live-MVP',
 				'text'   => 'Eine ruhige Notiz- und Denk-App, die Ideen, Notizen und Tags an einem Ort zusammenhält.',
 				'url'    => $home . 'work/stan/',
+				'live'   => 'https://stan.studio-avelin.com/',
 				'image'  => '',
 				'tint'   => 'cool',
 				'home'   => true,
@@ -658,6 +709,7 @@ function sa_child_projects_all() {
 				'status' => 'Live',
 				'text'   => 'Eine ruhige App für Reiseplanung und Reisetagebuch, die Ideen, Routen und Erinnerungen an einem Ort sammelt – von der ersten gespeicherten Idee bis zum Rückblick.',
 				'url'    => $home . 'work/stau/',
+				'live'   => 'https://stau.studio-avelin.com/',
 				'image'  => '',
 				'tint'   => 'rose',
 				'home'   => true,
@@ -762,3 +814,171 @@ function sa_child_journal_moved_redirect() {
 	}
 }
 add_action( 'template_redirect', 'sa_child_journal_moved_redirect', 1 );
+
+
+/* ---------------------------------------------------------------------------
+ * Structured data (Yoast schema graph): Person + WebSite + one CreativeWork per
+ * project page. No Organization, LocalBusiness or Service: the site is a
+ * private, non-commercial portfolio.
+ * ------------------------------------------------------------------------ */
+
+/** The person behind the site, as a schema.org node. */
+function sa_child_schema_person() {
+	$home = trailingslashit( home_url( '/' ) );
+	return array(
+		'@type'    => 'Person',
+		'@id'      => $home . '#person',
+		'name'     => 'Michael Fiebus',
+		'jobTitle' => 'Digital Artist',
+		'url'      => $home . 'about-me/',
+		'image'    => get_stylesheet_directory_uri() . '/assets/img/about/michael.jpg',
+		'sameAs'   => array(
+			'https://www.instagram.com/studio_avelin',
+			'https://github.com/studio-avelin',
+		),
+	);
+}
+
+/** The listed project whose page is being viewed, or null. */
+function sa_child_current_project() {
+	$path = sa_child_request_path();
+	if ( 0 !== strpos( $path, 'work/' ) ) {
+		return null;
+	}
+	$url = trailingslashit( home_url( '/' ) ) . $path . '/';
+	foreach ( sa_child_projects() as $group ) {
+		foreach ( $group as $project ) {
+			if ( $project['url'] === $url ) {
+				return $project;
+			}
+		}
+	}
+	return null;
+}
+
+/**
+ * Reshape the Yoast graph.
+ *
+ * @param array $graph Schema nodes.
+ * @return array
+ */
+function sa_child_schema_graph( $graph ) {
+	if ( ! is_array( $graph ) ) {
+		return $graph;
+	}
+
+	$home       = trailingslashit( home_url( '/' ) );
+	$person     = sa_child_schema_person();
+	$website_id = $home . '#website';
+	$path       = sa_child_request_path();
+	$page_url   = '' === $path ? $home : $home . $path . '/';
+	$title      = sa_child_document_title( '' );
+	$project    = sa_child_current_project();
+	$has_page   = false;
+	$out        = array();
+
+	foreach ( $graph as $node ) {
+		$types = (array) ( $node['@type'] ?? array() );
+		if ( array_intersect( $types, array( 'Organization', 'LocalBusiness', 'Service', 'Person' ) ) ) {
+			continue; // Replaced by our own Person node below.
+		}
+		if ( in_array( 'WebSite', $types, true ) ) {
+			$node['name']      = 'Studio Avelin';
+			$node['publisher'] = array( '@id' => $person['@id'] );
+			unset( $node['potentialAction'] ); // No site search.
+			$website_id = $node['@id'] ?? $website_id;
+		}
+		if ( in_array( 'WebPage', $types, true ) ) {
+			$has_page = true;
+			if ( $title ) {
+				$node['name'] = $title;
+			}
+		}
+		$out[] = $node;
+	}
+
+	if ( ! $has_page && in_array( $path, sa_child_direct_routes(), true ) ) {
+		$out[] = array(
+			'@type'      => 'WebPage',
+			'@id'        => $page_url,
+			'url'        => $page_url,
+			'name'       => $title,
+			'isPartOf'   => array( '@id' => $website_id ),
+			'inLanguage' => 'de',
+		);
+	}
+
+	$out[] = $person;
+
+	if ( $project ) {
+		$work = array(
+			'@type'       => 'CreativeWork',
+			'@id'         => $page_url . '#work',
+			'name'        => $project['name'],
+			'alternateName' => $project['full'],
+			'description' => $project['text'],
+			'url'         => $page_url,
+			'author'      => array( '@id' => $person['@id'] ),
+			'creator'     => array( '@id' => $person['@id'] ),
+			'inLanguage'  => 'de',
+		);
+		if ( ! empty( $project['live'] ) ) {
+			$work['sameAs'] = $project['live'];
+		}
+		if ( ! empty( $project['image'] ) ) {
+			$work['image'] = $project['image'];
+		}
+		$out[] = $work;
+	}
+
+	return $out;
+}
+add_filter( 'wpseo_schema_graph', 'sa_child_schema_graph', 20 );
+
+/* ---------------------------------------------------------------------------
+ * XML sitemap (Yoast): only the real portfolio pages.
+ * ------------------------------------------------------------------------ */
+
+/** Leftover WordPress pages that must not appear in the sitemap. */
+function sa_child_sitemap_exclude_ids( $ids ) {
+	foreach ( array( 'home', 'journal', 'about', 'experiments' ) as $slug ) {
+		$page = get_page_by_path( $slug );
+		if ( $page ) {
+			$ids[] = (int) $page->ID;
+		}
+	}
+	return array_unique( array_map( 'intval', (array) $ids ) );
+}
+add_filter( 'wpseo_exclude_from_sitemap_by_post_ids', 'sa_child_sitemap_exclude_ids' );
+
+/** Posts moved to michaelfiebus.de; no post sitemap here. */
+function sa_child_sitemap_exclude_post_type( $excluded, $post_type ) {
+	return 'post' === $post_type ? true : $excluded;
+}
+add_filter( 'wpseo_sitemap_exclude_post_type', 'sa_child_sitemap_exclude_post_type', 10, 2 );
+
+/** No author archives on a one-person portfolio. */
+add_filter( 'wpseo_sitemap_exclude_author', '__return_empty_array' );
+
+/** Add the routes the theme renders itself (About and the project pages). */
+function sa_child_sitemap_extra_pages( $content ) {
+	$home  = trailingslashit( home_url( '/' ) );
+	$paths = array( 'about-me' => 'page-about-me.php' );
+	foreach ( sa_child_projects() as $group ) {
+		foreach ( $group as $project ) {
+			$slug = trim( str_replace( $home, '', $project['url'] ), '/' );
+			$paths[ $slug ] = 'page-' . str_replace( '/', '-', $slug ) . '.php';
+		}
+	}
+	foreach ( $paths as $path => $template ) {
+		$file     = get_stylesheet_directory() . '/' . $template;
+		$lastmod  = file_exists( $file ) ? gmdate( 'c', filemtime( $file ) ) : '';
+		$content .= "\t<url>\n\t\t<loc>" . esc_url( $home . $path . '/' ) . "</loc>\n";
+		if ( $lastmod ) {
+			$content .= "\t\t<lastmod>" . esc_html( $lastmod ) . "</lastmod>\n";
+		}
+		$content .= "\t</url>\n";
+	}
+	return $content;
+}
+add_filter( 'wpseo_sitemap_page_content', 'sa_child_sitemap_extra_pages' );

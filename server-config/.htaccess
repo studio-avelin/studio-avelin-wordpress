@@ -33,11 +33,11 @@ RewriteRule ^en/?$ / [R=301,L]
 RewriteRule ^en/(.*)$ /$1 [R=301,L]
 </IfModule>
 
-# Never indexed: the static pages /currfs/ and /inandout/ with every file
+# Never indexed: the static pages /currfs/, /inandout/ and /experiments/matrix/ with every file
 # below them (images, scripts). Other static folders carry their own
 # X-Robots-Tag in a .htaccess inside the folder.
 <IfModule mod_headers.c>
-<If "%{REQUEST_URI} =~ m#^/(currfs|inandout)(/|$)#">
+<If "%{REQUEST_URI} =~ m#^/(currfs|inandout|experiments/matrix)(/|$)#">
 Header always set X-Robots-Tag "noindex, nofollow, noimageindex"
 </If>
 </IfModule>
