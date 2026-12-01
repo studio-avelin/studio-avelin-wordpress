@@ -5,6 +5,8 @@
  *                        projects, experiments and the Journal.
  *   2. Easter egg        ↑ ↑ ↓ ↓ ← → ← → B A, or typing "matrix".
  *   3. Flipbook cards    project screenshots cycle while hovered.
+ *   4. Hero poster       when home.js picks "poster" for the homepage hero,
+ *                        drifting outline type DESIGN. CODE. CREATE.
  *
  * Page transitions (View Transitions API) are CSS only, see sa-play.css.
  * Everything is optional: without JS the site works as before, and with
@@ -323,8 +325,79 @@
     });
   }
 
+  /* ----------------------------------------------------- 4. Hero poster --- */
+  function initHeroPoster() {
+    if (document.documentElement.getAttribute("data-sa-hero") !== "poster") return;
+    var canvas = document.getElementById("sa-hero-canvas");
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext("2d");
+    var wrap = canvas.parentNode;
+    var hero = canvas.closest(".sa-hero") || wrap;
+    var words = ["DESIGN.", "CODE.", "CREATE."];
+    var w = 0, h = 0, t = Math.random() * 100, last = 0, raf = null, running = false, visible = true;
+
+    function resize() {
+      var r = wrap.getBoundingClientRect();
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = Math.max(1, r.width); h = Math.max(1, r.height);
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      canvas.style.width = w + "px"; canvas.style.height = h + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      var size = Math.max(64, Math.min(w, h) * 0.24);
+      ctx.font = "300 " + size + "px Poppins, sans-serif";
+      ctx.textAlign = "left";
+      ctx.lineWidth = 1;
+      var tt = t * 0.08;
+      words.forEach(function (word, i) {
+        var y = h * 0.28 + i * size * 1.05;
+        var x = w * 0.42 + Math.sin(tt + i * 1.7) * w * 0.06;
+        ctx.strokeStyle = "rgba(" + INK + ", 0.10)";
+        ctx.strokeText(word, x, y);
+      });
+      var bx = w * 0.42 + Math.sin(tt * 1.3) * w * 0.1;
+      var by = h * 0.28 + ((Math.sin(tt * 0.7) + 1) / 2) * size * 2.1 + size * 0.18;
+      ctx.fillStyle = "rgba(" + LIME + ", 0.85)";
+      ctx.fillRect(bx, by, size * 0.9, Math.max(3, size * 0.05));
+    }
+
+    function frame(now) {
+      if (!running) return;
+      if (!last || now - last >= 30) {
+        t += last ? Math.min(0.05, (now - last) / 1000) : 0.016;
+        last = now;
+        draw();
+      }
+      raf = window.requestAnimationFrame(frame);
+    }
+    function start() { if (running || reduceMotion || !visible || document.hidden) return; running = true; last = 0; raf = window.requestAnimationFrame(frame); }
+    function stop() { running = false; if (raf) window.cancelAnimationFrame(raf); raf = null; }
+
+    resize();
+    draw(); /* still frame first, and the only one with reduced motion */
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+    start();
+
+    var timer = null;
+    window.addEventListener("resize", function () {
+      if (timer) window.clearTimeout(timer);
+      timer = window.setTimeout(function () { resize(); draw(); }, 160);
+    }, { passive: true });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else start(); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        if (visible) start(); else stop();
+      }).observe(hero);
+    }
+  }
+
   function boot() {
     initFlipbooks();
+    initHeroPoster();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

@@ -776,7 +776,14 @@
     initNavIndicator();
     initNav();
     initAnchors();
-    initHeroField();
+    /* The hero alternates at random: the wave field (here) or the
+       "DESIGN. CODE. CREATE." poster (drawn by sa-play.js). */
+    var heroCanvas = document.getElementById("sa-hero-canvas");
+    if (heroCanvas) {
+      var heroMode = Math.random() < 0.5 ? "waves" : "poster";
+      document.documentElement.setAttribute("data-sa-hero", heroMode);
+      if (heroMode === "waves") initHeroField();
+    }
   }
 
   if (document.readyState === "loading") {
