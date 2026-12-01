@@ -1,7 +1,8 @@
 <?php
 /**
  * Shared closing band for every page.
- * Args: title, text, id (optional anchor). The lime button and the arrow links
+ * Args: title, text, id (optional anchor), journal (bool, default true: adds
+ * the "Zum Journal" link). The lime button and the arrow links
  * point to the main pages the visitor is not on. No contact or enquiry step:
  * the site is a non-commercial showcase.
  */
@@ -32,7 +33,9 @@ $sa_urls = array();
 foreach ( $sa_links as $slug => $label ) {
 	$sa_urls[ $sa_home . $slug . '/' ] = $label;
 }
-$sa_urls[ sa_child_journal_url() ] = 'Zum Journal';
+if ( ! isset( $args['journal'] ) || $args['journal'] ) {
+	$sa_urls[ sa_child_journal_url() ] = 'Zum Journal';
+}
 ?>
 <section class="sa-section sa-section--dark sa-ctaband sa-reveal"<?php echo $sa_id ? ' id="' . esc_attr( $sa_id ) . '"' : ''; ?>>
 	<div class="sa-shell">

@@ -26,6 +26,7 @@ foreach ( sa_child_projects() as $sa_group ) {
 }
 
 $sa_journal = sa_child_journal_entries( 3 );
+$sa_show_journal = sa_child_show_journal_teaser( $sa_journal );
 
 ?>
 <!DOCTYPE html>
@@ -135,6 +136,7 @@ $sa_journal = sa_child_journal_entries( 3 );
 	</section>
 
 	<!-- ============================ JOURNAL ============================ -->
+	<?php if ( $sa_show_journal ) : ?>
 	<section class="sa-section sa-section--tint" id="journal" aria-labelledby="sa-journal-title">
 		<div class="sa-shell">
 			<span class="sa-sec-kicker sa-reveal">Journal</span>
@@ -171,9 +173,10 @@ $sa_journal = sa_child_journal_entries( 3 );
 			</div>
 		</div>
 	</section>
+	<?php endif; ?>
 
 	<!-- ============================ WEITER ============================ -->
-	<?php get_template_part( 'parts/sa-ctaband', null, array( 'title' => 'Mehr sehen?', 'text' => 'Alle Arbeiten an einem Ort – oder ein paar Sätze dazu, wer dahintersteht.' ) ); ?>
+	<?php get_template_part( 'parts/sa-ctaband', null, array( 'title' => 'Mehr sehen?', 'text' => 'Alle Arbeiten an einem Ort – oder ein paar Sätze dazu, wer dahintersteht.', 'journal' => false ) ); ?>
 
 </main>
 

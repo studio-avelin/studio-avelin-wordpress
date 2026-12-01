@@ -515,6 +515,32 @@ function sa_child_render_404() {
 	exit;
 }
 
+/**
+ * Journal teaser on the homepage.
+ * null  = automatic: shown once michaelfiebus.de has at least 3 entries.
+ * true  = always shown, false = never shown.
+ */
+if ( ! defined( 'SA_SHOW_JOURNAL_TEASER' ) ) {
+	define( 'SA_SHOW_JOURNAL_TEASER', null );
+}
+
+/** Minimum number of Journal entries before the automatic teaser appears. */
+if ( ! defined( 'SA_JOURNAL_TEASER_MIN' ) ) {
+	define( 'SA_JOURNAL_TEASER_MIN', 3 );
+}
+
+/**
+ * Whether the homepage shows the Journal teaser.
+ *
+ * @param array $entries Entries from sa_child_journal_entries().
+ */
+function sa_child_show_journal_teaser( $entries ) {
+	if ( is_bool( SA_SHOW_JOURNAL_TEASER ) ) {
+		return SA_SHOW_JOURNAL_TEASER;
+	}
+	return count( $entries ) >= (int) SA_JOURNAL_TEASER_MIN;
+}
+
 /** The Journal lives on its own domain since 2026-11-13. */
 function sa_child_journal_url() {
 	return 'https://michaelfiebus.de/';

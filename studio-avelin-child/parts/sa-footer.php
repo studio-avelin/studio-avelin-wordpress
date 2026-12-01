@@ -91,12 +91,6 @@ $sa_home_url = trailingslashit( home_url( '/' ) );
 			<div class="sa-footer-bottom-center">
 				Apps &amp; Web &middot; Deutschland
 			</div>
-
-			<div class="sa-footer-bottom-right">
-				<a href="mailto:hello@studio-avelin.com" class="sa-footer-email-link">
-					hello@studio-avelin.com
-				</a>
-			</div>
 		</div>
 
 	</div>
