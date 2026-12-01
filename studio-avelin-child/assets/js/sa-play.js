@@ -347,19 +347,27 @@
 
     function draw() {
       ctx.clearRect(0, 0, w, h);
-      var size = Math.max(64, Math.min(w, h) * 0.24);
+      /* Fit the longest word into the right half, so nothing is cut off. */
+      var left = w * (w < 900 ? 0.08 : 0.5);
+      var room = w - left - w * 0.04;
+      ctx.font = "300 100px Poppins, sans-serif";
+      var widest = Math.max.apply(null, words.map(function (wd) { return ctx.measureText(wd).width; }));
+      var size = Math.min(h * 0.24, (room / widest) * 100 * 0.94);
       ctx.font = "300 " + size + "px Poppins, sans-serif";
       ctx.textAlign = "left";
-      ctx.lineWidth = 1;
+      ctx.lineWidth = 1.5;
       var tt = t * 0.08;
+      var drift = room * 0.04;
       words.forEach(function (word, i) {
-        var y = h * 0.28 + i * size * 1.05;
-        var x = w * 0.42 + Math.sin(tt + i * 1.7) * w * 0.06;
-        ctx.strokeStyle = "rgba(" + INK + ", 0.10)";
+        var y = h * 0.26 + (i + 0.8) * size * 1.02;
+        var x = left + drift + Math.sin(tt + i * 1.7) * drift;
+        ctx.strokeStyle = "rgba(" + INK + ", 0.24)";
         ctx.strokeText(word, x, y);
       });
-      var bx = w * 0.42 + Math.sin(tt * 1.3) * w * 0.1;
-      var by = h * 0.28 + ((Math.sin(tt * 0.7) + 1) / 2) * size * 2.1 + size * 0.18;
+      /* The lime bar stays inside the poster area, under one of the words. */
+      var row = (Math.sin(tt * 0.7) + 1) / 2 * 2;
+      var bx = left + drift + (Math.sin(tt * 1.3) + 1) / 2 * (room * 0.35);
+      var by = h * 0.26 + (row + 0.8) * size * 1.02 + size * 0.14;
       ctx.fillStyle = "rgba(" + LIME + ", 0.85)";
       ctx.fillRect(bx, by, size * 0.9, Math.max(3, size * 0.05));
     }
