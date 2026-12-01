@@ -207,31 +207,5 @@ html.sa-cmdk-open { overflow: hidden; }
 .sa-egg__close:hover,
 .sa-egg__close:focus-visible { border-color: #C7F000; color: #F2F2F2; }
 
-/* ------------------------------------------------ Hero experiment --- */
-.sa-hero__exp {
-  position: absolute;
-  right: var(--sa-pad, 1.5rem);
-  bottom: 1.5rem;
-  z-index: 2;
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.55rem;
-  font-family: var(--sa-font-display, "Poppins", sans-serif);
-  font-size: 0.8rem;
-  color: #A3A6AB;
-  text-decoration: none;
-}
-.sa-hero__exp[hidden] { display: none; }
-.sa-hero__exp-k { letter-spacing: 0.1em; text-transform: uppercase; }
-.sa-hero__exp-t { color: #EDEDED; }
-.sa-hero__exp:hover .sa-hero__exp-t,
-.sa-hero__exp:focus-visible .sa-hero__exp-t {
-  text-decoration: underline;
-  text-decoration-color: #C7F000;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.3em;
-}
-@media (max-width: 640px) { .sa-hero__exp { bottom: 1rem; font-size: 0.72rem; } }
-
 /* ------------------------------------------------------- Flipbook --- */
 .sa-feat__visual.is-flipping img { transition: none; }

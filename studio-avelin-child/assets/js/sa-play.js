@@ -4,8 +4,7 @@
  *   1. ⌘K palette        Cmd/Ctrl+K or "/" opens a quick search over pages,
  *                        projects, experiments and the Journal.
  *   2. Easter egg        ↑ ↑ ↓ ↓ ← → ← → B A, or typing "matrix".
- *   3. Hero experiment   the homepage hero draws one of the experiments.
- *   4. Flipbook cards    project screenshots cycle while hovered.
+ *   3. Flipbook cards    project screenshots cycle while hovered.
  *
  * Page transitions (View Transitions API) are CSS only, see sa-play.css.
  * Everything is optional: without JS the site works as before, and with
@@ -284,178 +283,7 @@
     });
   })();
 
-  /* ------------------------------------------------ 3. Hero experiment --- */
-  function initHeroExperiment() {
-    var canvas = document.getElementById("sa-hero-canvas");
-    if (!canvas || !canvas.getContext || !document.body.classList.contains("sa-home")) return;
-    var ctx = canvas.getContext("2d");
-    var wrap = canvas.parentNode;
-    var hero = canvas.closest(".sa-hero") || wrap;
-    var modes = ["matrix", "signal", "poster"];
-    var mode = modes[Math.floor(Math.random() * modes.length)];
-    var w = 0, h = 0, dpr = 1, t = 0, last = 0, raf = null, running = false, visible = true;
-    var state = {};
-
-    var caption = document.querySelector("[data-sa-hero-exp]");
-    var exp = DATA.experiments && DATA.experiments[mode];
-    if (caption && exp) {
-      caption.href = exp.url;
-      var title = caption.querySelector("[data-sa-hero-exp-title]");
-      if (title) title.textContent = exp.title;
-      caption.hidden = false;
-    }
-
-    function resize() {
-      var r = wrap.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = Math.max(1, r.width); h = Math.max(1, r.height);
-      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-      canvas.style.width = w + "px"; canvas.style.height = h + "px";
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      seed();
-    }
-
-    function seed() {
-      if (mode === "matrix") {
-        var cw = 22, chh = 26;
-        state.cols = Math.ceil(w / cw); state.rows = Math.ceil(h / chh); state.cw = cw; state.ch = chh;
-        state.cells = [];
-        for (var i = 0; i < state.cols * state.rows; i++) {
-          state.cells.push({ c: pick(), a: Math.random() * 0.18, lime: Math.random() < 0.015, next: Math.random() * 4 });
-        }
-      } else if (mode === "signal") {
-        state.step = 44;
-        state.sig = [];
-        for (var s = 0; s < 14; s++) state.sig.push(newSignal());
-      } else {
-        state.words = ["DESIGN.", "CODE.", "CREATE."];
-        state.off = Math.random() * 1000;
-      }
-    }
-
-    var CHARS = "AVELIN/01{}<>=+*DESIGNCODE";
-    function pick() { return CHARS.charAt(Math.floor(Math.random() * CHARS.length)); }
-
-    function newSignal() {
-      var horizontal = Math.random() < 0.5;
-      var step = state.step || 44;
-      return {
-        h: horizontal,
-        line: Math.floor(Math.random() * ((horizontal ? h : w) / step)) * step,
-        pos: Math.random() * (horizontal ? w : h),
-        v: (Math.random() < 0.5 ? -1 : 1) * (30 + Math.random() * 70),
-        len: 40 + Math.random() * 90
-      };
-    }
-
-    function drawMatrix(dt) {
-      ctx.clearRect(0, 0, w, h);
-      ctx.font = "400 15px ui-monospace, Menlo, monospace";
-      ctx.textAlign = "center";
-      for (var r = 0; r < state.rows; r++) {
-        for (var c = 0; c < state.cols; c++) {
-          var cell = state.cells[r * state.cols + c];
-          cell.next -= dt;
-          if (cell.next <= 0) {
-            cell.c = pick();
-            cell.a = Math.random() * 0.2;
-            cell.lime = Math.random() < 0.012;
-            cell.next = 1.5 + Math.random() * 5;
-          }
-          ctx.fillStyle = cell.lime ? "rgba(" + LIME + ", 0.75)" : "rgba(" + INK + ", " + cell.a.toFixed(3) + ")";
-          ctx.fillText(cell.c, c * state.cw + state.cw / 2, r * state.ch + state.ch * 0.8);
-        }
-      }
-    }
-
-    function drawSignal(dt) {
-      ctx.clearRect(0, 0, w, h);
-      var step = state.step;
-      ctx.strokeStyle = "rgba(" + INK + ", 0.05)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      for (var x = 0; x <= w; x += step) { ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, h); }
-      for (var y = 0; y <= h; y += step) { ctx.moveTo(0, y + 0.5); ctx.lineTo(w, y + 0.5); }
-      ctx.stroke();
-      state.sig.forEach(function (s, i) {
-        s.pos += s.v * dt;
-        var max = s.h ? w : h;
-        if (s.pos < -s.len || s.pos > max + s.len) state.sig[i] = newSignal();
-        var dir = s.v > 0 ? -1 : 1;
-        var g = s.h
-          ? ctx.createLinearGradient(s.pos, 0, s.pos + dir * s.len, 0)
-          : ctx.createLinearGradient(0, s.pos, 0, s.pos + dir * s.len);
-        g.addColorStop(0, "rgba(" + LIME + ", 0.9)");
-        g.addColorStop(1, "rgba(" + LIME + ", 0)");
-        ctx.strokeStyle = g;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        if (s.h) { ctx.moveTo(s.pos, s.line + 0.5); ctx.lineTo(s.pos + dir * s.len, s.line + 0.5); }
-        else { ctx.moveTo(s.line + 0.5, s.pos); ctx.lineTo(s.line + 0.5, s.pos + dir * s.len); }
-        ctx.stroke();
-        ctx.fillStyle = "rgb(" + LIME + ")";
-        ctx.beginPath();
-        if (s.h) ctx.arc(s.pos, s.line + 0.5, 2.2, 0, Math.PI * 2);
-        else ctx.arc(s.line + 0.5, s.pos, 2.2, 0, Math.PI * 2);
-        ctx.fill();
-      });
-    }
-
-    function drawPoster() {
-      ctx.clearRect(0, 0, w, h);
-      var size = Math.max(64, Math.min(w, h) * 0.24);
-      ctx.font = "300 " + size + "px Poppins, sans-serif";
-      ctx.textAlign = "left";
-      var tt = (t + state.off) * 0.08;
-      state.words.forEach(function (word, i) {
-        var y = h * 0.28 + i * size * 1.05;
-        var x = w * 0.42 + Math.sin(tt + i * 1.7) * w * 0.06;
-        ctx.strokeStyle = "rgba(" + INK + ", 0.10)";
-        ctx.lineWidth = 1;
-        ctx.strokeText(word, x, y);
-      });
-      var bx = w * 0.42 + Math.sin(tt * 1.3) * w * 0.1;
-      var by = h * 0.28 + ((Math.sin(tt * 0.7) + 1) / 2) * size * 2.1 + size * 0.18;
-      ctx.fillStyle = "rgba(" + LIME + ", 0.85)";
-      ctx.fillRect(bx, by, size * 0.9, Math.max(3, size * 0.05));
-    }
-
-    function render(dt) {
-      if (mode === "matrix") drawMatrix(dt);
-      else if (mode === "signal") drawSignal(dt);
-      else drawPoster();
-    }
-
-    function frame(now) {
-      if (!running) return;
-      var dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
-      if (now - last >= 30 || !last) { /* ~30 fps is plenty for a background */
-        last = now; t += dt; render(dt);
-      }
-      raf = window.requestAnimationFrame(frame);
-    }
-    function start() { if (running || reduceMotion || !visible || document.hidden) return; running = true; last = 0; raf = window.requestAnimationFrame(frame); }
-    function stop() { running = false; if (raf) window.cancelAnimationFrame(raf); raf = null; }
-
-    resize();
-    t = 3; render(0.5); /* a still frame first (and the only one with reduced motion) */
-    start();
-
-    var timer = null;
-    window.addEventListener("resize", function () {
-      if (timer) window.clearTimeout(timer);
-      timer = window.setTimeout(function () { resize(); render(0.016); }, 160);
-    }, { passive: true });
-    document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else start(); });
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) {
-        visible = entries[0].isIntersecting;
-        if (visible) start(); else stop();
-      }).observe(hero);
-    }
-  }
-
-  /* ---------------------------------------------------- 4. Flipbook --- */
+  /* ---------------------------------------------------- 3. Flipbook --- */
   function initFlipbooks() {
     if (reduceMotion) return;
     var cards = document.querySelectorAll("[data-sa-frames]");
@@ -496,7 +324,6 @@
   }
 
   function boot() {
-    initHeroExperiment();
     initFlipbooks();
   }
 

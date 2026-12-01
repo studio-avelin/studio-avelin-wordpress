@@ -706,8 +706,15 @@
     function render(dt) {
       ctx.clearRect(0, 0, width, height);
       updateInteraction(dt, time);
-      /* plain black hero: only the lime mouse line is drawn
-         (the wave field, traces, particles and nodes are switched off) */
+      /* wave field as of 2026-11-11 (bands, traces, particles, nodes) plus
+         the lime line that follows the mouse */
+      drawStructure();
+      drawBands(time);
+      drawTraces(time, dt);
+      if (!small) {
+        drawParticles(time, dt);
+        drawNodes(time);
+      }
       drawPointerWave(time);
     }
 
@@ -769,7 +776,7 @@
     initNavIndicator();
     initNav();
     initAnchors();
-    /* hero animation removed (2026-11-13): plain charcoal hero */
+    initHeroField();
   }
 
   if (document.readyState === "loading") {

@@ -52,11 +52,6 @@ $sa_show_journal = sa_child_show_journal_teaser( $sa_journal );
 		<div class="sa-hero__canvas-wrap" aria-hidden="true">
 			<canvas class="sa-hero__canvas" id="sa-hero-canvas"></canvas>
 		</div>
-		<a class="sa-hero__exp" href="<?php echo esc_url( $sa_home . 'experiments/' ); ?>" data-sa-hero-exp hidden>
-			<span class="sa-hero__exp-k">Im Hintergrund</span>
-			<span class="sa-hero__exp-t" data-sa-hero-exp-title>Experiment</span>
-			<span aria-hidden="true">&rarr;</span>
-		</a>
 		<span class="sa-hero__glow sa-hero__glow--a" aria-hidden="true"></span>
 		<span class="sa-hero__glow sa-hero__glow--b" aria-hidden="true"></span>
 

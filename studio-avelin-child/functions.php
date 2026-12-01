@@ -404,7 +404,7 @@ function sa_child_enqueue_assets() {
 add_action( 'wp_enqueue_scripts', 'sa_child_enqueue_assets' );
 
 /**
- * Playful layer: view transitions, ⌘K palette, easter egg, hero experiment,
+ * Playful layer: view transitions, ⌘K palette, easter egg,
  * flipbook cards. Everything degrades to the plain page without JS and
  * respects prefers-reduced-motion. No external requests.
  */
@@ -417,7 +417,7 @@ function sa_child_enqueue_play() {
 }
 add_action( 'wp_enqueue_scripts', 'sa_child_enqueue_play', 20 );
 
-/** Data for the ⌘K palette and the hero experiment. */
+/** Data for the ⌘K palette and the easter egg. */
 function sa_child_play_data() {
 	$home  = trailingslashit( home_url( '/' ) );
 	$items = array(
