@@ -47,7 +47,6 @@ function sa_child_document_title( $title ) {
 		'work/stau'                        => 'StAU – Studio Avelin',
 		'work/hawaiimassage'               => 'Hawaiimassage zu Hause – Studio Avelin',
 		'work/baeckerei-curfs'             => 'Bäckerei Curfs – Studio Avelin',
-		'work/monroe-toyparty-landingpage' => 'Portfolio Page – Studio Avelin',
 	);
 
 	if ( is_front_page() ) {
@@ -100,7 +99,6 @@ function sa_child_route_canonical_link() {
 		'work/stau',
 		'work/hawaiimassage',
 		'work/baeckerei-curfs',
-		'work/monroe-toyparty-landingpage',
 		'datenschutzerklaerung',
 		'impressum',
 	);
@@ -118,7 +116,7 @@ function sa_child_route_wpseo_canonical( $canonical ) {
 	$request_path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
 	$request_path = 'about' === $request_path ? 'about-me' : $request_path;
 	$request_path = 'datenschutz' === $request_path ? 'datenschutzerklaerung' : $request_path;
-	$direct_routes = array( 'services', 'contact', 'about-me', 'work', 'work/stan', 'work/stat', 'work/stau', 'work/hawaiimassage', 'work/baeckerei-curfs', 'work/monroe-toyparty-landingpage', 'datenschutzerklaerung', 'impressum' );
+	$direct_routes = array( 'services', 'contact', 'about-me', 'work', 'work/stan', 'work/stat', 'work/stau', 'work/hawaiimassage', 'work/baeckerei-curfs', 'datenschutzerklaerung', 'impressum' );
 
 	return in_array( $request_path, $direct_routes, true ) ? false : $canonical;
 }
@@ -132,13 +130,9 @@ if ( ! defined( 'SA_SITE_NOINDEX' ) ) {
 	define( 'SA_SITE_NOINDEX', true );
 }
 
-/** Client request: nothing about Maaike may show up in search engines. */
+/** Whether the current request must not be indexed. */
 function sa_child_is_noindex_route() {
-	if ( SA_SITE_NOINDEX ) {
-		return true;
-	}
-	$request_path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
-	return in_array( $request_path, array( 'work/monroe-toyparty-landingpage', 'work/maaike-fiebus' ), true );
+	return (bool) SA_SITE_NOINDEX;
 }
 
 function sa_child_noindex_header() {
@@ -459,10 +453,6 @@ add_action( 'template_redirect', function() {
 		return;
 	}
 	$request_uri = trim( parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH ), '/' );
-	if ( 'work/maaike-fiebus' === $request_uri ) {
-		wp_safe_redirect( home_url( '/work/monroe-toyparty-landingpage/' ), 301 );
-		exit;
-	}
 	if ( 'work/doula-anja' === $request_uri ) {
 		wp_safe_redirect( home_url( '/work/' ), 301 );
 		exit;
@@ -518,10 +508,16 @@ add_action( 'template_redirect', function() {
 	if ( 0 === strpos( $request_uri, 'work/' ) ) {
 		$sub  = trim( str_replace( 'work/', '', $request_uri ), '/' );
 		$file = get_stylesheet_directory() . '/page-work-' . sanitize_file_name( $sub ) . '.php';
-		if ( ! file_exists( $file ) ) {
-			// Unknown or retired project slug (e.g. the removed "doula-anja"):
-			// send it to the projects index instead of showing a soft 404.
-			wp_safe_redirect( home_url( '/work/' ), 301 );
+		// Archive state: only these project notes are served. Older templates may
+		// still sit on the server (deploys never delete), so file_exists alone
+		// is not enough. Everything else is a real 404.
+		$allowed = array( 'stan', 'stat', 'stau', 'hawaiimassage', 'baeckerei-curfs' );
+		if ( ! in_array( $sub, $allowed, true ) || ! file_exists( $file ) ) {
+			global $wp_query;
+			$wp_query->set_404();
+			status_header( 404 );
+			nocache_headers();
+			include get_stylesheet_directory() . '/404.php';
 			exit;
 		}
 		status_header( 200 );
