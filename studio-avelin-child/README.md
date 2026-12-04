@@ -45,7 +45,8 @@ never appears.
     theme.json                Brand palette / typography for the block editor
     parts/sa-header.php       Flat header: A/ wordmark, nav (Arbeiten, Über mich)
     parts/sa-footer.php       Editorial footer
-    parts/sa-ctaband.php      Closing band (links to Arbeiten / Über mich, no contact)
+    assets/css/sa-index.css   Werkstatt-Index: catalogue list, "Gerade" cells
+    assets/js/sa-index.js     Filters for the index on /work/
     parts/sa-project-note.php Shared project-note renderer for /work/<slug>/
     assets/css/               sa-base.css (chrome), home.css (homepage), pages.css (inner pages)
     assets/js/home.js         Reveals, sticky header, sliding nav indicator, mobile nav, hero drift

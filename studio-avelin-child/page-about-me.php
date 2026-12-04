@@ -116,8 +116,6 @@ $sa_facts = array(
 		</section>
 
 	</div>
-
-	<?php get_template_part( 'parts/sa-ctaband', null, array( 'title' => 'Mehr sehen?', 'text' => 'Web-Projekte und Apps, die ich gestaltet und selbst gebaut habe.' ) ); ?>
 </main>
 
 <?php get_template_part( 'parts/sa-footer' ); ?>

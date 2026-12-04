@@ -295,7 +295,7 @@
       var img = visual.querySelector("img");
       if (!img || !frames || frames.length < 2) return;
       var original = img.getAttribute("src");
-      var item = visual.closest(".sa-feat__item") || visual;
+      var item = visual.closest(".sa-feat__item, .sa-idx__row") || visual;
       var timer = null, i = 0, loaded = false;
       function preload() {
         if (loaded) return;

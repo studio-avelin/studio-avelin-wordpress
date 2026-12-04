@@ -414,6 +414,9 @@ function sa_child_enqueue_play() {
 	wp_enqueue_style( 'sa-play', $uri . '/assets/css/sa-play.css', array( 'sa-pages' ), (string) filemtime( $dir . '/assets/css/sa-play.css' ) );
 	wp_enqueue_script( 'sa-play', $uri . '/assets/js/sa-play.js', array(), (string) filemtime( $dir . '/assets/js/sa-play.js' ), true );
 	wp_add_inline_script( 'sa-play', 'window.SA_PLAY = ' . wp_json_encode( sa_child_play_data() ) . ';', 'before' );
+	// Werkstatt-Index: catalogue list, "Gerade" cells, filters on /work/.
+	wp_enqueue_style( 'sa-index', $uri . '/assets/css/sa-index.css', array( 'sa-play' ), (string) filemtime( $dir . '/assets/css/sa-index.css' ) );
+	wp_enqueue_script( 'sa-index', $uri . '/assets/js/sa-index.js', array(), (string) filemtime( $dir . '/assets/js/sa-index.js' ), true );
 }
 add_action( 'wp_enqueue_scripts', 'sa_child_enqueue_play', 20 );
 
@@ -863,6 +866,172 @@ function sa_child_project_block( $p, $cta ) {
 			<?php endif; ?>
 		</div>
 	</<?php echo $sa_tag; ?>>
+	<?php
+}
+
+/* ---------------------------------------------------------------------------
+ * Index: everything I make in one list (homepage and /work/).
+ * ------------------------------------------------------------------------ */
+
+/**
+ * One row per piece of work: apps, web and experiments, built from
+ * sa_child_projects() and sa_child_experiments(). Nothing here is new content;
+ * "note" is the short description already used on the Werkstatt page.
+ *
+ * @return array<int, array<string, mixed>>
+ */
+function sa_child_index_items() {
+	$home   = trailingslashit( home_url( '/' ) );
+	$notes  = array(
+		'STAN'                   => 'Notiz-App',
+		'Travel Planner'         => 'Reisen planen, mit der Familie teilen',
+		'Training'               => 'Trainingstagebuch',
+		'Books'                  => 'Meine Bibliothek',
+		'Hawaiimassage zu Hause' => 'Website für mobile Wellnessmassagen',
+	);
+	$kinds  = array(
+		'apps' => array( 'App', 'apps' ),
+		'wip'  => array( 'App', 'apps' ),
+		'web'  => array( 'Web', 'web' ),
+	);
+	$items  = array();
+	foreach ( array( 'apps', 'web', 'wip' ) as $group ) {
+		foreach ( sa_child_projects()[ $group ] ?? array() as $p ) {
+			$items[] = array(
+				'name'   => $p['name'],
+				'kind'   => $kinds[ $group ][0],
+				'filter' => $kinds[ $group ][1],
+				'status' => $p['status'],
+				'note'   => $notes[ $p['name'] ] ?? $p['full'],
+				'url'    => $p['url'],
+				'image'  => $p['image'],
+				'frames' => $p['frames'] ?? array(),
+			);
+		}
+	}
+	foreach ( sa_child_experiments() as $slug => $e ) {
+		$items[] = array(
+			'name'   => $e['title'],
+			'kind'   => 'Experiment',
+			'filter' => 'experiments',
+			'status' => 'Im Browser',
+			'note'   => str_replace( ' ', ' · ', $e['meta'] ),
+			'url'    => $home . 'experiments/' . $slug . '/',
+			'image'  => '',
+			'frames' => array(),
+		);
+	}
+	return $items;
+}
+
+/**
+ * Render the index list.
+ *
+ * @param array $items   Rows from sa_child_index_items().
+ * @param bool  $filters Show the filter bar (Alle · Apps · Web · Experimente).
+ */
+function sa_child_index( $items, $filters = false ) {
+	$uri    = get_stylesheet_directory_uri();
+	$counts = array_count_values( wp_list_pluck( $items, 'filter' ) );
+	?>
+	<div class="sa-idx" data-sa-index>
+		<?php if ( $filters ) : ?>
+			<div class="sa-idx__filters" role="group" aria-label="Arbeiten filtern" hidden>
+				<button type="button" class="sa-idx__filter is-active" data-filter="all" aria-pressed="true">Alle <sup><?php echo count( $items ); ?></sup></button>
+				<?php foreach ( array( 'apps' => 'Apps', 'web' => 'Web', 'experiments' => 'Experimente' ) as $key => $label ) : ?>
+					<?php if ( ! empty( $counts[ $key ] ) ) : ?>
+						<button type="button" class="sa-idx__filter" data-filter="<?php echo esc_attr( $key ); ?>" aria-pressed="false"><?php echo esc_html( $label ); ?> <sup><?php echo (int) $counts[ $key ]; ?></sup></button>
+					<?php endif; ?>
+				<?php endforeach; ?>
+			</div>
+		<?php endif; ?>
+		<div class="sa-idx__head" aria-hidden="true">
+			<span>Nr.</span><span>Arbeit</span><span>Art</span><span>Status</span>
+		</div>
+		<ol class="sa-idx__list">
+			<?php foreach ( $items as $i => $row ) : ?>
+				<?php
+				$tag    = $row['url'] ? 'a' : 'div';
+				$slug   = $row['url'] ? sanitize_title( basename( untrailingslashit( (string) wp_parse_url( $row['url'], PHP_URL_PATH ) ) ) ) : '';
+				$frames = array();
+				foreach ( $row['frames'] as $f ) {
+					$frames[] = $uri . '/assets/img/work/' . $slug . '/' . $f . '.jpg';
+				}
+				?>
+				<li class="sa-idx__item" data-filter="<?php echo esc_attr( $row['filter'] ); ?>">
+					<<?php echo $tag; ?> class="sa-idx__row<?php echo 'div' === $tag ? ' sa-idx__row--static' : ''; ?>"<?php echo 'a' === $tag ? ' href="' . esc_url( $row['url'] ) . '"' : ''; ?>>
+						<span class="sa-idx__n"><?php echo esc_html( str_pad( (string) ( $i + 1 ), 2, '0', STR_PAD_LEFT ) ); ?></span>
+						<span class="sa-idx__main">
+							<span class="sa-idx__name"><?php echo esc_html( $row['name'] ); ?></span>
+							<span class="sa-idx__note"><?php echo esc_html( $row['note'] ); ?></span>
+						</span>
+						<span class="sa-idx__kind"><?php echo esc_html( $row['kind'] ); ?></span>
+						<span class="sa-idx__status sa-idx__status--<?php echo esc_attr( sanitize_title( $row['status'] ) ); ?>"><?php echo esc_html( $row['status'] ); ?></span>
+						<span class="sa-idx__go" aria-hidden="true"><?php echo 'a' === $tag ? '&rarr;' : ''; ?></span>
+						<?php if ( $row['image'] ) : ?>
+							<span class="sa-idx__peek"<?php echo $frames ? " data-sa-frames='" . esc_attr( wp_json_encode( $frames ) ) . "'" : ''; ?> aria-hidden="true">
+								<img src="<?php echo esc_url( $row['image'] ); ?>" alt="" loading="lazy" />
+							</span>
+						<?php endif; ?>
+					</<?php echo $tag; ?>>
+				</li>
+			<?php endforeach; ?>
+		</ol>
+	</div>
+	<?php
+}
+
+/**
+ * "Gerade": what is happening right now – the server status from the
+ * Werkstatt, what is on the desk, and the latest Journal entry.
+ */
+function sa_child_now() {
+	$home    = trailingslashit( home_url( '/' ) );
+	$apps    = sa_child_werkstatt_apps();
+	$journal = sa_child_journal_entries( 3 );
+	$latest  = ( $journal && sa_child_show_journal_teaser( $journal ) ) ? $journal[0] : null;
+	?>
+	<div class="sa-now">
+		<a class="sa-now__cell sa-reveal" href="<?php echo esc_url( $home . 'werkstatt/' ); ?>">
+			<span class="sa-now__label">Auf dem Server</span>
+			<ul class="sa-now__list">
+				<?php foreach ( $apps['server'] as $app ) : ?>
+					<?php $st = sa_child_app_status( $app['url'] ); ?>
+					<li>
+						<span class="sa-now__dot<?php echo $st['up'] ? ' is-up' : ' is-down'; ?>" aria-hidden="true"></span>
+						<span class="sa-now__name"><?php echo esc_html( $app['name'] ); ?></span>
+						<span class="sa-now__meta"><?php echo $st['up'] ? esc_html( $st['ms'] . ' ms' ) : 'nicht erreichbar'; ?></span>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+			<span class="sa-now__more">Werkstatt <span aria-hidden="true">&rarr;</span></span>
+		</a>
+		<a class="sa-now__cell sa-reveal d1" href="<?php echo esc_url( $home . 'werkstatt/' ); ?>">
+			<span class="sa-now__label">Auf dem Schreibtisch</span>
+			<ul class="sa-now__list">
+				<?php foreach ( $apps['desk'] as $item ) : ?>
+					<?php if ( 'studio-avelin.com' === $item['name'] ) { continue; } ?>
+					<li>
+						<span class="sa-now__dot is-desk" aria-hidden="true"></span>
+						<span class="sa-now__name"><?php echo esc_html( $item['name'] ); ?></span>
+						<span class="sa-now__meta"><?php echo esc_html( $item['where'] ); ?></span>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+			<span class="sa-now__more">Werkstatt <span aria-hidden="true">&rarr;</span></span>
+		</a>
+		<a class="sa-now__cell sa-reveal d2" href="<?php echo esc_url( $latest ? $latest['url'] : sa_child_journal_url() ); ?>" target="_blank" rel="noopener">
+			<span class="sa-now__label"><?php echo $latest ? 'Zuletzt im Journal' : 'Journal'; ?></span>
+			<?php if ( $latest ) : ?>
+				<span class="sa-now__title"><?php echo esc_html( $latest['title'] ); ?></span>
+				<span class="sa-now__meta"><?php echo esc_html( $latest['date'] ); ?></span>
+			<?php else : ?>
+				<span class="sa-now__title">Notizen, Reisen, Bücher</span>
+				<span class="sa-now__meta">michaelfiebus.de</span>
+			<?php endif; ?>
+			<span class="sa-now__more">Zum Journal <span aria-hidden="true">&nearr;</span></span>
+		</a>
+	</div>
 	<?php
 }
 

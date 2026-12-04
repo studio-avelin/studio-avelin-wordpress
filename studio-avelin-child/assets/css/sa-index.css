@@ -1,0 +1,224 @@
+/* ==========================================================================
+   Studio Avelin — Werkstatt-Index
+   The index list (homepage and /work/), the "Gerade" cells and the plain
+   section titles. Same colours and fonts as the rest of the site; the only
+   new thing is the form: a catalogue list instead of promotional blocks.
+   ========================================================================== */
+
+/* ---------------------------------------------------------- section title */
+.sa-front .sa-idx-title {
+  margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
+  font-family: var(--sa-font-display);
+  font-weight: 300;
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--sa-ink);
+}
+
+/* ------------------------------------------------------------------ index */
+.sa-idx { position: relative; }
+
+.sa-idx__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+.sa-idx__filter {
+  font-family: var(--sa-font-display);
+  font-size: 0.9rem;
+  color: var(--sa-muted);
+  background: none;
+  border: 1px solid var(--sa-line-dark, rgba(242, 242, 242, 0.16));
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  cursor: var(--sa-cursor-link, pointer);
+  transition: color 200ms ease, border-color 200ms ease, background-color 200ms ease;
+}
+.sa-idx__filter sup { font-size: 0.7em; margin-left: 0.15em; opacity: 0.7; }
+.sa-idx__filter:hover,
+.sa-idx__filter:focus-visible { color: var(--sa-ink); border-color: var(--sa-ink); }
+.sa-idx__filter.is-active { color: #111; background: var(--sa-lime); border-color: var(--sa-lime); }
+
+.sa-idx__head,
+.sa-idx__row {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) 7.5rem 7.5rem 1.5rem;
+  align-items: baseline;
+  column-gap: 1.25rem;
+}
+.sa-idx__head {
+  padding: 0 0 0.75rem;
+  border-bottom: 1px solid var(--sa-line-dark, rgba(242, 242, 242, 0.16));
+  font-family: var(--sa-font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sa-muted);
+}
+.sa-idx__head span:nth-child(2) { grid-column: 2; }
+
+.sa-idx__list { list-style: none; margin: 0; padding: 0; }
+.sa-idx__item { border-bottom: 1px solid var(--sa-line-dark, rgba(242, 242, 242, 0.16)); }
+.sa-idx__item[hidden] { display: none; }
+
+.sa-idx__row {
+  position: relative;
+  padding: clamp(1rem, 2.2vw, 1.5rem) 0;
+  color: var(--sa-ink);
+  text-decoration: none;
+}
+a.sa-idx__row { cursor: var(--sa-cursor-link, pointer); }
+
+.sa-idx__n {
+  font-family: var(--sa-font-display);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--sa-muted);
+}
+.sa-idx__main { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1rem; row-gap: 0.2rem; min-width: 0; }
+.sa-idx__name {
+  font-family: var(--sa-font-display);
+  font-weight: 400;
+  font-size: clamp(1.35rem, 2.6vw, 2.1rem);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  transition: color 200ms ease, transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.sa-idx__note { font-size: 0.95rem; color: var(--sa-muted); }
+.sa-idx__kind,
+.sa-idx__status {
+  font-family: var(--sa-font-display);
+  font-size: 0.85rem;
+  color: var(--sa-muted);
+  white-space: nowrap;
+}
+.sa-idx__status::before {
+  content: "";
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  vertical-align: 0.1em;
+  border: 1px solid currentColor;
+}
+.sa-idx__status--live::before,
+.sa-idx__status--demo::before { background: var(--sa-lime); border-color: var(--sa-lime); }
+.sa-idx__status--live,
+.sa-idx__status--demo { color: var(--sa-ink); }
+
+.sa-idx__go {
+  font-family: var(--sa-font-display);
+  color: var(--sa-muted);
+  justify-self: end;
+  transition: color 200ms ease, transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+a.sa-idx__row:hover .sa-idx__name,
+a.sa-idx__row:focus-visible .sa-idx__name { color: var(--sa-lime); transform: translateX(0.35rem); }
+a.sa-idx__row:hover .sa-idx__go,
+a.sa-idx__row:focus-visible .sa-idx__go { color: var(--sa-lime); transform: translateX(0.25rem); }
+
+/* Screenshot that peeks out while a row is hovered (desktop with a mouse). */
+.sa-idx__peek {
+  position: absolute;
+  right: 3rem;
+  top: 50%;
+  width: clamp(14rem, 24vw, 21rem);
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--sa-surface, #313131);
+  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.75);
+  opacity: 0;
+  transform: translateY(-50%) scale(0.94) rotate(-1.5deg);
+  transition: opacity 220ms ease, transform 380ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+.sa-idx__peek img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+@media (hover: hover) and (min-width: 900px) {
+  a.sa-idx__row:hover .sa-idx__peek,
+  a.sa-idx__row:focus-visible .sa-idx__peek { opacity: 1; transform: translateY(-50%) scale(1) rotate(-1.5deg); }
+}
+
+/* Small screens: number + name on top, details in one quiet line below. */
+@media (max-width: 760px) {
+  .sa-idx__head { display: none; }
+  .sa-idx__row {
+    grid-template-columns: 2.25rem minmax(0, 1fr) 1.25rem;
+    grid-template-areas:
+      "n main go"
+      ". meta meta";
+    row-gap: 0.4rem;
+  }
+  .sa-idx__n { grid-area: n; }
+  .sa-idx__main { grid-area: main; }
+  .sa-idx__go { grid-area: go; }
+  .sa-idx__kind { grid-area: meta; }
+  .sa-idx__status { grid-area: meta; justify-self: end; }
+  .sa-idx__peek { display: none; }
+}
+
+/* ------------------------------------------------------------------ Gerade */
+.sa-now {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+@media (min-width: 820px) { .sa-now { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.sa-now__cell {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 13rem;
+  padding: clamp(1.25rem, 2.4vw, 1.75rem);
+  border: 1px solid var(--sa-line-dark, rgba(242, 242, 242, 0.16));
+  border-radius: 18px;
+  color: var(--sa-ink);
+  text-decoration: none;
+  transition: border-color 200ms ease, transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.sa-now__cell:hover,
+.sa-now__cell:focus-visible { border-color: var(--sa-lime); transform: translateY(-3px); }
+
+.sa-now__label {
+  font-family: var(--sa-font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sa-muted);
+}
+.sa-now__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.sa-now__list li { display: flex; align-items: baseline; gap: 0.6rem; }
+.sa-now__name { font-family: var(--sa-font-display); font-size: 1.15rem; }
+.sa-now__meta { margin-left: auto; font-size: 0.85rem; color: var(--sa-muted); text-align: right; }
+.sa-now__title { font-family: var(--sa-font-display); font-size: clamp(1.2rem, 2vw, 1.45rem); line-height: 1.25; letter-spacing: -0.01em; }
+.sa-now__cell > .sa-now__meta { margin-left: 0; text-align: left; }
+.sa-now__dot { flex: none; width: 0.55rem; height: 0.55rem; border-radius: 50%; border: 1px solid var(--sa-muted); align-self: center; }
+.sa-now__dot.is-up { background: var(--sa-lime); border-color: var(--sa-lime); box-shadow: 0 0 0 4px rgba(182, 255, 0, 0.12); }
+.sa-now__dot.is-down { background: #E5484D; border-color: #E5484D; }
+.sa-now__more {
+  margin-top: auto;
+  font-family: var(--sa-font-display);
+  font-size: 0.9rem;
+  color: var(--sa-muted);
+  transition: color 200ms ease;
+}
+.sa-now__cell:hover .sa-now__more,
+.sa-now__cell:focus-visible .sa-now__more { color: var(--sa-lime); }
+
+/* Navigation: small arrow on the external Journal link. */
+.sa-front-nav__ext { font-size: 0.85em; opacity: 0.7; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sa-idx__name, .sa-idx__go, .sa-idx__peek, .sa-now__cell { transition: none !important; }
+}
+
+/* The closing band is gone: let the last section run straight into the
+   footer instead of leaving the old bottom padding as an empty strip. */
+body.sa-page--about .sa-main,
+body.sa-page--work .sa-main,
+body.sa-page--werkstatt .sa-main { padding-bottom: 0; }

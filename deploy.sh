@@ -68,7 +68,6 @@ FILES=(
 	"assets/img/og/exp-poster-generator.jpg"
 	"parts/sa-header.php"
 	"parts/sa-project-note.php"
-	"parts/sa-ctaband.php"
   "parts/sa-footer.php"
 	"patterns/datenschutz.php"
 	"patterns/impressum.php"
@@ -80,6 +79,8 @@ FILES=(
 	"assets/js/sa-cursor-wave.js"
 	"assets/js/sa-play.js"
 	"assets/css/sa-play.css"
+	"assets/js/sa-index.js"
+	"assets/css/sa-index.css"
 	"assets/fonts/poppins-300-latin.woff2"
 	"assets/fonts/poppins-300-latin-ext.woff2"
 	"assets/fonts/poppins-400-latin.woff2"
@@ -182,7 +183,10 @@ foreach directory [list \
   "$remote_dir/assets/img/favicons" \
   "$remote_dir/assets/img/about" \
   "$remote_dir/assets/img/work" \
+  "$remote_dir/assets/img/og" \
   "$remote_dir/assets/img/work/hawaiimassage" \
+  "$remote_dir/assets/img/work/stan" \
+  "$remote_dir/assets/img/work/stau" \
   "$remote_dir/assets/js"] {
   send -- "mkdir $directory\r"
   wait_for_prompt "creating $directory" 1

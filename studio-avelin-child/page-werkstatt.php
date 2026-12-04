@@ -167,8 +167,6 @@ $sa_date = function ( $iso ) {
 		</section>
 
 	</div>
-
-	<?php get_template_part( 'parts/sa-ctaband', null, array( 'title' => 'Mehr sehen?', 'text' => 'Die Apps im Detail, mit Screenshots und dem, was ich dabei entschieden habe.' ) ); ?>
 </main>
 
 <?php get_template_part( 'parts/sa-footer' ); ?>
